@@ -1,0 +1,10 @@
+C:\Users\dba13\source\repos\DBConnect\DBConnect\bin\Debug\DBConnect.exe.config
+C:\Users\dba13\source\repos\DBConnect\DBConnect\bin\Debug\DBConnect.exe
+C:\Users\dba13\source\repos\DBConnect\DBConnect\bin\Debug\DBConnect.pdb
+C:\Users\dba13\source\repos\DBConnect\DBConnect\obj\Debug\DBConnect.csprojAssemblyReference.cache
+C:\Users\dba13\source\repos\DBConnect\DBConnect\obj\Debug\DBConnect.Form1.resources
+C:\Users\dba13\source\repos\DBConnect\DBConnect\obj\Debug\DBConnect.Properties.Resources.resources
+C:\Users\dba13\source\repos\DBConnect\DBConnect\obj\Debug\DBConnect.csproj.GenerateResource.cache
+C:\Users\dba13\source\repos\DBConnect\DBConnect\obj\Debug\DBConnect.csproj.CoreCompileInputs.cache
+C:\Users\dba13\source\repos\DBConnect\DBConnect\obj\Debug\DBConnect.exe
+C:\Users\dba13\source\repos\DBConnect\DBConnect\obj\Debug\DBConnect.pdb

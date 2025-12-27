@@ -1,0 +1,116 @@
+Use HPXR
+GO
+
+--PVF10023
+
+-- Assessing the Impact
+--Select * From HPXR.dbo.PRODUCT_DIM Where PROD_ID IN ('SVX00051')
+--PROD_KEY	PROD_ID	PROD_DESC	PROD_CAT_CD	PROD_CAT_DESC
+--651249	SVX00051	North Bend Medical Center		
+--651296	SVX00051	North Bend Medical Center	K	Pharmacy
+--651301	SVX00051	North Bend Medical Center	V	Vision Product
+
+--Select 'PRODUCT_DIM',PROD_KEY,Count(*) From PRODUCT_DIM Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'ACCOUNTING_FACT',PROD_KEY,Count(*) From ACCOUNTING_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'ALT_FUND_FACT',PROD_KEY,Count(*) From ALT_FUND_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'AUTHORIZATION_FACT',PROD_KEY,Count(*) From AUTHORIZATION_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'BENEFIT_SUMM',PROD_KEY,Count(*) From BENEFIT_SUMM Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'BILLING_FACT',DETAIL_LVL_CD,PROD_KEY,Count(*) From BILLING_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By DETAIL_LVL_CD,PROD_KEY Order By DETAIL_LVL_CD,PROD_KEY
+--Select 'CAPITATION_FACT',PROD_KEY,Count(*) From CAPITATION_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'CLAIM_FACT',PROD_KEY,Count(*) From CLAIM_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'COMMISSION_FACT',PROD_KEY,Count(*) From COMMISSION_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'CUSTSERV_FACT',PROD_KEY,Count(*) From CUSTSERV_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'ELIG_MO_FACT',PROD_KEY,Count(*) From ELIG_MO_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'ELIGIBILITY_FACT',PROD_KEY,Count(*) From ELIGIBILITY_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--Select 'PaidBasisBILLING_FACT',PROD_KEY,Count(*) From PaidBasisBILLING_FACT Where PROD_KEY IN (645379,650882,650944,650959,646602,651296) Group By PROD_KEY Order By PROD_KEY
+--GO
+
+-- Assessing all discrepencies:
+Select PROD_KEY,PROD_ID, PROD_DESC, PROD_CAT_CD, PROD_CAT_DESC
+From dbo.PRODUCT_DIM
+Where PROD_ID IN (Select PROD_ID From dbo.PRODUCT_DIM Where PROD_CAT_CD <> '' Group By PROD_ID Having Count(PROD_ID)>1) AND PROD_ID <> '' AND PROD_CAT_CD <> ''
+Order By PROD_ID, PROD_CAT_CD
+GO
+
+--PROD_KEY	PROD_ID	PROD_DESC	PROD_CAT_CD	PROD_CAT_DESC
+--645166	BDW10001	Dental waiver	W	Waiver - Medical
+--644264	BDW10001	Dental waiver	X	Waiver - Dental
+--642669	BMW10001	Medical waiver	W	Waiver - Medical
+--648539	BMW10001	Medical waiver	X	Waiver - Dental
+--645379	BVJ10001	Vision Exam $20;100;NA;2000;5000	K	Pharmacy
+--634057	BVJ10001	Vision Exam $20;100;NA;2000;5000	V	Vision Product
+--650882	CVJ10001	Vision exam only $75 max	K	Pharmacy
+--650874	CVJ10001	Vision exam only $75 max	V	Vision Product
+--650944	CVJ10003	HDHP $5500 vision exam only $75 max;	K	Pharmacy
+--650939	CVJ10003	HDHP $5500 vision exam only $75 max;	V	Vision Product
+--650963	PDW10001	Dental waiver	W	Waiver - Medical
+--634137	PDW10001	Dental waiver	X	Waiver - Dental
+--644506	PMW10001	Medical waiver	K	Pharmacy
+--634135	PMW10001	Medical waiver	W	Waiver - Medical
+--634138	PMW10001	Medical waiver	X	Waiver - Dental
+--650959	SVX00005	Herzog-Meier Executive Group 0950-505 TERMD	K	Pharmacy
+--633908	SVX00005	Herzog-Meier Executive Group 0950-505 TERMD	V	Vision Product
+--646602	SVX00022	Medford School District IP 1100	K	Pharmacy
+--634049	SVX00022	Medford School District IP 1100	V	Vision Product
+--651296	SVX00051	North Bend Medical Center	K	Pharmacy
+--651301	SVX00051	North Bend Medical Center	V	Vision Product
+
+-- Generic Update Statement
+--Update dbo.
+--Set PROD_KEY = 
+--Where PROD_KEY = 
+
+
+-- Issue: Need to swap PROD_KEY 650301 for 648453 and then Delete PRODUCT_DIM record with PROD_KEY = 650301
+
+-- Update to Correct Keys
+--Update dbo.ACCOUNTING_FACT	-- 18743 prodQA records, 0 Prod records
+--Set PROD_KEY = 639257
+--Where PROD_KEY = 651642
+--GO
+--Update dbo.BILLING_FACT	-- 75322 prodQA records, 75317 prod records
+--Set PROD_KEY = 639257
+--Where PROD_KEY = 651642
+--GO
+--Update dbo.PaidBasisBILLING_FACT    -- 92870 prodQA records, 96166 prod records
+--Set PROD_KEY = 639257
+--Where PROD_KEY = 651642
+--GO
+Update dbo.CAPITATION_FACT	-- 166 prod records
+Set PROD_KEY = 651301
+Where PROD_KEY = 651296
+GO
+--Set PROD_KEY = 633908
+--Where PROD_KEY = 650959
+--GO
+--Update dbo.ELIG_MO_FACT	
+--Set PROD_KEY = 634137
+--Where PROD_KEY = 634136
+--GO
+--Update dbo.ELIGIBILITY_FACT	
+--Set PROD_KEY = 633908
+--Where PROD_KEY = 650959
+--GO
+--Update dbo.ELIGIBILITY_FACT	
+--Set PROD_KEY = 634137
+--Where PROD_KEY = 634136
+--GO
+
+Delete dbo.ELIG_MO_FACT	
+Where PROD_KEY IN (650959)
+GO
+Delete dbo.ELIGIBILITY_FACT	
+Where PROD_KEY IN (650959)
+GO
+
+--Select *
+--From dbo.ELIGIBILITY_FACT
+--Where PROD_KEY = 650959
+
+-- Delete Inaccurate Entries
+Delete dbo.PRODUCT_DIM
+Where PROD_KEY IN (651296,645379,650882,650944,646602,650959)
+GO
+
+-- Note that have to delete 650959 in EF as it results in a PK violation // JEP 20120504
+

@@ -1,0 +1,1596 @@
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="56dea287-b012-4599-8c03-6565d48499d6" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>HPXR_EM</ID>
+  <Name>HPXR_EM</Name>
+  <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:CurrentLayout</Name>
+      <Value>_ALL_TABLES_</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:Layouts</Name>
+      <Value>
+        <Layouts xmlns="">
+          <Diagram>
+            <Name>_ALL_TABLES_</Name>
+            <DiagramLayout>
+              <dds>
+                <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="96" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-5000" scrolltop="-2504" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="80" x="28125" y="24500" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+                  <font>
+                    <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
+                  </font>
+                  <mouseicon>
+                    <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+                  </mouseicon>
+                </diagram>
+                <layoutmanager>
+                  <ddsxmlobj />
+                </layoutmanager>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="EM_MetricDefinitionDim" left="21062" top="20878" logicalid="48" controlid="1" masterid="0" hint1="0" hint2="0" width="5794" height="7513" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="00080000a2160000591d0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_EM_METRIC_DEFINITION_DIM" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="EM_MeasureResultFact" left="6763" top="14198" logicalid="49" controlid="2" masterid="0" hint1="0" hint2="0" width="5318" height="12044" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="00080000c61400000c2f0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_EM_MEASURE_RESULT_FACT" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="EM_MeasureDefinitionDim" left="19634" top="9080" logicalid="50" controlid="3" masterid="0" hint1="0" hint2="0" width="5106" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="00080000f213000088130000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_EM_MEASURE_DEFINITION_DIM" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="DATE_DIM" left="9366" top="0" logicalid="51" controlid="4" masterid="0" hint1="0" hint2="0" width="4683" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000800004b12000088130000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_DATE_DIM" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="EM_SpanDim" left="10926" top="28642" logicalid="52" controlid="5" masterid="0" hint1="0" hint2="0" width="4075" height="2302" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="00080000eb0f0000fe080000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_EM_SPAN_DIM" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="11781" top="11181" logicalid="53" controlid="6" masterid="0" hint1="0" hint2="0" width="8153" height="4939" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultFact-EM_MeasureDefinitionDim]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="2" sourceattachpoint="26" destattachpoint="23" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="19634" y="11580" />
+                    <point x="12948" y="11580" />
+                    <point x="12948" y="15820" />
+                    <point x="12081" y="15820" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="11781" top="20470" logicalid="54" controlid="7" masterid="0" hint1="0" hint2="0" width="9581" height="1264" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultFact-EM_MetricDefinitionDim]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="2" sourceattachpoint="22" destattachpoint="41" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="21062" y="21334" />
+                    <point x="13331" y="21334" />
+                    <point x="13331" y="20770" />
+                    <point x="12081" y="20770" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="10772" top="25942" logicalid="55" controlid="8" masterid="0" hint1="0" hint2="0" width="941" height="3200" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultFact-EM_SpanDim]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="2" sourceattachpoint="0" destattachpoint="15" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="11313" y="28642" />
+                    <point x="11313" y="27442" />
+                    <point x="11072" y="27442" />
+                    <point x="11072" y="26242" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="9658" top="4501" logicalid="56" controlid="9" masterid="0" hint1="0" hint2="0" width="799" height="9997" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultFact-DATE_DIM]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="4" destid="2" sourceattachpoint="3" destattachpoint="10" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="10057" y="5000" />
+                    <point x="10057" y="9599" />
+                    <point x="9972" y="9599" />
+                    <point x="9972" y="14198" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="9108" top="4501" logicalid="57" controlid="10" masterid="0" hint1="0" hint2="0" width="799" height="9997" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultFact-DATE_DIM1]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="4" destid="2" sourceattachpoint="1" destattachpoint="8" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="9507" y="5000" />
+                    <point x="9507" y="9599" />
+                    <point x="9422" y="9599" />
+                    <point x="9422" y="14198" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="EM_IndexDefinitionDim" left="600" top="15192" logicalid="58" controlid="11" masterid="0" hint1="0" hint2="0" width="3870" height="4531" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000800001e0f0000b3110000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_EM_IndexDefinitionDim" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="4170" top="15520" logicalid="59" controlid="12" masterid="0" hint1="0" hint2="0" width="2893" height="1237" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultFact-EM_IndexDefinitionDim]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="11" destid="2" sourceattachpoint="17" destattachpoint="22" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="4470" y="16357" />
+                    <point x="5616" y="16357" />
+                    <point x="5616" y="15820" />
+                    <point x="6763" y="15820" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="TimeDim" left="13882" top="6043" logicalid="60" controlid="13" masterid="0" hint1="0" hint2="0" width="3440" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="00080000700d000088130000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_TimeDim" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="11322" top="10544" logicalid="61" controlid="14" masterid="0" hint1="0" hint2="0" width="4130" height="3954" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultFact-TimeDim]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="13" destid="2" sourceattachpoint="3" destattachpoint="16" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="15052" y="11043" />
+                    <point x="15052" y="12620" />
+                    <point x="11622" y="12620" />
+                    <point x="11622" y="14198" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="10772" top="10544" logicalid="62" controlid="15" masterid="0" hint1="0" hint2="0" width="4130" height="3954" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultFact-TimeDim1]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="13" destid="2" sourceattachpoint="1" destattachpoint="14" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="14502" y="11043" />
+                    <point x="14502" y="12620" />
+                    <point x="11072" y="12620" />
+                    <point x="11072" y="14198" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="EM_MeasureResultDetailFact" left="25789" top="118" logicalid="63" controlid="16" masterid="0" hint1="0" hint2="0" width="5458" height="7712" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="0008000052150000201e0000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_EM_MeasureResultDetailFact" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="EM_MeasureResultAttributeDim" left="27454" top="19572" logicalid="64" controlid="17" masterid="0" hint1="0" hint2="0" width="5424" height="4101" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="000800003015000005100000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dbo_EM_MeasureResultAttributeDim" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="65" controlid="18" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim8]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="66" controlid="19" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim16]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="67" controlid="20" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim10]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="68" controlid="21" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim20]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="69" controlid="22" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim17]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="70" controlid="23" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim18]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="71" controlid="24" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim3]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="72" controlid="25" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim14]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="73" controlid="26" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim5]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="74" controlid="27" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim15]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="75" controlid="28" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim4]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="76" controlid="29" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim6]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="77" controlid="30" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim9]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="17022" top="6424" logicalid="78" controlid="31" masterid="0" hint1="0" hint2="0" width="9067" height="869" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailtFact_TimeDim_START]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="13" destid="16" sourceattachpoint="13" destattachpoint="40" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="17322" y="6893" />
+                    <point x="21555" y="6893" />
+                    <point x="21555" y="6724" />
+                    <point x="25789" y="6724" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="79" controlid="32" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim13]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="80" controlid="33" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim11]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="81" controlid="34" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="82" controlid="35" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim2]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="83" controlid="36" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim12]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="17022" top="5874" logicalid="84" controlid="37" masterid="0" hint1="0" hint2="0" width="9067" height="869" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailtFact_TimeDim_END]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="13" destid="16" sourceattachpoint="11" destattachpoint="38" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="17322" y="6343" />
+                    <point x="21555" y="6343" />
+                    <point x="21555" y="6174" />
+                    <point x="25789" y="6174" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="85" controlid="38" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim19]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="27567" top="7530" logicalid="86" controlid="39" masterid="0" hint1="0" hint2="0" width="799" height="12542" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim7]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="17" destid="16" sourceattachpoint="0" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="27966" y="19572" />
+                    <point x="27966" y="13701" />
+                    <point x="27968" y="13701" />
+                    <point x="27968" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="13749" top="924" logicalid="87" controlid="40" masterid="0" hint1="0" hint2="0" width="12340" height="876" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultDetailFact-DATE_DIM]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="4" destid="16" sourceattachpoint="23" destattachpoint="20" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="14049" y="1400" />
+                    <point x="19919" y="1400" />
+                    <point x="19919" y="1224" />
+                    <point x="25789" y="1224" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="13749" top="374" logicalid="88" controlid="41" masterid="0" hint1="0" hint2="0" width="12340" height="876" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultDetailFact-DATE_DIM1]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="4" destid="16" sourceattachpoint="21" destattachpoint="18" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="14049" y="850" />
+                    <point x="19919" y="850" />
+                    <point x="19919" y="674" />
+                    <point x="25789" y="674" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="21910" top="7530" logicalid="89" controlid="42" masterid="0" hint1="0" hint2="0" width="4708" height="13848" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultDetailFact-EM_MetricDefinitionDim]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="16" sourceattachpoint="4" destattachpoint="1" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="22309" y="20878" />
+                    <point x="22309" y="15231" />
+                    <point x="26318" y="15231" />
+                    <point x="26318" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="4170" top="5324" logicalid="90" controlid="43" masterid="0" hint1="0" hint2="0" width="21919" height="10883" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultDetailFact-EM_IndexDefinitionDim]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="11" destid="16" sourceattachpoint="15" destattachpoint="36" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="4470" y="15807" />
+                    <point x="14054" y="15807" />
+                    <point x="14054" y="5624" />
+                    <point x="25789" y="5624" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="14214" top="7530" logicalid="91" controlid="44" masterid="0" hint1="0" hint2="0" width="12404" height="21612" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultDetailFact-EM_SpanDim]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="16" sourceattachpoint="12" destattachpoint="1" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="14613" y="28642" />
+                    <point x="14613" y="19460" />
+                    <point x="26318" y="19460" />
+                    <point x="26318" y="7830" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="21788" top="6974" logicalid="92" controlid="45" masterid="0" hint1="0" hint2="0" width="4301" height="2606" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultDetailFact-EM_MeasureDefinitionDim]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="16" sourceattachpoint="8" destattachpoint="42" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="22187" y="9080" />
+                    <point x="22187" y="7274" />
+                    <point x="25789" y="7274" />
+                  </connector>
+                </ddscontrol>
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="MeasureMetricIndex" left="0" top="21812" logicalid="93" controlid="46" masterid="0" hint1="0" hint2="0" width="5556" height="8506" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobjectstreaminitwrapper binary="00080000b41500003a210000" />
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="MeasureMetricIndex" vartype="8" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <shape groupshapeid="0" groupnode="0" />
+                </ddscontrol>
+                <ddscontrol controlprogid="MSDDS.Polyline" left="5256" top="21570" logicalid="94" controlid="47" masterid="0" hint1="0" hint2="0" width="1807" height="1045" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                  <control>
+                    <ddsxmlobj>
+                      <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+                    </ddsxmlobj>
+                  </control>
+                  <layoutobject>
+                    <ddsxmlobj>
+                      <property name="LogicalObject" value="dataSet.Relations[EM_MeasureResultFact-MeasureMetricIndex]" vartype="8" />
+                      <property name="Virtual" value="0" vartype="11" />
+                      <property name="VisibleAP" value="0" vartype="3" />
+                    </ddsxmlobj>
+                  </layoutobject>
+                  <connector lineroutestyle="MSDDS.Rectilinear" sourceid="46" destid="2" sourceattachpoint="19" destattachpoint="44" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+                    <point x="5556" y="22215" />
+                    <point x="6159" y="22215" />
+                    <point x="6159" y="21870" />
+                    <point x="6763" y="21870" />
+                  </connector>
+                </ddscontrol>
+              </dds>
+</DiagramLayout>
+            <ShowRelationshipNames>False</ShowRelationshipNames>
+            <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
+            <DiagramViewPortLeft>-5000</DiagramViewPortLeft>
+            <DiagramViewPortTop>-2504</DiagramViewPortTop>
+            <DiagramBoundingLeft>0</DiagramBoundingLeft>
+            <DiagramBoundingTop>0</DiagramBoundingTop>
+            <DiagramZoom>80</DiagramZoom>
+          </Diagram>
+        </Layouts>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <DataSourceID>HPXR</DataSourceID>
+  <Schema>
+    <xs:schema id="HPXR_EM" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="HPXR_EM" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="2cc4ddca-e5c8-429b-a797-bdf3cea1f119">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_EM_METRIC_DEFINITION_DIM" msprop:design-time-name="e69d6198-6768-45e2-aa01-e6b95f6146f8" msprop:FriendlyName="EM_MetricDefinitionDim" msprop:DbSchemaName="dbo" msprop:DbTableName="EM_MetricDefinitionDim" msprop:TableType="Table" msprop:QueryBuilder="SpecificQueryBuilder">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="MetricDefinitionKey" msprop:design-time-name="7e0ed122-3fdb-4f0f-80f8-5767d776d0df" msprop:DbColumnName="MetricDefinitionKey" type="xs:long" />
+                  <xs:element name="MetricDefinitionSrcKey" msprop:design-time-name="a23caff8-18e7-49c5-bc57-cba55033ec7e" msprop:DbColumnName="MetricDefinitionSrcKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MetricGoalSrcKey" msprop:design-time-name="c7696aff-6ee8-4cee-a60b-9c5619324be8" msprop:DbColumnName="MetricGoalSrcKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MetricName" msprop:design-time-name="e5dd1aaa-4d34-4356-a3f1-05aa01068577" msprop:DbColumnName="MetricName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MetricDescription" msprop:design-time-name="a6472dd4-cc41-4c9b-a8ee-48fbbaafd292" msprop:DbColumnName="MetricDescription" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="GoalComparisonOperatorValue" msprop:design-time-name="bcd7caef-851a-4dc7-8e53-e5e587044190" msprop:DbColumnName="GoalComparisonOperatorValue" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="5" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="GoalComparisonOperatorName" msprop:design-time-name="44184b92-6ec5-4ae2-8a46-1b12ecce7e05" msprop:DbColumnName="GoalComparisonOperatorName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="GoalExceeded" msprop:design-time-name="fbe5a191-3aae-4c2a-b259-f3daa3a2233f" msprop:DbColumnName="GoalExceeded" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="GoalMet" msprop:design-time-name="f346c423-6bd5-43b0-aaa7-303d1c07ef1c" msprop:DbColumnName="GoalMet" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="GoalPartiallyMet" msprop:design-time-name="6d2a2465-0591-44a2-b4c9-4c446cc287ff" msprop:DbColumnName="GoalPartiallyMet" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="MinValue" msprop:design-time-name="773ee2c8-0845-424e-b731-9ff8cdb5b126" msprop:DbColumnName="MinValue" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="MaxValue" msprop:design-time-name="5e9bf7d5-e34f-4fa4-a24e-be98561f3b9d" msprop:DbColumnName="MaxValue" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="ValueType" msprop:design-time-name="639fc1bc-7691-4e7d-9a37-f47cb7653c29" msprop:DbColumnName="ValueType" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="EffectiveDate" msprop:design-time-name="fe740ca0-80f1-451b-85c0-1522718fff71" msprop:DbColumnName="EffectiveDate" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="ExpirationDate" msprop:design-time-name="dd0703c8-1998-49fa-b8df-65539874c02d" msprop:DbColumnName="ExpirationDate" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="CreateDateTime" msprop:design-time-name="d39f1519-39e9-44d7-af5d-3515e04a777a" msprop:DbColumnName="CreateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="UpdateDateTime" msprop:design-time-name="c21ee2e4-3299-41fc-b30d-b79650ea0d12" msprop:DbColumnName="UpdateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="MetricShortName" msprop:design-time-name="a42df638-f88a-457f-9287-0040e9674c15" msprop:DbColumnName="MetricShortName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_EM_MEASURE_RESULT_FACT" msprop:design-time-name="6e36af1d-0c52-4d59-9fb3-b3fc01b81f08" msprop:IsLogical="True" msprop:FriendlyName="EM_MeasureResultFact" msprop:DbTableName="EM_MeasureResultFact" msprop:TableType="View" msprop:QueryDefinition="SELECT        MeasureResultKey, MeasureResultSrcKey, MeasureDefinitionKey, MetricDefinitionKey, IndexDefinitionKey, SpanKey, NumeratorValue, DenominatorValue, &#xD;&#xA;                         GoalExceeded, GoalMet, GoalPartiallyMet, ResultGoalStatus, ResultPercentOfGoal, Weight, PeriodDateStartKey, PeriodTimeStartKey, PeriodDateEndKey, &#xD;&#xA;                         PeriodTimeEndKey, InsertDateTime, UpdateDateTime, ResultPercentOfGoal * Weight AS WeightedValue, ResultGoalStatus * Weight AS WeightedGoalStatus, &#xD;&#xA;                         GoalRangeMin, GoalRangeMax, Deleted&#xD;&#xA;FROM            EM_MeasureResultFact&#xD;&#xA;WHERE        (Deleted = 0)" msprop:QueryBuilder="SpecificQueryBuilder">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="WEIGHT" msprop:design-time-name="c5140e0c-b9f4-48f2-8c3b-ba8114bb22f0" msprop:DbColumnName="Weight" msprop:FriendlyName="Weight" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="MeasureResultKey" msprop:design-time-name="606b2243-aaa6-4443-8edf-e1efe3e71d1c" msprop:DbColumnName="MeasureResultKey" type="xs:long" />
+                  <xs:element name="MeasureResultSrcKey" msprop:design-time-name="95e77afb-eba4-4e1d-9cc2-9dc0c1a14463" msprop:DbColumnName="MeasureResultSrcKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureDefinitionKey" msprop:design-time-name="33e39a79-76de-42f7-a0bf-dbd70015376d" msprop:DbColumnName="MeasureDefinitionKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MetricDefinitionKey" msprop:design-time-name="64fbcccb-7391-4294-a669-372bb4921865" msprop:DbColumnName="MetricDefinitionKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="IndexDefinitionKey" msprop:design-time-name="d31c071f-c8d3-416b-8c00-b4b0b02a7fcc" msprop:DbColumnName="IndexDefinitionKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="SpanKey" msprop:design-time-name="70ec6112-474b-4b7b-abd5-fc743fb1bf0a" msprop:DbColumnName="SpanKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="NumeratorValue" msprop:design-time-name="54c09295-c57d-4b4b-8419-bec164de5cbd" msprop:DbColumnName="NumeratorValue" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="DenominatorValue" msprop:design-time-name="14cbd5aa-7525-4831-a394-24f9c0883b49" msprop:DbColumnName="DenominatorValue" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="ResultGoalStatus" msprop:design-time-name="d03210db-899a-47c6-8d02-db182c8f13bd" msprop:DbColumnName="ResultGoalStatus" type="xs:short" minOccurs="0" />
+                  <xs:element name="ResultPercentOfGoal" msprop:design-time-name="df2ae9c2-0237-4b80-a7cc-9a2879c2bcc0" msprop:DbColumnName="ResultPercentOfGoal" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="PeriodDateStartKey" msprop:design-time-name="6c5aac8c-50f7-4222-8b03-56d017097483" msprop:DbColumnName="PeriodDateStartKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="PeriodTimeStartKey" msprop:design-time-name="e687d01d-9eae-4f0f-9315-b9b3b5729d8a" msprop:DbColumnName="PeriodTimeStartKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="PeriodDateEndKey" msprop:design-time-name="38b7916f-35c4-49fc-80d9-5ecf18fbc661" msprop:DbColumnName="PeriodDateEndKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="PeriodTimeEndKey" msprop:design-time-name="6569fc4d-4f60-4bc8-b434-4d3c567d737a" msprop:DbColumnName="PeriodTimeEndKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="InsertDateTime" msprop:design-time-name="d0089005-9fc0-4fc1-9d8d-a180c9279f62" msprop:DbColumnName="InsertDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="UpdateDateTime" msprop:design-time-name="0c804fdc-f4da-4b73-b461-0867b1c1375f" msprop:DbColumnName="UpdateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="GoalExceeded" msprop:design-time-name="754c41a3-f063-405a-8655-299939818284" msprop:DbColumnName="GoalExceeded" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="GoalMet" msprop:design-time-name="18845300-e8d5-4715-ad5d-531db1644e73" msprop:DbColumnName="GoalMet" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="GoalPartiallyMet" msprop:design-time-name="5f2f2962-2602-4440-80a7-b8b31429ac19" msprop:DbColumnName="GoalPartiallyMet" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="WeightedValue" msprop:design-time-name="b66f2948-e521-43e6-8a3c-a142ffe6d756" msprop:DbColumnName="WeightedValue" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="WeightedGoalStatus" msprop:design-time-name="c5eb4aa0-388e-414b-b55c-d0f0cd85f13c" msprop:DbColumnName="WeightedGoalStatus" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="GoalRangeMin" msprop:design-time-name="46573a3a-8603-4293-a0c4-f72c0ff2a886" msprop:DbColumnName="GoalRangeMin" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="GoalRangeMax" msprop:design-time-name="b6541fe9-1b23-4520-90ef-269afc5c60c7" msprop:DbColumnName="GoalRangeMax" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="Deleted" msprop:design-time-name="3d142a00-4470-4e9e-92bc-722998073464" msprop:DbColumnName="Deleted" type="xs:unsignedByte" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_EM_MEASURE_DEFINITION_DIM" msprop:design-time-name="16cff973-d968-4f8f-8688-7eb55ba36452" msprop:IsLogical="True" msprop:FriendlyName="EM_MeasureDefinitionDim" msprop:DbTableName="EM_MeasureDefinitionDim" msprop:TableType="View" msprop:QueryDefinition="SELECT        MeasureDefinitionKey, MeasureDefinitionSourceTable, MeasureDefinitionSourceKey, MeasureName, MeasureDescription, DataSource, ResultType, &#xD;&#xA;                         CreateDateTime, UpdateDateTime, SortPriorityAsc, MeasureShortName, UnitType&#xD;&#xA;FROM            EM_MeasureDefinitionDim" msprop:QueryBuilder="SpecificQueryBuilder">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="MeasureDefinitionKey" msprop:design-time-name="ac2c2bc7-d1e5-43e8-ae7d-2f75f6c9e04d" msprop:DbColumnName="MeasureDefinitionKey" type="xs:long" />
+                  <xs:element name="MeasureDefinitionSourceTable" msprop:design-time-name="1be0bcf7-38d3-4164-a641-209710a79b33" msprop:DbColumnName="MeasureDefinitionSourceTable" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MeasureDefinitionSourceKey" msprop:design-time-name="d1bb639d-992f-4a56-9d37-fa04a9128cd6" msprop:DbColumnName="MeasureDefinitionSourceKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureName" msprop:design-time-name="62b0e0d0-d56f-4ee4-9740-1788dbc87f4d" msprop:DbColumnName="MeasureName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MeasureDescription" msprop:design-time-name="d6083ddf-1cc6-4cdc-9bcc-1380f683d399" msprop:DbColumnName="MeasureDescription" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2147483647" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DataSource" msprop:design-time-name="8b55016c-b8a1-4617-8744-0519fe4ac536" msprop:DbColumnName="DataSource" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="ResultType" msprop:design-time-name="3120c0fb-e93b-4fce-9c78-2cfbd3694324" msprop:DbColumnName="ResultType" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CreateDateTime" msprop:design-time-name="1ece4d7c-91f9-4c19-9c60-83510c17c208" msprop:DbColumnName="CreateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="UpdateDateTime" msprop:design-time-name="01bc6ebd-4064-46b3-b952-1d84f65e35c0" msprop:DbColumnName="UpdateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="SortPriorityAsc" msprop:design-time-name="2f2727cb-3642-43d9-93bb-8589e2916e1f" msprop:DbColumnName="SortPriorityAsc" type="xs:int" minOccurs="0" />
+                  <xs:element name="MeasureShortName" msprop:design-time-name="b65969a4-960f-4815-b94c-4be342c3f182" msprop:DbColumnName="MeasureShortName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="UnitType" msprop:design-time-name="7379c433-e7e7-4e35-9fab-e6140572dd9a" msprop:DbColumnName="UnitType" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DATE_DIM" msprop:design-time-name="355b1412-b73b-4049-961d-4b74bf0381bb" msprop:IsLogical="True" msprop:FriendlyName="DATE_DIM" msprop:DbTableName="DATE_DIM" msprop:TableType="View" msprop:QueryDefinition="SELECT        DT_KEY, DATE_VALUE, CONVERT(smallint, DAY_OF_MONTH) AS DAY_OF_MONTH, CONVERT(smallint, MONTH_NUMBER) AS MONTH_NUMBER, &#xD;&#xA;                         CONVERT(smallint, YEAR_VALUE) AS YEAR_VALUE, CONVERT(smallint, DAY_OF_WEEK) AS DAY_OF_WEEK, DAY_NAME, MONTH_NAME, CONVERT(smallint, &#xD;&#xA;                         DAY_OF_YEAR) AS DAY_OF_YEAR, CONVERT(smallint, MONTH_OF_YEAR) AS MONTH_OF_YEAR, CONVERT(smallint, DATEPART(WW, DATE_VALUE)) &#xD;&#xA;                         AS WEEK_OF_YEAR, HOLIDAY_INDICATOR, WORKDAY_INDICATOR, WEEKDAY_INDICATOR, WEEKEND_INDICATOR, CONVERT(smallint, QUARTER_OF_YEAR) &#xD;&#xA;                         AS QUARTER_OF_YEAR, SEASON, LAST_DAY_IN_MONTH, LAST_DAY_IN_QUARTER, LAST_DAY_IN_YEAR, CONVERT(varchar(7), DATE_VALUE, 120) AS YearMonth, &#xD;&#xA;                         CONVERT(varchar(4), DATEPART([year], DATE_VALUE)) + ' Q' + CONVERT(varchar(1), DATEPART(quarter, DATE_VALUE)) AS YearQuarter, CONVERT(varchar(10), &#xD;&#xA;                         DATE_VALUE, 120) AS DateLabel&#xD;&#xA;FROM            DATE_DIM WITH (nolock)" msprop:QueryBuilder="SpecificQueryBuilder">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DT_KEY" msprop:design-time-name="44eb0ee0-de27-4a28-8044-cfd6e7e773b0" msprop:DbColumnName="DT_KEY" msprop:FriendlyName="DT_KEY" type="xs:int" minOccurs="0" />
+                  <xs:element name="DATE_VALUE" msprop:design-time-name="987fe81f-89fe-4a88-9813-f81c2275a6a0" msprop:DbColumnName="DATE_VALUE" msprop:FriendlyName="DATE_VALUE" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="DAY_OF_MONTH" msprop:design-time-name="ae31d848-ff07-44a0-a37d-493ec7b8c533" msprop:DbColumnName="DAY_OF_MONTH" msprop:FriendlyName="DAY_OF_MONTH" type="xs:short" minOccurs="0" />
+                  <xs:element name="MONTH_NUMBER" msprop:design-time-name="cd03b9c3-4984-4a7f-ae55-d0dc65c1be81" msprop:DbColumnName="MONTH_NUMBER" msprop:FriendlyName="MONTH_NUMBER" type="xs:short" minOccurs="0" />
+                  <xs:element name="YEAR_VALUE" msprop:design-time-name="1a28f89d-9f96-4bda-b152-351dc3d2ba4a" msprop:DbColumnName="YEAR_VALUE" msprop:FriendlyName="YEAR_VALUE" type="xs:short" minOccurs="0" />
+                  <xs:element name="DAY_OF_WEEK" msprop:design-time-name="e1587fdd-6253-442a-a295-d25bbb8068db" msprop:DbColumnName="DAY_OF_WEEK" msprop:FriendlyName="DAY_OF_WEEK" type="xs:short" minOccurs="0" />
+                  <xs:element name="DAY_NAME" msprop:design-time-name="3a44c76a-88b2-45d1-b314-fe38d30cfc7f" msprop:DbColumnName="DAY_NAME" msprop:FriendlyName="DAY_NAME" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="9" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MONTH_NAME" msprop:design-time-name="c8fab6a8-d5bc-40a2-a067-0c4176d94102" msprop:DbColumnName="MONTH_NAME" msprop:FriendlyName="MONTH_NAME" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="9" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DAY_OF_YEAR" msprop:design-time-name="2ea1daa7-30a8-4824-98e5-946fdfe6314f" msprop:DbColumnName="DAY_OF_YEAR" msprop:FriendlyName="DAY_OF_YEAR" type="xs:short" minOccurs="0" />
+                  <xs:element name="MONTH_OF_YEAR" msprop:design-time-name="cf9f36dc-8d02-4064-9361-866f01075a79" msprop:DbColumnName="MONTH_OF_YEAR" msprop:FriendlyName="MONTH_OF_YEAR" type="xs:short" minOccurs="0" />
+                  <xs:element name="WEEK_OF_YEAR" msprop:design-time-name="d1f55adf-d9a8-4c38-b3da-c429e2b594f1" msprop:DbColumnName="WEEK_OF_YEAR" msprop:FriendlyName="WEEK_OF_YEAR" type="xs:short" minOccurs="0" />
+                  <xs:element name="HOLIDAY_INDICATOR" msprop:design-time-name="3dc52b5f-7e04-474a-bebb-9aa919eae956" msprop:DbColumnName="HOLIDAY_INDICATOR" msprop:FriendlyName="HOLIDAY_INDICATOR" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="WORKDAY_INDICATOR" msprop:design-time-name="7f3d776d-a106-48ec-8cc2-aca2c708366d" msprop:DbColumnName="WORKDAY_INDICATOR" msprop:FriendlyName="WORKDAY_INDICATOR" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="WEEKDAY_INDICATOR" msprop:design-time-name="f48f4a1e-f1da-4dca-bea1-3ee00c800a82" msprop:DbColumnName="WEEKDAY_INDICATOR" msprop:FriendlyName="WEEKDAY_INDICATOR" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="WEEKEND_INDICATOR" msprop:design-time-name="d0459c76-d1bb-4b34-9a2f-ad56e2612086" msprop:DbColumnName="WEEKEND_INDICATOR" msprop:FriendlyName="WEEKEND_INDICATOR" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="QUARTER_OF_YEAR" msprop:design-time-name="e565b6ad-067d-4c96-a557-db2d9e66968c" msprop:DbColumnName="QUARTER_OF_YEAR" msprop:FriendlyName="QUARTER_OF_YEAR" type="xs:short" minOccurs="0" />
+                  <xs:element name="SEASON" msprop:design-time-name="45271253-9d65-4e66-821c-d68dbcb59f6e" msprop:DbColumnName="SEASON" msprop:FriendlyName="SEASON" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="6" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="LAST_DAY_IN_MONTH" msprop:design-time-name="99aac1f4-a3d8-4a84-89f7-89b7d24e55f0" msprop:DbColumnName="LAST_DAY_IN_MONTH" msprop:FriendlyName="LAST_DAY_IN_MONTH" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="LAST_DAY_IN_QUARTER" msprop:design-time-name="7cc189d4-929d-4f50-9ab2-13959115a88f" msprop:DbColumnName="LAST_DAY_IN_QUARTER" msprop:FriendlyName="LAST_DAY_IN_QUARTER" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="LAST_DAY_IN_YEAR" msprop:design-time-name="b9ed5e54-598f-4075-8abd-299f329d0fa6" msprop:DbColumnName="LAST_DAY_IN_YEAR" msprop:FriendlyName="LAST_DAY_IN_YEAR" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="YearMonth" msprop:DbColumnName="YearMonth" msprop:design-time-name="304bc96d-c515-4043-aa18-62c88a1fed42" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="YearQuarter" msprop:DbColumnName="YearQuarter" msprop:design-time-name="ec5e3abb-a381-4c63-a28d-4cf67c6678e3" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DateLabel" msprop:DbColumnName="DateLabel" msprop:design-time-name="e3ab308b-fcf3-4d13-9592-d9f985c61bed" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_EM_SPAN_DIM" msprop:design-time-name="72ae089e-03a5-4ccc-8233-4148846fe25a" msprop:FriendlyName="EM_SpanDim" msprop:DbSchemaName="dbo" msprop:DbTableName="EM_SpanDim" msprop:TableType="Table">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="SpanKey" msprop:design-time-name="92d13e35-576c-4e45-87d6-86e998d1f90c" msprop:DbColumnName="SpanKey" type="xs:int" />
+                  <xs:element name="SpanType" msprop:design-time-name="3beebd6d-88bf-4275-9098-6f30e84cdf82" msprop:DbColumnName="SpanType" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="SpanDescription" msprop:design-time-name="a6c4a486-68d0-4a0a-a629-cc1de113db7c" msprop:DbColumnName="SpanDescription" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2147483647" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_EM_IndexDefinitionDim" msprop:design-time-name="f47de9c1-d919-492b-bd87-7336f1bb231c" msprop:FriendlyName="EM_IndexDefinitionDim" msprop:DbSchemaName="dbo" msprop:DbTableName="EM_IndexDefinitionDim" msprop:TableType="Table" msprop:QueryBuilder="SpecificQueryBuilder">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="IndexDefinitionKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:design-time-name="2ef31846-953f-4e58-b407-40617342bd9e" msprop:DbColumnName="IndexDefinitionKey" msprop:FriendlyName="IndexDefinitionKey" type="xs:long" />
+                  <xs:element name="IndexSrcKey" msprop:design-time-name="5145a883-3c8c-4ab8-9eca-559470a8f35c" msprop:DbColumnName="IndexSrcKey" msprop:FriendlyName="IndexSrcKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="IndexName" msprop:design-time-name="5400824f-e57a-4655-bc2f-ff157051f3d8" msprop:DbColumnName="IndexName" msprop:FriendlyName="IndexName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IndexDescription" msprop:design-time-name="da630dcf-ba14-48ce-b114-574d68d286ef" msprop:DbColumnName="IndexDescription" msprop:FriendlyName="IndexDescription" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2147483647" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CreateDateTime" msprop:design-time-name="a0d4d01e-b26f-4087-a557-3c9ed2af64ef" msprop:DbColumnName="CreateDateTime" msprop:FriendlyName="CreateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="UpdateDateTime" msprop:design-time-name="36610519-aeac-4479-b58f-d7e8bd81964e" msprop:DbColumnName="UpdateDateTime" msprop:FriendlyName="UpdateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="SortPriorityAsc" msprop:design-time-name="06072a5d-9df6-43b0-9013-67f49ec044ab" msprop:DbColumnName="SortPriorityAsc" msprop:FriendlyName="SortPriorityAsc" type="xs:int" minOccurs="0" />
+                  <xs:element name="IndexShortName" msprop:design-time-name="f3d013d2-230f-4218-a118-1adfa6cb69c4" msprop:DbColumnName="IndexShortName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_TimeDim" msprop:design-time-name="933b1edf-9666-482a-9754-048eac6e149e" msprop:FriendlyName="TimeDim" msprop:DbSchemaName="dbo" msprop:DbTableName="TimeDim" msprop:TableType="Table">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TimeKey" msprop:design-time-name="c33ff655-4ec5-4293-bb2a-f0050936b6ef" msprop:DbColumnName="TimeKey" msprop:FriendlyName="TimeKey" type="xs:int" />
+                  <xs:element name="Time" msprop:design-time-name="2c3d1a39-a36d-4140-9281-76f1fff1ae25" msprop:DbColumnName="Time" msprop:FriendlyName="Time">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="11" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Time24" msprop:design-time-name="6bcd4b6d-c0e4-4c44-a7f5-a33c9fe8c43b" msprop:DbColumnName="Time24" msprop:FriendlyName="Time24">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="8" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="HourName" msprop:design-time-name="3cd0d330-29d1-4d5a-97cb-54b34f26f049" msprop:DbColumnName="HourName" msprop:FriendlyName="HourName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="5" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MinuteName" msprop:design-time-name="c0bba348-b23a-4fd7-9ae8-751970b40c7b" msprop:DbColumnName="MinuteName" msprop:FriendlyName="MinuteName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="8" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="HourNumber" msprop:design-time-name="005e66f5-d159-4bc8-bc79-40f9e6ae367b" msprop:DbColumnName="HourNumber" msprop:FriendlyName="HourNumber" type="xs:unsignedByte" />
+                  <xs:element name="Hour24" msprop:design-time-name="056cf803-d432-4462-968c-c119ab889cfe" msprop:DbColumnName="Hour24" msprop:FriendlyName="Hour24" type="xs:unsignedByte" />
+                  <xs:element name="MinuteNumber" msprop:design-time-name="0ea99050-fa7b-4e04-8cf9-56aab9b0b291" msprop:DbColumnName="MinuteNumber" msprop:FriendlyName="MinuteNumber" type="xs:unsignedByte" />
+                  <xs:element name="SecondNumber" msprop:design-time-name="db410920-eddf-42a6-b386-f45218fe641c" msprop:DbColumnName="SecondNumber" msprop:FriendlyName="SecondNumber" type="xs:unsignedByte" />
+                  <xs:element name="AMPM" msprop:design-time-name="8c7b00b2-abc0-411b-a1fc-aa5a6c5831d2" msprop:DbColumnName="AMPM" msprop:FriendlyName="AMPM">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="ElapsedSeconds" msprop:design-time-name="3d576bac-6aeb-4d0d-ad37-eaef29992701" msprop:DbColumnName="ElapsedSeconds" msprop:FriendlyName="ElapsedSeconds" type="xs:int" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_EM_MeasureResultDetailFact" msprop:design-time-name="7fb8b8a5-ab7a-48d3-9de5-32503a71144d" msprop:IsLogical="True" msprop:FriendlyName="EM_MeasureResultDetailFact" msprop:DbTableName="EM_MeasureResultDetailFact" msprop:TableType="View" msprop:QueryDefinition="SELECT        MeasureResultDetailKey, MeasureResultKey, MeasureResultDetailSrcKey, MeasureDefinitionKey, MetricDefinitionKey, IndexDefinitionKey, SpanKey, &#xD;&#xA;                         NumeratorValue, DenominatorValue, MeasureResultAttributesKey1, MeasureResultAttributesKey2, MeasureResultAttributesKey3, MeasureResultAttributesKey4, &#xD;&#xA;                         MeasureResultAttributesKey5, MeasureResultAttributesKey6, MeasureResultAttributesKey7, MeasureResultAttributesKey8, MeasureResultAttributesKey9, &#xD;&#xA;                         MeasureResultAttributesKey10, MeasureResultAttributesKey11, MeasureResultAttributesKey12, MeasureResultAttributesKey13, MeasureResultAttributesKey14, &#xD;&#xA;                         MeasureResultAttributesKey15, MeasureResultAttributesKey16, MeasureResultAttributesKey17, MeasureResultAttributesKey18, MeasureResultAttributesKey19, &#xD;&#xA;                         MeasureResultAttributesKey20, PeriodDateStartKey, PeriodTimeStartKey, PeriodDateEndKey, PeriodTimeEndKey, InsertDateTime, UpdateDateTime, Comments, &#xD;&#xA;                         Deleted&#xD;&#xA;FROM            EM_MeasureResultDetailFact&#xD;&#xA;WHERE        (Deleted = 0)" msprop:QueryBuilder="SpecificQueryBuilder">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="MeasureResultDetailKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:design-time-name="d8e654eb-7302-409a-b826-de68c9850baf" msprop:DbColumnName="MeasureResultDetailKey" msprop:FriendlyName="MeasureResultDetailKey" type="xs:long" />
+                  <xs:element name="MeasureResultDetailSrcKey" msprop:design-time-name="3fbefbd6-9780-44a0-ad8e-8f0d20d07ce1" msprop:DbColumnName="MeasureResultDetailSrcKey" msprop:FriendlyName="MeasureResultDetailSrcKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureDefinitionKey" msprop:design-time-name="62de2890-99a4-4c05-94eb-39a54b6b96e0" msprop:DbColumnName="MeasureDefinitionKey" msprop:FriendlyName="MeasureDefinitionKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="NumeratorValue" msprop:design-time-name="68330f9e-3298-4e64-93a7-6c083e4a086e" msprop:DbColumnName="NumeratorValue" msprop:FriendlyName="NumeratorValue" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="DenominatorValue" msprop:design-time-name="1ac0bde1-ad31-4db2-a255-2d758dab7127" msprop:DbColumnName="DenominatorValue" msprop:FriendlyName="DenominatorValue" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey1" msprop:design-time-name="7472d1d1-2248-405d-b81c-dd203f6d0526" msprop:DbColumnName="MeasureResultAttributesKey1" msprop:FriendlyName="MeasureResultAttributesKey1" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey2" msprop:design-time-name="3ccc5c5c-17b7-44a3-9115-8f9d61f516d7" msprop:DbColumnName="MeasureResultAttributesKey2" msprop:FriendlyName="MeasureResultAttributesKey2" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey3" msprop:design-time-name="8b3c431d-502e-4ca2-8395-28a617e5556d" msprop:DbColumnName="MeasureResultAttributesKey3" msprop:FriendlyName="MeasureResultAttributesKey3" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey4" msprop:design-time-name="27d88509-c748-4595-ac24-b9d741f9dd1b" msprop:DbColumnName="MeasureResultAttributesKey4" msprop:FriendlyName="MeasureResultAttributesKey4" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey5" msprop:design-time-name="aa268f8a-22d4-43a3-b439-832bbcccab5e" msprop:DbColumnName="MeasureResultAttributesKey5" msprop:FriendlyName="MeasureResultAttributesKey5" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey6" msprop:design-time-name="bbbcec3d-20e2-420c-a7b8-1a24f29ce917" msprop:DbColumnName="MeasureResultAttributesKey6" msprop:FriendlyName="MeasureResultAttributesKey6" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey7" msprop:design-time-name="ce272ae1-7b27-41fd-abe2-8844158fdbe7" msprop:DbColumnName="MeasureResultAttributesKey7" msprop:FriendlyName="MeasureResultAttributesKey7" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey8" msprop:design-time-name="fc458015-1899-4e79-b6cb-12e96d474494" msprop:DbColumnName="MeasureResultAttributesKey8" msprop:FriendlyName="MeasureResultAttributesKey8" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey9" msprop:design-time-name="96b8b52b-d4bc-4795-b1dd-e309e0624ca1" msprop:DbColumnName="MeasureResultAttributesKey9" msprop:FriendlyName="MeasureResultAttributesKey9" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey10" msprop:design-time-name="5892e324-0547-4b13-a608-a7a167f62283" msprop:DbColumnName="MeasureResultAttributesKey10" msprop:FriendlyName="MeasureResultAttributesKey10" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey11" msprop:design-time-name="6fea8eaa-3374-4488-b8e8-a7a2f44d06e8" msprop:DbColumnName="MeasureResultAttributesKey11" msprop:FriendlyName="MeasureResultAttributesKey11" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey12" msprop:design-time-name="c75552d5-d7ce-4de1-8000-fb6c032dd744" msprop:DbColumnName="MeasureResultAttributesKey12" msprop:FriendlyName="MeasureResultAttributesKey12" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey13" msprop:design-time-name="404421c6-1628-4380-b790-f4ec7a0ed582" msprop:DbColumnName="MeasureResultAttributesKey13" msprop:FriendlyName="MeasureResultAttributesKey13" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey14" msprop:design-time-name="4e91e38a-57a8-4ca4-93c9-3a78600daf33" msprop:DbColumnName="MeasureResultAttributesKey14" msprop:FriendlyName="MeasureResultAttributesKey14" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey15" msprop:design-time-name="125a077b-9933-4259-a9a1-3389b9917fb4" msprop:DbColumnName="MeasureResultAttributesKey15" msprop:FriendlyName="MeasureResultAttributesKey15" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey16" msprop:design-time-name="7a5130b6-dbd8-45b8-8344-31620fd00f03" msprop:DbColumnName="MeasureResultAttributesKey16" msprop:FriendlyName="MeasureResultAttributesKey16" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey17" msprop:design-time-name="930a65d0-8cab-4cb2-a612-a27940a86ea2" msprop:DbColumnName="MeasureResultAttributesKey17" msprop:FriendlyName="MeasureResultAttributesKey17" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey18" msprop:design-time-name="2af4d17a-efd7-444a-98d7-e412f26a0892" msprop:DbColumnName="MeasureResultAttributesKey18" msprop:FriendlyName="MeasureResultAttributesKey18" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey19" msprop:design-time-name="d820891d-642e-4191-8720-4baaa20de8c8" msprop:DbColumnName="MeasureResultAttributesKey19" msprop:FriendlyName="MeasureResultAttributesKey19" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureResultAttributesKey20" msprop:design-time-name="c4340dd7-7c0e-4f3a-af38-6ae82e50a278" msprop:DbColumnName="MeasureResultAttributesKey20" msprop:FriendlyName="MeasureResultAttributesKey20" type="xs:long" minOccurs="0" />
+                  <xs:element name="PeriodDateStartKey" msprop:design-time-name="4748f52a-9c64-461c-b956-5ec8f0049575" msprop:DbColumnName="PeriodDateStartKey" msprop:FriendlyName="PeriodDateStartKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="PeriodTimeStartKey" msprop:design-time-name="ae114c93-b982-4f32-a4a5-d190581ed8f6" msprop:DbColumnName="PeriodTimeStartKey" msprop:FriendlyName="PeriodTimeStartKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="PeriodDateEndKey" msprop:design-time-name="43426de4-2359-40b5-9156-1dc095932551" msprop:DbColumnName="PeriodDateEndKey" msprop:FriendlyName="PeriodDateEndKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="PeriodTimeEndKey" msprop:design-time-name="313248db-cc65-4370-a886-bc623cab1993" msprop:DbColumnName="PeriodTimeEndKey" msprop:FriendlyName="PeriodTimeEndKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="InsertDateTime" msprop:design-time-name="5e97157e-80cc-4776-8103-adb1692ac1d8" msprop:DbColumnName="InsertDateTime" msprop:FriendlyName="InsertDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="UpdateDateTime" msprop:design-time-name="7ee5ef76-b24d-432c-b462-108c40daf365" msprop:DbColumnName="UpdateDateTime" msprop:FriendlyName="UpdateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="Comments" msprop:design-time-name="2385e43f-3860-417a-b181-b9c697a6a92f" msprop:DbColumnName="Comments" msprop:FriendlyName="Comments" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2147483647" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MetricDefinitionKey" msprop:design-time-name="5250c9d8-b58a-4107-8248-e31f8b7dcd57" msprop:DbColumnName="MetricDefinitionKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="IndexDefinitionKey" msprop:design-time-name="357e6851-2847-49a5-9303-83c0a39a56fa" msprop:DbColumnName="IndexDefinitionKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="SpanKey" msprop:design-time-name="357ec3c6-1d06-4f8b-9cf9-c7aad8f3d7c8" msprop:DbColumnName="SpanKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="MeasureResultKey" msprop:design-time-name="4c526a0a-a7d2-4f18-892e-b7b10d246e73" msprop:DbColumnName="MeasureResultKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="Deleted" msprop:design-time-name="4658f559-2a87-42ef-b7c8-de2f5e037d0f" msprop:DbColumnName="Deleted" type="xs:unsignedByte" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_EM_MeasureResultAttributeDim" msprop:design-time-name="a94e878e-50c7-4d54-821d-548a962ccf84" msprop:IsLogical="True" msprop:FriendlyName="EM_MeasureResultAttributeDim" msprop:DbTableName="EM_MeasureResultAttributeDim" msprop:TableType="View" msprop:QueryDefinition="SELECT        MeasureResultAttributesKey, AttributeName, REPLACE(RTRIM(AttributeValue1), CHAR(9), '') AS AttributeValue1, AttributeSourceInfoSourceKey, AttributeDataSource, &#xD;&#xA;                         AttributeSourceTable, AttributeSourceColumn&#xD;&#xA;FROM            EM_MeasureResultAttributeDim" msprop:QueryBuilder="SpecificQueryBuilder">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="MeasureResultAttributesKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:design-time-name="8ee62488-d061-44ad-8250-ce160a41133a" msprop:DbColumnName="MeasureResultAttributesKey" msprop:FriendlyName="MeasureResultAttributesKey" type="xs:long" />
+                  <xs:element name="AttributeName" msprop:design-time-name="01f0e7ee-4019-47e2-bc0b-2fac0d9e0295" msprop:DbColumnName="AttributeName" msprop:FriendlyName="AttributeName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="AttributeValue1" msprop:design-time-name="d24ed789-97c0-453c-8b36-bd9e81cc3c75" msprop:DbColumnName="AttributeValue1" msprop:FriendlyName="AttributeValue1" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="8000" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="AttributeSourceInfoSourceKey" msprop:design-time-name="5ce4826f-8bdc-4010-b2cd-5ebea91aafa0" msprop:DbColumnName="AttributeSourceInfoSourceKey" msprop:FriendlyName="AttributeSourceInfoSourceKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="AttributeDataSource" msprop:design-time-name="2fee3588-0382-4de9-8aac-23bf6cf820bf" msprop:DbColumnName="AttributeDataSource" msprop:FriendlyName="AttributeDataSource" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="AttributeSourceTable" msprop:design-time-name="f7c1c4b4-b2aa-4a92-9ce9-9c3a35561f5e" msprop:DbColumnName="AttributeSourceTable" msprop:FriendlyName="AttributeSourceTable" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="AttributeSourceColumn" msprop:design-time-name="039b01d5-c223-4c17-a77c-668a4b8d3b8d" msprop:DbColumnName="AttributeSourceColumn" msprop:FriendlyName="AttributeSourceColumn" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="MeasureMetricIndex" msprop:design-time-name="cf4bf346-ed7d-4040-80b8-3a94aa36e83c" msprop:IsLogical="True" msprop:FriendlyName="MeasureMetricIndex" msprop:DbTableName="MeasureMetricIndex" msprop:TableType="View" msprop:Description="" msprop:QueryDefinition="SELECT DISTINCT &#xD;&#xA;                         EM_MetricDefinitionDim.MetricDefinitionKey, EM_MetricDefinitionDim.MetricDefinitionSrcKey, EM_MetricDefinitionDim.MetricGoalSrcKey, &#xD;&#xA;                         EM_MetricDefinitionDim.MetricName, EM_MetricDefinitionDim.MetricShortName, EM_MetricDefinitionDim.MetricDescription, &#xD;&#xA;                         EM_MetricDefinitionDim.GoalComparisonOperatorValue, EM_MetricDefinitionDim.GoalComparisonOperatorName, EM_MetricDefinitionDim.GoalExceeded, &#xD;&#xA;                         EM_MetricDefinitionDim.GoalMet, EM_MetricDefinitionDim.GoalPartiallyMet, EM_MetricDefinitionDim.MinValue, EM_MetricDefinitionDim.MaxValue, &#xD;&#xA;                         EM_MetricDefinitionDim.ValueType, EM_MetricDefinitionDim.EffectiveDate, EM_MetricDefinitionDim.ExpirationDate, &#xD;&#xA;                         EM_MetricDefinitionDim.CreateDateTime AS MetricCreateDateTime, EM_MetricDefinitionDim.UpdateDateTime AS MetricUpdateDateTime, &#xD;&#xA;                         EM_MeasureDefinitionDim.MeasureDefinitionKey, EM_MeasureDefinitionDim.MeasureDefinitionSourceTable, &#xD;&#xA;                         EM_MeasureDefinitionDim.MeasureDefinitionSourceKey, EM_MeasureDefinitionDim.MeasureName, EM_MeasureDefinitionDim.MeasureShortName, &#xD;&#xA;                         EM_MeasureDefinitionDim.MeasureDescription, EM_MeasureDefinitionDim.DataSource, EM_MeasureDefinitionDim.ResultType, &#xD;&#xA;                         EM_MeasureDefinitionDim.ContainsMeasureDetailData, EM_MeasureDefinitionDim.CreateDateTime AS MeasureCreateDateTime, &#xD;&#xA;                         EM_MeasureDefinitionDim.UpdateDateTime AS MeasureUpdateDateTime, EM_MeasureDefinitionDim.SortPriorityAsc AS MeasureSortPriorityAsc, &#xD;&#xA;                         EM_MeasureDefinitionDim.UnitType, EM_IndexDefinitionDim.IndexDefinitionKey, EM_IndexDefinitionDim.IndexSrcKey, EM_IndexDefinitionDim.IndexName, &#xD;&#xA;                         EM_IndexDefinitionDim.IndexShortName, EM_IndexDefinitionDim.IndexDescription, EM_IndexDefinitionDim.CreateDateTime AS IndexCreateDateTime, &#xD;&#xA;                         EM_IndexDefinitionDim.UpdateDateTime AS IndexUpdateDateTime, EM_IndexDefinitionDim.SortPriorityAsc AS IndexSortPriorityAsc&#xD;&#xA;FROM            EM_MeasureResultFact INNER JOIN&#xD;&#xA;                         EM_MetricDefinitionDim ON EM_MeasureResultFact.MetricDefinitionKey = EM_MetricDefinitionDim.MetricDefinitionKey INNER JOIN&#xD;&#xA;                         EM_MeasureDefinitionDim ON EM_MeasureResultFact.MeasureDefinitionKey = EM_MeasureDefinitionDim.MeasureDefinitionKey INNER JOIN&#xD;&#xA;                         EM_IndexDefinitionDim ON EM_MeasureResultFact.IndexDefinitionKey = EM_IndexDefinitionDim.IndexDefinitionKey" msprop:QueryBuilder="SpecificQueryBuilder">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="MetricDefinitionKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:design-time-name="668734b2-9d29-42ef-9ec9-8af18b3cdcdd" msprop:DbColumnName="MetricDefinitionKey" msprop:FriendlyName="MetricDefinitionKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MetricDefinitionSrcKey" msprop:design-time-name="d8f0e9d1-c57f-41a5-b2a8-48d422c37889" msprop:DbColumnName="MetricDefinitionSrcKey" msprop:FriendlyName="MetricDefinitionSrcKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MetricGoalSrcKey" msprop:design-time-name="964d1291-96f3-4bd6-8218-7ca5542cbf34" msprop:DbColumnName="MetricGoalSrcKey" msprop:FriendlyName="MetricGoalSrcKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MetricName" msprop:design-time-name="633f4d9f-4ca2-4945-a318-653aba3630cd" msprop:DbColumnName="MetricName" msprop:FriendlyName="MetricName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MetricShortName" msprop:design-time-name="ec33d5c4-6400-48ec-8894-e329815e59e8" msprop:DbColumnName="MetricShortName" msprop:FriendlyName="MetricShortName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MetricDescription" msprop:design-time-name="5ba4051b-61e8-46ca-953c-186be48dbc1f" msprop:DbColumnName="MetricDescription" msprop:FriendlyName="MetricDescription" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="GoalComparisonOperatorValue" msprop:design-time-name="5392c492-dbb7-4a84-b886-2483d88bd9f3" msprop:DbColumnName="GoalComparisonOperatorValue" msprop:FriendlyName="GoalComparisonOperatorValue" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="5" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="GoalComparisonOperatorName" msprop:design-time-name="7d2297d4-b4f5-4518-bf82-46340987d4e4" msprop:DbColumnName="GoalComparisonOperatorName" msprop:FriendlyName="GoalComparisonOperatorName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="GoalExceeded" msprop:design-time-name="c75bc125-86a4-4382-a570-96d366cf6bba" msprop:DbColumnName="GoalExceeded" msprop:FriendlyName="GoalExceeded" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="GoalMet" msprop:design-time-name="7f6988dd-7c54-4250-bdde-75dd5ab405a2" msprop:DbColumnName="GoalMet" msprop:FriendlyName="GoalMet" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="GoalPartiallyMet" msprop:design-time-name="fc9b5f5d-878e-41a6-9455-e1e388b2c40d" msprop:DbColumnName="GoalPartiallyMet" msprop:FriendlyName="GoalPartiallyMet" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="MinValue" msprop:design-time-name="a7984b94-abc3-4e4e-9b89-1e119921fa65" msprop:DbColumnName="MinValue" msprop:FriendlyName="MinValue" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="MaxValue" msprop:design-time-name="5a29e6df-8310-4b05-9228-9e264011c05b" msprop:DbColumnName="MaxValue" msprop:FriendlyName="MaxValue" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="ValueType" msprop:design-time-name="b51f329b-031f-40f4-924e-1de002351d3a" msprop:DbColumnName="ValueType" msprop:FriendlyName="ValueType" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="EffectiveDate" msprop:design-time-name="566fa6c4-602a-4f0c-b016-c873c47acf5a" msprop:DbColumnName="EffectiveDate" msprop:FriendlyName="EffectiveDate" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="ExpirationDate" msprop:design-time-name="7928298f-7cb0-4caf-87fe-31917d411b92" msprop:DbColumnName="ExpirationDate" msprop:FriendlyName="ExpirationDate" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="MeasureDefinitionKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:design-time-name="6f0140ef-b1de-42ab-b75f-a50df0da866d" msprop:DbColumnName="MeasureDefinitionKey" msprop:FriendlyName="MeasureDefinitionKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureDefinitionSourceTable" msprop:design-time-name="a8abf06f-4d2a-4c99-9a63-0c2ed9e7f257" msprop:DbColumnName="MeasureDefinitionSourceTable" msprop:FriendlyName="MeasureDefinitionSourceTable" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MeasureDefinitionSourceKey" msprop:design-time-name="d30e060a-171e-446a-ada6-3e4c72e1d3a2" msprop:DbColumnName="MeasureDefinitionSourceKey" msprop:FriendlyName="MeasureDefinitionSourceKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="MeasureName" msprop:design-time-name="7d8cbd7f-5e58-4de5-9f98-52e5f4df1d47" msprop:DbColumnName="MeasureName" msprop:FriendlyName="MeasureName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MeasureShortName" msprop:design-time-name="7ac48c2e-a742-4bfe-9389-eea12ef6497c" msprop:DbColumnName="MeasureShortName" msprop:FriendlyName="MeasureShortName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MeasureDescription" msprop:design-time-name="4ce40a86-dfee-433b-9133-77a09005dc7f" msprop:DbColumnName="MeasureDescription" msprop:FriendlyName="MeasureDescription" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2147483647" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DataSource" msprop:design-time-name="98e2e960-6be9-41f5-8577-5564747b2d2e" msprop:DbColumnName="DataSource" msprop:FriendlyName="DataSource" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="ResultType" msprop:design-time-name="d9d4e0e8-024c-406e-9744-502f8148bd1e" msprop:DbColumnName="ResultType" msprop:FriendlyName="ResultType" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="ContainsMeasureDetailData" msprop:design-time-name="255634c3-9a6a-451b-a350-4a44800070c5" msprop:DbColumnName="ContainsMeasureDetailData" msprop:FriendlyName="ContainsMeasureDetailData" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="UnitType" msprop:design-time-name="58715068-d19b-4cd4-95df-ba7b2ff32088" msprop:DbColumnName="UnitType" msprop:FriendlyName="UnitType" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IndexDefinitionKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:design-time-name="21edb645-6fed-47f4-8625-117dbef0bf3b" msprop:DbColumnName="IndexDefinitionKey" msprop:FriendlyName="IndexDefinitionKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="IndexSrcKey" msprop:design-time-name="e20fa7ad-9623-43be-9139-384eecb32d0f" msprop:DbColumnName="IndexSrcKey" msprop:FriendlyName="IndexSrcKey" type="xs:long" minOccurs="0" />
+                  <xs:element name="IndexName" msprop:design-time-name="6c26a5f4-0ea8-46c2-aeed-caae2432783c" msprop:DbColumnName="IndexName" msprop:FriendlyName="IndexName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IndexShortName" msprop:design-time-name="281e0e25-58e7-4e37-aa26-da077e2df436" msprop:DbColumnName="IndexShortName" msprop:FriendlyName="IndexShortName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IndexDescription" msprop:design-time-name="6de711c5-df59-498c-ba6a-0191b87f898d" msprop:DbColumnName="IndexDescription" msprop:FriendlyName="IndexDescription" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2147483647" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MetricCreateDateTime" msprop:design-time-name="6d3cedf1-a76b-4a70-84ac-fec1681ecad3" msprop:DbColumnName="MetricCreateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="MetricUpdateDateTime" msprop:design-time-name="4eb46fff-dc33-406e-979e-656820aca21f" msprop:DbColumnName="MetricUpdateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="MeasureCreateDateTime" msprop:design-time-name="a34bf47b-84be-4283-bad1-4a3d0e86cf09" msprop:DbColumnName="MeasureCreateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="MeasureUpdateDateTime" msprop:design-time-name="bda11320-4ef9-4a25-93fe-93c6bd53d7f5" msprop:DbColumnName="MeasureUpdateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="MeasureSortPriorityAsc" msprop:design-time-name="d7ea6128-3322-4384-b4e1-8be643b700ac" msprop:DbColumnName="MeasureSortPriorityAsc" type="xs:int" minOccurs="0" />
+                  <xs:element name="IndexCreateDateTime" msprop:design-time-name="de12a8e2-5f28-4d83-9ebc-fa07bce195f5" msprop:DbColumnName="IndexCreateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="IndexUpdateDateTime" msprop:design-time-name="c3fe5bf2-0818-42c4-9483-082737dd3348" msprop:DbColumnName="IndexUpdateDateTime" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="IndexSortPriorityAsc" msprop:design-time-name="306fd4ce-b94b-4c62-a075-30c563692716" msprop:DbColumnName="IndexSortPriorityAsc" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_EM_METRIC_DEFINITION_DIM" />
+          <xs:field xpath="MetricDefinitionKey" />
+        </xs:unique>
+        <xs:unique name="dbo_EM_MEASURE_RESULT_FACT_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_EM_MEASURE_RESULT_FACT" />
+          <xs:field xpath="MeasureResultKey" />
+        </xs:unique>
+        <xs:unique name="dbo_EM_MEASURE_DEFINITION_DIM_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_EM_MEASURE_DEFINITION_DIM" />
+          <xs:field xpath="MeasureDefinitionKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DATE_DIM_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DATE_DIM" />
+          <xs:field xpath="DT_KEY" />
+        </xs:unique>
+        <xs:unique name="dbo_EM_SPAN_DIM_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_EM_SPAN_DIM" />
+          <xs:field xpath="SpanKey" />
+        </xs:unique>
+        <xs:unique name="dbo_EM_IndexDefinitionDim_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_EM_IndexDefinitionDim" />
+          <xs:field xpath="IndexDefinitionKey" />
+        </xs:unique>
+        <xs:unique name="dbo_TimeDim_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_TimeDim" />
+          <xs:field xpath="TimeKey" />
+        </xs:unique>
+        <xs:unique name="dbo_EM_MeasureResultDetailFact_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_EM_MeasureResultDetailFact" />
+          <xs:field xpath="MeasureResultDetailKey" />
+        </xs:unique>
+        <xs:unique name="dbo_EM_MeasureResultAttributeDim_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_EM_MeasureResultAttributeDim" />
+          <xs:field xpath="MeasureResultAttributesKey" />
+        </xs:unique>
+        <xs:unique name="MeasureMetricIndex_Constraint1" msdata:ConstraintName="Constraint1" msprop:IsLogical="True" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//MeasureMetricIndex" />
+          <xs:field xpath="MeasureDefinitionKey" />
+          <xs:field xpath="MetricDefinitionKey" />
+          <xs:field xpath="IndexDefinitionKey" />
+        </xs:unique>
+      </xs:element>
+      <xs:annotation>
+        <xs:appinfo>
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim7" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey7" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim19" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey19" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailtFact_TimeDim_END" msdata:parent="dbo_TimeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="TimeKey" msdata:childkey="PeriodTimeEndKey" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim12" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey12" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim2" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey2" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey1" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim11" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey11" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim13" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey13" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailtFact_TimeDim_START" msdata:parent="dbo_TimeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="TimeKey" msdata:childkey="PeriodTimeStartKey" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim9" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey9" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim6" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey6" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim4" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey4" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim15" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey15" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim5" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey5" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim14" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey14" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim3" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey3" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim18" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey18" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim17" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey17" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim20" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey20" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim10" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey10" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim16" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey16" msprop:IsLogical="True" />
+          <msdata:Relationship name="FK_EM_MeasureResultDetailFact_EM_MeasureResultAttributeDim8" msdata:parent="dbo_EM_MeasureResultAttributeDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureResultAttributesKey" msdata:childkey="MeasureResultAttributesKey8" msprop:IsLogical="True" />
+          <msdata:Relationship name="EM_MeasureResultFact-EM_MeasureDefinitionDim" msdata:parent="dbo_EM_MEASURE_DEFINITION_DIM" msdata:child="dbo_EM_MEASURE_RESULT_FACT" msdata:parentkey="MeasureDefinitionKey" msdata:childkey="MeasureDefinitionKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultFact-EM_MetricDefinitionDim" msdata:parent="dbo_EM_METRIC_DEFINITION_DIM" msdata:child="dbo_EM_MEASURE_RESULT_FACT" msdata:parentkey="MetricDefinitionKey" msdata:childkey="MetricDefinitionKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultFact-EM_SpanDim" msdata:parent="dbo_EM_SPAN_DIM" msdata:child="dbo_EM_MEASURE_RESULT_FACT" msdata:parentkey="SpanKey" msdata:childkey="SpanKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultFact-DATE_DIM" msdata:parent="dbo_DATE_DIM" msdata:child="dbo_EM_MEASURE_RESULT_FACT" msdata:parentkey="DT_KEY" msdata:childkey="PeriodDateStartKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultFact-DATE_DIM1" msdata:parent="dbo_DATE_DIM" msdata:child="dbo_EM_MEASURE_RESULT_FACT" msdata:parentkey="DT_KEY" msdata:childkey="PeriodDateEndKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultFact-EM_IndexDefinitionDim" msdata:parent="dbo_EM_IndexDefinitionDim" msdata:child="dbo_EM_MEASURE_RESULT_FACT" msdata:parentkey="IndexDefinitionKey" msdata:childkey="IndexDefinitionKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultFact-TimeDim" msdata:parent="dbo_TimeDim" msdata:child="dbo_EM_MEASURE_RESULT_FACT" msdata:parentkey="TimeKey" msdata:childkey="PeriodTimeStartKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultFact-TimeDim1" msdata:parent="dbo_TimeDim" msdata:child="dbo_EM_MEASURE_RESULT_FACT" msdata:parentkey="TimeKey" msdata:childkey="PeriodTimeEndKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultDetailFact-DATE_DIM" msdata:parent="dbo_DATE_DIM" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="DT_KEY" msdata:childkey="PeriodDateStartKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultDetailFact-DATE_DIM1" msdata:parent="dbo_DATE_DIM" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="DT_KEY" msdata:childkey="PeriodDateEndKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultDetailFact-EM_MetricDefinitionDim" msdata:parent="dbo_EM_METRIC_DEFINITION_DIM" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MetricDefinitionKey" msdata:childkey="MetricDefinitionKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultDetailFact-EM_IndexDefinitionDim" msdata:parent="dbo_EM_IndexDefinitionDim" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="IndexDefinitionKey" msdata:childkey="IndexDefinitionKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultDetailFact-EM_SpanDim" msdata:parent="dbo_EM_SPAN_DIM" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="SpanKey" msdata:childkey="SpanKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultDetailFact-EM_MeasureDefinitionDim" msdata:parent="dbo_EM_MEASURE_DEFINITION_DIM" msdata:child="dbo_EM_MeasureResultDetailFact" msdata:parentkey="MeasureDefinitionKey" msdata:childkey="MeasureDefinitionKey" msprop:IsLogical="True" msprop:Description="" />
+          <msdata:Relationship name="EM_MeasureResultFact-MeasureMetricIndex" msdata:parent="MeasureMetricIndex" msdata:child="dbo_EM_MEASURE_RESULT_FACT" msdata:parentkey="MeasureDefinitionKey MetricDefinitionKey IndexDefinitionKey" msdata:childkey="MeasureDefinitionKey MetricDefinitionKey IndexDefinitionKey" msprop:IsLogical="True" msprop:Description="" />
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:schema>
+    <HPXR_EM xmlns="" />
+  </Schema>
+</DataSourceView>

@@ -1,0 +1,226 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="2c118d18-cace-4488-8353-83af60cf6c81" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>EM Measure Result Attribute Dim</ID>
+  <Name>EM Measure Result Attribute Dim</Name>
+  <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="3" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1554" scrolltop="-9962" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="9022" y="21431" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="EM_MeasureResultAttributeDim" left="20" top="0" logicalid="2" controlid="1" masterid="0" hint1="0" hint2="0" width="5001" height="3995" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="00080000891300009b0f0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_EM_MeasureResultAttributeDim" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-1554</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-9962</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T08:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="7ff6ea5e-5abc-41da-a0a1-439443a00ea1">
+    <DataSourceViewID>HPXR_EM</DataSourceViewID>
+  </Source>
+  <UnknownMember>Visible</UnknownMember>
+  <ErrorConfiguration dwd:design-time-name="9976a4d5-e1aa-4ec6-a05d-31c5baaf3e78">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <DimensionPermissions>
+    <DimensionPermission dwd:design-time-name="c035272f-d615-47cb-8873-726db8b2483c">
+      <ID>DimensionPermission</ID>
+      <Name>DimensionPermission</Name>
+      <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+      <RoleID>Role</RoleID>
+      <ReadDefinition>Allowed</ReadDefinition>
+      <Read>Allowed</Read>
+    </DimensionPermission>
+    <DimensionPermission dwd:design-time-name="377b4ffd-443b-471c-89a8-8fdb47686573">
+      <ID>DimensionPermission 1</ID>
+      <Name>DimensionPermission 1</Name>
+      <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+      <RoleID>Role 1</RoleID>
+      <Read>Allowed</Read>
+      <Write>Allowed</Write>
+    </DimensionPermission>
+  </DimensionPermissions>
+  <Attributes>
+    <Attribute dwd:design-time-name="13b2a7c4-d04f-4a5e-ac70-13562818dd2d">
+      <ID>Measure Result Attributes Key</ID>
+      <Name>Measure Result Attributes Key</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="c30bdc29-30d1-4cef-8bda-b7773b37a885">
+          <DataType>BigInt</DataType>
+          <NullProcessing>UnknownMember</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="04dee712-fff6-4ee9-aeb1-3f2e3ffe39b3">
+            <TableID>dbo_EM_MeasureResultAttributeDim</TableID>
+            <ColumnID>MeasureResultAttributesKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="df1cdbe1-2ccd-4ada-a4d3-0330910a03ae">
+          <AttributeID>Attribute Name</AttributeID>
+          <Name>Attribute Name</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="a84abf01-d1bf-4d9b-9812-e8ae1ea21da1">
+          <AttributeID>Attribute Value1</AttributeID>
+          <Name>Attribute Value</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="005e90a7-a52c-4e82-87d1-c046337a22a8">
+          <AttributeID>Attribute Data Source</AttributeID>
+          <Name>Attribute Data Source</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="2902a083-7673-4091-9d0b-f27f15d43830">
+          <AttributeID>Attribute Source Table</AttributeID>
+          <Name>Attribute Source Table</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="ada910a7-087d-431b-a724-f1867a60f833">
+          <AttributeID>Attribute Source Column</AttributeID>
+          <Name>Attribute Source Column</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="48a74e3c-2188-4ad1-b9b2-0602ed9c2cc1">
+      <ID>Attribute Name</ID>
+      <Name>Attribute Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="e7ae76e1-fa53-4d04-868e-4c8a0fec45c2">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="88d31d5f-a38a-40d1-a715-9e2da10b9391">
+            <TableID>dbo_EM_MeasureResultAttributeDim</TableID>
+            <ColumnID>AttributeName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="e87b59ea-b47f-4964-95bb-d9d3cd43c4e7">
+      <ID>Attribute Value1</ID>
+      <Name>Attribute Value</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d81564ff-c36b-43a5-8f70-3975ce027994">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <NullProcessing>Preserve</NullProcessing>
+          <Collation>Latin1_General_CS_AS</Collation>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="d1b67003-1318-404b-9e59-f9586aa01b8f">
+            <TableID>dbo_EM_MeasureResultAttributeDim</TableID>
+            <ColumnID>AttributeValue1</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="65dd4ef6-9510-44d1-a5ee-61f55abb4eeb">
+      <ID>Attribute Data Source</ID>
+      <Name>Attribute Data Source</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="8da8e47c-e6c2-4a31-9b1f-ca57cb195e47">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="78edcfe9-9475-4601-9340-1355aaaac70d">
+            <TableID>dbo_EM_MeasureResultAttributeDim</TableID>
+            <ColumnID>AttributeDataSource</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="c1ae30d9-dfaa-4111-b34b-0d200c613704">
+      <ID>Attribute Source Table</ID>
+      <Name>Attribute Source Table</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="0b5dfd9f-b1b7-4466-b506-5815c286ebd6">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="9d5a7044-3f1d-4915-8121-a235707b4e48">
+            <TableID>dbo_EM_MeasureResultAttributeDim</TableID>
+            <ColumnID>AttributeSourceTable</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="cd7ffcc5-7116-4302-90c4-d1800d6baa0e">
+      <ID>Attribute Source Column</ID>
+      <Name>Attribute Source Column</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="77d87ac5-9e10-4621-a111-f204625a655c">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="49923e3a-39d4-4b79-9c32-4dc8396c9a7e">
+            <TableID>dbo_EM_MeasureResultAttributeDim</TableID>
+            <ColumnID>AttributeSourceColumn</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

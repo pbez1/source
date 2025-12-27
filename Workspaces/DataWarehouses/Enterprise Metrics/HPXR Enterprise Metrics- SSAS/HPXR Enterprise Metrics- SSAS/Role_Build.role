@@ -1,0 +1,18 @@
+﻿<Role xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="f1b65b4d-0603-471f-b717-e192fcb526ce" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Role 1</ID>
+  <Name>Role_Build</Name>
+  <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+  <Description>Build Role for sqlreporting</Description>
+  <Members>
+    <Member>
+      <Name>PACIFICSOURCE\sqlreporting</Name>
+    </Member>
+    <Member>
+      <Name>PACIFICSOURCE\etldv</Name>
+    </Member>
+    <Member>
+      <Name>PACIFICSOURCE\informatica_service</Name>
+    </Member>
+  </Members>
+</Role>

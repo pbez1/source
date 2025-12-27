@@ -1,0 +1,1 @@
+Invoke-Command -ComputerName "SPF-dxcg" -ScriptBlock { Register-PSSessionConfiguration -Name DxCG -RunAsCredential 'pacificsource\dxcg' -Force }

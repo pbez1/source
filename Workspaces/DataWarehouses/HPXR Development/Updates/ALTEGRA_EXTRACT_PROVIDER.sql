@@ -1,0 +1,86 @@
+USE [HPXR]
+GO
+
+/****** Object:  Table [dbo].[ALTEGRA_EXTRACT_PROVIDER]    Script Date: 7/7/2014 9:23:06 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+SET ANSI_PADDING ON
+GO
+
+CREATE TABLE [dbo].[ALTEGRA_EXTRACT_PROVIDER](
+	[PROVIDER_ID] [varchar](255) NULL,
+	[FIRST_NAME] [varchar](80) NULL,
+	[LAST_NAME] [varchar](255) NULL,
+	[PROVIDER_MID_INITIAL] [varchar](80) NULL,
+	[PROVIDER_TITLE] [varchar](80) NULL,
+	[ADDRESS_1] [varchar](255) NULL,
+	[ADDRESS_2] [varchar](255) NULL,
+	[CITY] [varchar](80) NULL,
+	[STATE] [varchar](20) NULL,
+	[ZIP_CODE] [varchar](20) NULL,
+	[TAXONOMY_CODE] [varchar](20) NULL,
+	[TAX_ID] [varchar](20) NULL,
+	[MAID_NO] [varchar](20) NULL,
+	[LICENSE_NO] [varchar](20) NULL,
+	[DEA] [varchar](20) NULL,
+	[SPECIALTY] [varchar](20) NULL,
+	[TYPE] [varchar](255) NULL,
+	[PCP_INDICATOR] [varchar](20) NULL,
+	[MA_TYPE] [varchar](20) NULL,
+	[EFF_DATE] [varchar](8) NULL,
+	[TERM_DATE] [varchar](8) NULL,
+	[PHARMACY_NABP] [varchar](20) NULL,
+	[COMMON_PRACTICIONER_ID] [varchar](20) NULL,
+	[BOARD_CERT] [varchar](20) NULL,
+	[SPECIALIST_PCP] [varchar](20) NULL,
+	[CURRENT_PAR_IND] [varchar](20) NULL,
+	[ORIG_PROVIDER_ID] [varchar](255) NULL,
+	[PROVIDER_CLASS] [varchar](20) NULL,
+	[NPI] [varchar](20) NULL,
+	[PROVIDER_NAME] [varchar](255) NULL,
+	[SPECIALTY_DESC] [varchar](255) NULL,
+	[VENDOR_ID] [varchar](20) NULL,
+	[PRIMARY_LOCATION] [varchar](1) NULL,
+	[ADDRESS_TYPE] [varchar](80) NULL,
+	[SERVICE_LOCATION_ID] [varchar](255) NULL,
+	[PHONE_NUMBER] [varchar](20) NULL,
+	[USER_DEFINED1] [varchar](50) NULL,
+	[USER_DEFINED2] [varchar](50) NULL,
+	[USER_DEFINED3] [varchar](50) NULL,
+	[USER_DEFINED4] [varchar](50) NULL,
+	[USER_DEFINED5] [varchar](50) NULL,
+	[USER_DEFINED6] [varchar](50) NULL,
+	[USER_DEFINED7] [varchar](50) NULL,
+	[USER_DEFINED8] [varchar](50) NULL,
+	[USER_DEFINED9] [varchar](50) NULL,
+	[USER_DEFINED10] [varchar](50) NULL,
+	[USER_DEFINED11] [varchar](50) NULL,
+	[USER_DEFINED12] [varchar](50) NULL,
+	[USER_DEFINED13] [varchar](50) NULL,
+	[USER_DEFINED14] [varchar](50) NULL,
+	[USER_DEFINED15] [varchar](50) NULL,
+	[USER_DEFINED16] [varchar](50) NULL,
+	[USER_DEFINED17] [varchar](50) NULL,
+	[USER_DEFINED18] [varchar](50) NULL,
+	[USER_DEFINED19] [varchar](50) NULL,
+	[USER_DEFINED20] [varchar](50) NULL,
+	[PROV_KEY] [int] NOT NULL,
+	[EXTRACT_FILE_KEY] [int] NOT NULL
+) ON [PRIMARY]
+
+GO
+
+SET ANSI_PADDING OFF
+GO
+
+--ALTER TABLE [dbo].[ALTEGRA_EXTRACT_PROVIDER] ADD  DEFAULT ((0)) FOR [PROV_KEY]
+--GO
+
+ALTER TABLE [dbo].[ALTEGRA_EXTRACT_PROVIDER] ADD  DEFAULT ((0)) FOR [EXTRACT_FILE_KEY]
+GO
+
+

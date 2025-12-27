@@ -1,0 +1,17 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{D183A3D8-5FD8-494B-B014-37F57B35E655}") = "ASPEN_REPORTING_REFRESHES", "ASPEN_REPORTING_REFRESHES\ASPEN_REPORTING_REFRESHES.dtproj", "{26BEA8FE-253D-404A-97D7-9B5F1144F431}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{26BEA8FE-253D-404A-97D7-9B5F1144F431}.Development|Default.ActiveCfg = Development
+		{26BEA8FE-253D-404A-97D7-9B5F1144F431}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

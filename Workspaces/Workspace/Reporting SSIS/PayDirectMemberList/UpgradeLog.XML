@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type='text/xsl' href='_UpgradeReport_Files/UpgradeReport.xslt'?><UpgradeLog>
+<Properties><Property Name="Solution" Value="PayDirectMemberList">
+</Property><Property Name="Solution File" Value="\\hackberry\CodeRepository\DBA\PayDirectMemberList\PayDirectMemberList.sln">
+</Property><Property Name="Date" Value="Tuesday, November 15, 2011">
+</Property><Property Name="Time" Value="8:42 AM">
+</Property></Properties><Event ErrorLevel="0" Project="" Source="PayDirectMemberList.sln" Description="Solution converted successfully">
+</Event><Event ErrorLevel="3" Project="" Source="PayDirectMemberList.sln" Description="Converted">
+</Event></UpgradeLog>

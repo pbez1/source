@@ -1,0 +1,555 @@
+
+/*
+
+Script:  CCS4582_711_RX_Data.sql
+Developer:  Jody Pilsworth
+Date: 6/22/2015
+
+Description: Script for adding new RX 711 Data to HPXR
+
+Ticket:  CCS#4582
+
+Update Log:
+Change Date		Developer			Change description
+-------------------------------------------------------------------------------
+06/22/2015		Jody Pilsworth		Created
+
+*/
+
+
+-- Recreating 711 Rx Stage table to trim unused fields
+USE [HPXR_STAGE]
+GO
+DROP TABLE [stage].[RX_711]
+GO
+CREATE TABLE [stage].[RX_711]
+(
+	[PROCESSOR_NO] [varchar](10) NOT NULL,
+	[BATCH_NO] [varchar](5) NOT NULL,
+	[PHARM_NO] [varchar](15) NULL,
+	[RX_NO] [varchar](12) NULL,
+	[FILLED_DT] [varchar](8) NULL,
+	[NDC_NO] [varchar](11) NOT NULL,
+	[DRUG_DESC] [varchar](30) NULL,
+	[NEW_REFILL_CD] [varchar](2) NULL,
+	[METRIC_QTY] [numeric](10, 3) NULL,
+	[DAYS_SUPPLY_CNT] [varchar](3) NULL,
+	--[COST_BASIS_CD] [varchar](2) NULL,
+	--[INGRED_COST_AMT] [numeric](9, 2) NULL,
+	--[DISPENSE_FEE_AMT] [numeric](9, 2) NULL,
+	[COPAY_AMT] [numeric](9, 2) NULL,
+	--[SALES_TAX_AMT] [numeric](8, 2) NULL,
+	[BILLED_AMT] [numeric](9, 2) NULL,
+	[PATIENT_FIRST_NM] [varchar](12) NULL,
+	[PATIENT_LAST_NM] [varchar](15) NULL,
+	[BIRTH_DT] [varchar](8) NULL,
+	[SEX_CD] [varchar](1) NULL,
+	[CARDHOLDER_NO] [varchar](18) NULL,
+	[RELATION_CD] [varchar](1) NULL,
+	[GROUP_NO] [varchar](18) NULL,
+	--[HOME_PLAN_CD] [varchar](3) NULL,
+	--[HOST_PLAN_CD] [varchar](3) NULL,
+	--[PRESCRBR_NO] [varchar](15) NULL,
+	[DIAG_CD] [varchar](6) NULL,
+	[CARDHOLDER_FIRST_NM] [varchar](12) NULL,
+	[CARDHOLDER_LAST_NM] [varchar](15) NULL,
+	--[PRIORAUTH_MEDCERT_CD1] [varchar](12) NULL,
+	--[PRIORAUTH_MEDCERT_CD2] [varchar](7) NULL,
+	--[CUST_LOC_CD] [varchar](2) NULL,
+	--[RESUB_CYCLE_CNT] [varchar](2) NULL,
+	[RX_WRITE_DT] [varchar](8) NULL,
+	[DAW_PROD_SELECT_CD] [varchar](1) NULL,
+	--[PERSON_CD] [varchar](3) NULL,
+	--[OTH_COVRG_CD] [varchar](2) NULL,
+	--[ELIG_CLARIFY_CD] [varchar](1) NULL,
+	[COMPOUND_CD] [varchar](1) NULL,
+	--[REFILLS_AUTH_CNT] [varchar](2) NULL,
+	--[SVC_LEVEL_CD] [varchar](2) NULL,
+	--[RX_ORIGIN_CD] [varchar](1) NULL,
+	--[RX_DENY_CLARIFY_CD] [varchar](2) NULL,
+	--[PRIMARY_PRESCRBR_NO] [varchar](10) NULL,
+	--[CLINIC_NO] [varchar](5) NULL,
+	[DRUG_TYPE_CD] [varchar](1) NULL,
+	[PRESCRBR_LAST_NM] [varchar](15) NULL,
+	--[POSTAGE_CLAIM_AMT] [numeric](4, 2) NULL,
+	[UNIT_DOSE_CD] [varchar](1) NULL,
+	--[OTH_PAYOR_AMT] [numeric](9, 2) NULL,
+	--[DAYS_SUPPLY_BASIS_CD] [varchar](1) NULL,
+	--[FULL_AWP_AMT] [numeric](9, 2) NULL,
+	--[MASTER_CARRIER_CD] [varchar](4) NULL,
+	--[SUB_CARRIER_CD] [varchar](4) NULL,
+	[CLAIM_PAID_REV_CD] [varchar](1) NULL,
+	--[RX711_SUB_GROUP_NM] [varchar](20) NULL,
+	[PLAN_DESIG_CD] [varchar](1) NULL,
+	[ADJCT_DT] [varchar](8) NULL,
+	--[ADMIN_FEE_AMT] [numeric](9, 2) NULL,
+	--[CAP_AMT] [numeric](9, 2) NULL,
+	--[INGRED_COST_SUB_AMT] [numeric](9, 2) NULL,
+	--[MEMBER_NON_COPAY_AMT] [numeric](9, 2) NULL,
+	--[MEMBER_PAY_CD] [varchar](2) NULL,
+	--[INCENT_FEE_AMT] [numeric](8, 2) NULL,
+	--[CLAIM_ADJ_AMT] [numeric](6, 2) NULL,
+	--[CLAIM_ADJ_CD] [varchar](2) NULL,
+	[FORMULARY_CD] [varchar](1) NULL,
+	[GCN_CD] [varchar](14) NULL,
+	[THERAPY_CLASS_CD] [varchar](6) NULL,
+	--[PHARM_TYPE_CD] [varchar](1) NULL,
+	--[BILLED_BASIS_CD] [varchar](2) NULL,
+	[UCR_AMT] [numeric](9, 2) NULL,
+	[CLAIM_PAID_DT] [varchar](8) NULL,
+	--[BENE_CD] [varchar](10) NULL,
+	--[DRUG_STRENGTH_TXT] [varchar](10) NULL,
+	--[ORIG_MEMBER_NO] [varchar](2) NULL,
+	[INJURY_DT] [varchar](8) NULL,
+	--[WC_FEE_AMT] [numeric](9, 2) NULL,
+	[RX711_REF_NO] [varchar](14) NOT NULL,
+	--[WC_CLIENT_CUST_NO] [varchar](20) NULL,
+	--[PLAN_TYPE_CD] [varchar](10) NULL,
+	--[RX711_ADJCT_REF_NO] [varchar](9) NOT NULL,
+	--[RX711_ANCILLARY_AMT] [numeric](9, 2) NULL,
+	[PARTIAL_FILL_STAT_CD] [varchar](1) NULL,
+	[RX711_DT] [varchar](8) NULL,
+	--[FSA_VENDOR_CD] [varchar](2) NULL,
+	--[PICA_DRUG_CD] [varchar](1) NULL,
+	--[CLAIM_SUBMIT_AMT] [numeric](9, 2) NULL,
+	--[DISALLOW_AMT] [numeric](9, 2) NULL,
+	[FED_DRUG_CLASS_CD] [varchar](1) NULL,
+	--[DEDUCT_AMT] [numeric](9, 2) NULL,
+	--[BENE_COPAY_AMT] [varchar](1) NULL,
+	--[CLAIM_PROC_TYPE_CD] [varchar](1) NULL,
+	--[INDEMNITY_TIER_NO] [varchar](4) NULL,
+	--[PARTD_COVERED_DRUG_CD] [varchar](1) NULL,
+	--[RETRO_LICS_CD] [varchar](1) NULL,
+	--[RETRO_LICS_AMT] [numeric](9, 2) NULL,
+	--[LICS_AMT] [numeric](9, 2) NULL,
+	--[PARTB_DRUG_CD] [varchar](1) NULL,
+	--[PARTB_CLAIM_CD] [varchar](1) NULL,
+	[NPI_PRESCRBR_QUAL_CD] [varchar](2) NULL,
+	[NPI_PRESCRBR_NO] [varchar](10) NULL,
+	[NPI_PHARM_QUAL_CD] [varchar](2) NULL,
+	[NPI_PHARM_NO] [varchar](10) NULL,
+	--[HRA_APPLIED_AMT] [numeric](11, 2) NULL,
+	--[RX711_THERAPY_CLASS_CD] [varchar](6) NULL,
+	--[HIC_NO] [varchar](12) NULL,
+	--[HRA_CD] [varchar](1) NULL,
+	--[DOSAGE_CD] [varchar](4) NULL,
+	--[LOW_INCOME_CD] [varchar](1) NULL,
+	[ROUTE_ADMIN_CD] [varchar](2) NULL,
+	--[DEA_SCHED_CD] [varchar](1) NULL,
+	--[COPAY_BENE_OPTION_CD] [varchar](10) NULL,
+	--[GPI_CD] [varchar](14) NULL,
+	--[PRESCRBR_SPCLTY_CD] [varchar](10) NULL,
+	--[VALUE_CD] [varchar](18) NULL,
+	--[PRIMARY_CARE_PHARM_NO] [varchar](18) NULL,
+	--[OIG_CD] [varchar](1) NULL,
+	[CREATEDATE] [datetime] NOT NULL,
+	[LASTUPDATE] [datetime] NULL,
+	[FILE_NAME] [varchar](256) NOT NULL,
+ CONSTRAINT [PK_RX_711] PRIMARY KEY CLUSTERED 
+(
+	[PROCESSOR_NO] ASC,
+	[BATCH_NO] ASC,
+	[RX711_REF_NO] ASC
+) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 95) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+-- Create AK index on [RX711_REF_NO]
+CREATE UNIQUE INDEX AK_RX_711 ON stage.RX_711 (RX711_REF_NO ASC)
+GO 
+
+-- Create Covering index
+--CREATE INDEX IX1_RX_711 ON stage.RX_711 
+--(
+--	RX711_REF_NO ASC
+--	,
+--	,
+--	,
+--	,
+--	,
+--)
+--GO 
+
+-- Create Preload Table:
+Drop Table stage.RX_711_PRELOAD
+GO
+Select *
+Into stage.RX_711_PRELOAD
+From stage.RX_711
+Where 1=0
+GO
+Alter Table stage.RX_711_PRELOAD
+Add [CLAIM_ID_ADJ_TO] varchar(20)
+GO
+Alter Table stage.RX_711_PRELOAD
+Add [CLAIM_ID_ADJ_FROM] varchar(20)
+GO
+Alter Table stage.RX_711_PRELOAD
+Add [CLAIM_TYPE] char(1)
+CONSTRAINT AddClmTypeDflt
+DEFAULT 'M' WITH VALUES;
+GO
+Alter Table stage.RX_711_PRELOAD
+Add [CLAIM_SUB_TYPE] char(1)
+CONSTRAINT AddClmSubTypeDflt
+DEFAULT 'M' WITH VALUES;
+GO
+Alter Table stage.RX_711_PRELOAD
+Add [CSPD_CAT] char(1)
+CONSTRAINT AddCspdCatDflt
+DEFAULT 'K' WITH VALUES;
+GO
+Alter Table stage.RX_711_PRELOAD
+Add [CLAIM_STATUS] char(2)
+GO
+Alter Table stage.RX_711_PRELOAD
+Add [ORIG_DAYS_SUPPLY_CNT] [varchar](3)
+GO
+Alter Table stage.RX_711_PRELOAD
+Add [ORIG_METRIC_QTY] [numeric](10, 3)
+GO
+Alter Table stage.RX_711_PRELOAD
+Add [ORIG_COPAY_AMT] [numeric](9, 2)
+GO
+Alter Table stage.RX_711_PRELOAD
+Add [ORIG_BILLED_AMT] [numeric](9, 2)
+GO
+
+-- RX_CLAIMLINE_DIM Cleanup:
+/*
+Select RX_CLAIM_TYPE_CD,RX_CLAIM_TYPE_DESC,Count(*)
+From HPXR.dbo.RXCLAIMLINE_DIM
+Group By RX_CLAIM_TYPE_CD,RX_CLAIM_TYPE_DESC
+ORDER By RX_CLAIM_TYPE_CD,RX_CLAIM_TYPE_DESC
+*/
+Update HPXR.dbo.RXCLAIMLINE_DIM
+Set RX_CLAIM_TYPE_DESC = 'RECAP claims'
+Where RX_CLAIM_TYPE_CD = '20' AND RX_CLAIM_TYPE_DESC = '';
+Update HPXR.dbo.RXCLAIMLINE_DIM
+Set RX_CLAIM_TYPE_DESC = 'Unknown'
+Where RX_CLAIM_TYPE_DESC = '' OR RX_CLAIM_TYPE_DESC IS NULL;
+GO
+ 
+
+-- Fixing [dbo].[ZZ_WORKING_CLAIM_ADJ]; expanding Claim ID fields to 20 chars
+DROP TABLE HPXR.dbo.ZZ_WORKING_CLAIM_ADJ;
+GO
+CREATE TABLE HPXR.dbo.ZZ_WORKING_CLAIM_ADJ
+(
+	[ADJFROM_CLCL_ID] [char](20) NOT NULL,
+	[ADJFROM_CLCL_CUR_STS] [char](2) NOT NULL,
+	[ADJFROM_CLCL_LAST_ACT_DTM] [integer] NOT NULL,
+	[ADJFROM_CLCL_PAID_DT] [integer] NOT NULL,
+--	[ADJFROM_CLCL_PA_PAID_AMT] [money] NULL,
+	[ADJFROM_CLCL_TOT_CHG] [money] NULL,
+	[ADJFROM_CLCL_TOT_PAYABLE] [money] NULL,
+	[ADJTO_CLCL_ID] [char](20) NULL,
+	[ADJTO_CLCL_CUR_STS] [char](2) NULL,
+	[ADJTO_CLCL_LAST_ACT_DTM] [integer] NULL,
+	[ADJTO_CLCL_PAID_DT] [integer] NULL,
+--	[ADJTO_CLCL_PA_PAID_AMT] [money] NULL,
+	[ADJTO_CLCL_TOT_CHG] [money] NULL,
+	[ADJTO_CLCL_TOT_PAYABLE] [money] NULL,
+	[HX_CLCL_ID] [char](20) NULL,
+	[HX_CLCL_CUR_STS] [char](2) NULL,
+	[HX_CLCL_LAST_ACT_DTM] [integer] NULL,
+	[HX_CLCL_PAID_DT] [integer] NULL,
+--	[HX_CLCL_PA_PAID_AMT] [money] NULL,
+	[HX_CLCL_TOT_CHG] [money] NULL,
+	[HX_CLCL_TOT_PAYABLE] [money] NULL,
+	[UPDATE_CD] [varchar](2) NULL,
+	[ADJTO_LINES_FLAG] [char](1) NULL,
+	[HX_ADJTO_LINES_FLAG] [char](1) NULL,
+	[SOURCE_CD] [varchar](10) NULL,
+	[SOURCE_DESC] [varchar](50) NULL,
+	[SOURCE_GRP] [varchar](50) NULL,
+ CONSTRAINT [PK_ZZ_WORKING_CLAIM_ADJ] PRIMARY KEY CLUSTERED 
+(
+	[ADJFROM_CLCL_ID] ASC
+	--[ADJTO_CLCL_ID] ASC,
+	--[HX_CLCL_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 80) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+
+/*
+
+-- Testing:
+
+-- Deleting RX 711 Data to Reprocess:
+--=============================================
+Delete CF
+From HPXR.dbo.CLAIM_FACT AS CF
+	Inner Join HPXR.dbo.CLAIM_DIM AS CD
+		ON CF.CLAIM_KEY = CD.CLAIM_KEY
+Where CD.SOURCE_CD = 'RX711'
+
+Delete RF
+FROM dbo.RXCLAIMLINE_FACT AS RF
+	INNER JOIN dbo.RXCLAIMLINE_DIM AS RD 
+		ON RD.RXCLAIMLINE_KEY = RF.RXCLAIMLINE_KEY
+			AND RD.DATA_SOURCE_CD = 'RX711'
+
+Delete HPXR.dbo.RXCLAIMLINE_DIM
+Where DATA_SOURCE_CD = 'RX711'
+
+Delete HPXR.dbo.CLAIM_DIM
+Where SOURCE_CD = 'RX711'
+
+--=============================================
+
+Select *
+From HPXR.dbo.RXCLAIMLINE_DIM
+Where DATA_SOURCE_CD = 'RX711'
+
+Select CD.*,CF.*
+From HPXR.dbo.CLAIM_FACT AS CF
+	Inner Join HPXR.dbo.CLAIM_DIM AS CD
+		ON CF.CLAIM_KEY = CD.CLAIM_KEY
+Where 
+	CD.SOURCE_CD = 'RX711'
+
+-- Checking RXCLAIMLINE_DIM:
+Select *
+From HPXR.dbo.RXCLAIMLINE_DIM
+Where DATA_SOURCE_CD = 'RX711'
+
+Delete HPXR.dbo.RXCLAIMLINE_DIM
+Where DATA_SOURCE_CD = 'RX711'
+
+Delete RF
+FROM dbo.RXCLAIMLINE_FACT AS RF
+	INNER JOIN dbo.RXCLAIMLINE_DIM AS RD 
+		ON RD.RXCLAIMLINE_KEY = RF.RXCLAIMLINE_KEY
+			AND RD.DATA_SOURCE_CD = 'RX711'
+
+Select RD.*,RF.*
+FROM dbo.RXCLAIMLINE_FACT AS RF
+	INNER JOIN dbo.RXCLAIMLINE_DIM AS RD 
+		ON RD.RXCLAIMLINE_KEY = RF.RXCLAIMLINE_KEY
+			AND RD.DATA_SOURCE_CD = 'RX711'
+Where CLAIM_ID = '05914085000760'
+
+-- Checking CLAIM_DIM:
+Select *
+From HPXR.dbo.CLAIM_DIM
+Where SOURCE_CD = 'RX711'
+
+Delete HPXR.dbo.CLAIM_DIM
+Where SOURCE_CD = 'RX711'
+
+-- Checking CLAIM_FACT:
+Select CD.*,CF.*
+From HPXR.dbo.CLAIM_FACT AS CF Inner Join HPXR.dbo.CLAIM_DIM AS CD ON CF.CLAIM_KEY = CD.CLAIM_KEY
+Where CD.SOURCE_CD = 'RX711'
+
+Delete CF
+From HPXR.dbo.CLAIM_FACT AS CF Inner Join HPXR.dbo.CLAIM_DIM AS CD ON CF.CLAIM_KEY = CD.CLAIM_KEY
+Where CD.SOURCE_CD = 'RX711'
+
+Select *
+From DATE_DIM
+
+Select CD.*,CF.*
+From HPXR.dbo.CLAIM_FACT AS CF 
+ Inner Join HPXR_STAGE.stage.RX_711 AS RX ON CF.CLAIM_ID = RX.RX711_REF_NO
+ Inner Join HPXR.dbo.CLAIM_DIM AS CD ON CF.CLAIM_KEY = CD.CLAIM_KEY
+ Inner Join HPXR.dbo.AUDIT_DIM AS AD ON CF.UPD_AUDIT_KEY = AD.AUDIT_KEY
+Where AD.RUN_DT >= '7/16/2015'
+
+Select CD.*,CF.*
+From HPXR.dbo.CLAIM_FACT AS CF 
+ --Inner Join HPXR_STAGE.stage.RX_711 AS RX ON CF.CLAIM_ID = RX.RX711_REF_NO
+ Inner Join HPXR.dbo.CLAIM_DIM AS CD ON CF.CLAIM_KEY = CD.CLAIM_KEY
+Where CF.CLAIM_ID IN ('02512209009757','05912227000401')
+
+Select *
+From HPXR_STAGE.stage.RX_711 AS RX
+Where CLAIM_PAID_REV_CD = 'R'
+
+Select *
+From HPXR_STAGE.stage.RX_711 AS RX
+Where RX_NO = '584402'	--RX711_REF_NO IN ('05913016001654')
+
+Select RX711_REF_NO, RX.*
+From HPXR_STAGE.stage.RX_711 AS RX
+ Left Join HPXR.dbo.CLAIM_FACT AS CF ON CF.CLAIM_ID = RX.RX711_REF_NO
+Where CF.CLAIM_ID IS NULL 
+
+Select CD.*,CF.*
+From HPXR.dbo.CLAIM_FACT AS CF 
+ Inner Join HPXR.dbo.CLAIM_DIM AS CD ON CF.CLAIM_KEY = CD.CLAIM_KEY
+-- Inner Join HPXR_STAGE.stage.RX_711 AS RX ON CF.CLAIM_ID = RX.RX711_REF_NO
+Where CF.CLAIM_ID IN ('02512308002897','05912317001142')
+
+--Select CD.*
+--From HPXR.dbo.CLAIM_DIM AS CD
+--Where CLAIM_ID IN ('02512209000346')
+
+Select *
+From HPXR_STAGE.stage.RX_711
+Where BILLED_AMT <> UCR_AMT
+
+Select *
+From HPXR_STAGE.stage.RX_711
+Where RX711_REF_NO IN ('02512308002897','05912317001142')
+
+Select *
+From HPXR_STAGE.stage.RX_711_PRELOAD
+Where RX711_REF_NO IN ('02512308002897','05912317001142')
+
+Select *
+From HPXR_STAGE.stage.RX_711_PRELOAD
+Where RX711_REF_NO IN ('02514215001015')
+
+Select 
+	GSD.GRP_SRCKEY, GSD.SUBGRP_SRCKEY,
+	RD.*,RF.*
+FROM HPXR.dbo.RXCLAIMLINE_FACT AS RF
+	INNER JOIN HPXR.dbo.RXCLAIMLINE_DIM AS RD 
+		ON RD.RXCLAIMLINE_KEY = RF.RXCLAIMLINE_KEY
+			AND RD.DATA_SOURCE_CD = 'RX711'
+	INNER JOIN HPXR.dbo.GROUP_SUBGRP_DIM AS GSD 
+		ON GSD.GRP_SUBGRP_KEY = RF.GRP_SUBGRP_KEY
+Where
+--	RF.RXFILLEDDATEKEY >= 20130101
+	RF.CLAIM_ID IN ('02514215001015')
+	--RF.REFERENCE_ID = '02514215001015'
+Order By GSD.GRP_SRCKEY, GSD.SUBGRP_SRCKEY
+
+Select * From dbo.MEMBER_DIM Where MEDICAID_NUM LIKE '%DD78855%'
+Select * From dbo.MEMBER_DIM
+Where FIRST_NAME Like '%ANAYA%'
+
+Select CD.*,CF.*
+From HPXR.dbo.CLAIM_FACT AS CF 
+ Inner Join HPXR.dbo.CLAIM_DIM AS CD ON CF.CLAIM_KEY = CD.CLAIM_KEY AND CD.SOURCE_CD = 'RX711'
+-- Inner Join HPXR_STAGE.stage.RX_711 AS RX ON CF.CLAIM_ID = RX.RX711_REF_NO
+Where CF.CLAIM_ID IN ('02512308002897','05912317001142')
+Order By CF.CLAIM_ID
+
+Select * From dbo.GROUP_SUBGRP_DIM Where GRP_SUBGRP_KEY = 1333872
+
+Select *
+From HPXR_STAGE.stage.RX_711
+Where [RX711_DT] = '17531111'
+	OR [CLAIM_PAID_DT] = '17531111'
+	OR [ADJCT_DT] = '17531111'
+
+
+SELECT 
+	CLAIM_FACT.INS_AUDIT_KEY as INS_AUDIT_KEY
+	, CLAIM_FACT.CLAIM_KEY as CLAIM_KEY
+	, CLAIM_FACT.RXCLAIMLINE_KEY as RXCLAIMLINE_KEY
+	, RTRIM(CLAIM_FACT.CLAIM_ID) as CLAIM_ID
+	, CLAIM_FACT.CLAIM_NUM as CLAIM_NUM 
+FROM dbo.CLAIM_FACT AS CLAIM_FACT 
+	INNER JOIN dbo.CLAIM_DIM AS CLAIM_DIM 
+		ON CLAIM_DIM.CLAIM_KEY = CLAIM_FACT.CLAIM_KEY
+			AND CLAIM_DIM.SOURCE_CD = 'RX711'
+
+
+-- Vaidation Queries:
+--=====================================================================
+Select Count(*) As RX_711_Count,SUM(BILLED_AMT), SUM(COPAY_AMT)
+From HPXR_STAGE.stage.RX_711
+Where [FILLED_DT] >= '20130101'
+Select Count(*) AS RX_711_PRELOAD_Count,SUM(BILLED_AMT), SUM(COPAY_AMT)
+From HPXR_STAGE.stage.RX_711_PRELOAD
+Where [FILLED_DT] >= '20130101'
+Select Count(*) As CF_711_Count,SUM(CLAIM_PD_AMT), SUM(CLAIM_COPAY_AMT)
+FROM dbo.CLAIM_FACT AS CLAIM_FACT 
+	INNER JOIN dbo.CLAIM_DIM AS CLAIM_DIM 
+		ON CLAIM_DIM.CLAIM_KEY = CLAIM_FACT.CLAIM_KEY
+			AND CLAIM_DIM.SOURCE_CD = 'RX711'
+Select Count(*) As RF_711_Count,SUM(PAIDAMT), SUM([EXCESS_COPAY_AMT])
+FROM dbo.RXCLAIMLINE_FACT AS RF
+	INNER JOIN dbo.RXCLAIMLINE_DIM AS RD 
+		ON RD.RXCLAIMLINE_KEY = RF.RXCLAIMLINE_KEY
+			AND RD.DATA_SOURCE_CD = 'RX711'
+
+--267783	36666565.41	80958.61
+--267783	34365939.60	80958.61
+
+--=====================================================================
+
+Select CF.CLAIM_ID,CF.RXCLAIMLINE_KEY,RF.RXCLAIMLINE_KEY
+FROM dbo.CLAIM_FACT AS CF 
+	INNER JOIN dbo.CLAIM_DIM AS CD 
+		ON CD.CLAIM_KEY = CF.CLAIM_KEY
+			AND CD.SOURCE_CD = 'RX711'
+	INNER JOIN dbo.RXCLAIMLINE_FACT AS RF
+		ON CF.CLAIM_ID = RF.CLAIM_ID
+WHERE
+	CF.RXCLAIMLINE_KEY = 0
+	AND RF.RXCLAIMLINE_KEY > 0
+
+
+-- Post SQL update for Claim Fact RX 711 Load
+UPDATE CF
+SET RXCLAIMLINE_KEY = RF.RXCLAIMLINE_KEY
+FROM dbo.CLAIM_FACT AS CF 
+	INNER JOIN dbo.CLAIM_DIM AS CD 
+		ON CD.CLAIM_KEY = CF.CLAIM_KEY
+			AND CD.SOURCE_CD = 'RX711'
+	INNER JOIN dbo.RXCLAIMLINE_FACT AS RF
+		ON CF.CLAIM_ID = RF.CLAIM_ID
+WHERE
+	CF.RXCLAIMLINE_KEY = 0
+	AND RF.RXCLAIMLINE_KEY > 0;
+
+
+-- Checking 711 Claim Fact data:
+Select Top 500 CD.*,CF.*
+FROM dbo.CLAIM_FACT AS CF 
+	INNER JOIN dbo.CLAIM_DIM AS CD 
+		ON CD.CLAIM_KEY = CF.CLAIM_KEY
+			AND CD.SOURCE_CD = 'RX711'
+
+-- Checking 711 RXCLAIMLINE_FACT data:
+Select RD.*,RF.*
+FROM dbo.RXCLAIMLINE_FACT AS RF
+	INNER JOIN dbo.RXCLAIMLINE_DIM AS RD 
+		ON RD.RXCLAIMLINE_KEY = RF.RXCLAIMLINE_KEY
+			AND RD.DATA_SOURCE_CD = 'RX711'
+
+Select Distinct GENERIC_CD,GENERIC_DESC,BRAND_GENERIC
+From dbo.RXCLAIMLINE_DIM AS RD 
+
+Select Distinct DRUG_TYPE_CD,DRUG_TYPE_DESC,BRAND_GENERIC
+From dbo.DRUG_DIM
+
+Select Distinct NDC_NO, DD.DRUG_TYPE_CD, DD.DRUG_TYPE_DESC, DD.BRAND_GENERIC
+From HPXR_STAGE.stage.RX_711 AS RX Inner Join HPXR.dbo.DRUG_DIM AS DD ON RX.NDC_NO = DD.NDC_CODE
+Order By NDC_NO
+
+
+Select *
+From HPXR_STAGE.stage.RX_711
+
+Select *
+From HPXR_STAGE.stage.RX_711_PRELOAD
+Where RX711_REF_NO = '02515082009225'
+
+Select *
+From HPXR_STAGE.stage.RX_711_PRELOAD
+Where RX711_REF_NO = '02512209002548'
+
+Select * 
+From HPXR.dbo.MEMBER_DIM 
+Where MEDICAID_NUM like '%AH04244G5'
+
+
+Update HPXR_STAGE.stage.RX_711
+Set LASTUPDATE = '1/1/2015'
+Update HPXR_STAGE.stage.RX_711
+Set LASTUPDATE = '7/7/2015'
+
+SELECT RX_711_PRELOAD.RX711_REF_NO, RX_711_PRELOAD.CLAIM_TYPE, RX_711_PRELOAD.CLAIM_SUB_TYPE, RX_711_PRELOAD.CLAIM_STATUS 
+FROM HPXR_STAGE.stage.RX_711_PRELOAD AS RX_711_PRELOAD
+WHERE RX_711_PRELOAD.LASTUPDATE >= '04/15/2015'
+
+
+*/

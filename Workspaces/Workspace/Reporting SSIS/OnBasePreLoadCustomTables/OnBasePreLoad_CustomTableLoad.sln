@@ -1,0 +1,17 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{D183A3D8-5FD8-494B-B014-37F57B35E655}") = "OnBasePreLoad_CustomTableLoad", "OnBasePreLoad_CustomTableLoad.dtproj", "{0E88BB66-4D1E-41FF-9374-E418C23CBF5B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0E88BB66-4D1E-41FF-9374-E418C23CBF5B}.Development|Default.ActiveCfg = Development
+		{0E88BB66-4D1E-41FF-9374-E418C23CBF5B}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

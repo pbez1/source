@@ -1,0 +1,894 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/18/2016 8:19:17 AM"
+  DTS:CreationName="SSIS.Package.3"
+  DTS:CreatorComputerName="SPF-IT-DEV1004"
+  DTS:CreatorName="PACIFICSOURCE\e1004"
+  DTS:Description="DTS Wizard-generated package"
+  DTS:DTSID="{5439AE16-D692-47DD-9740-75FC0CFE841E}"
+  DTS:ExecutableType="SSIS.Package.3"
+  DTS:LastModifiedProductVersion="11.0.5583.0"
+  DTS:LocaleID="1033"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="Load PAML Lab Data - One Time Only"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{6E8E8582-D801-4664-8FB1-270EE09B57DC}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">6</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{55E66459-7707-4CB1-9A89-F6FAF4995C0C}"
+      DTS:ObjectName="DestinationConnectionOLEDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=aspen\reporting;Initial Catalog=HPXR_STAGE;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=false;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceConnectionExcel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{59B590BC-3107-489F-A293-AD5C809F6FE9}"
+      DTS:ObjectName="SourceConnectionExcel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=\\spf-sv-inf1\d$\Informatica\9.1.0\server\infa_shared\SrcFiles\PacificSource HEDIS lab extract 2015 FINAL_A1C.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Create Table Script"
+      DTS:CreationName="Microsoft.SqlServer.Dts.Tasks.ExecuteSQLTask.ExecuteSQLTask, Microsoft.SqlServer.SQLTask, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"
+      DTS:DTSID="{C19E952F-C4B7-42DD-9CEF-2DF84A254A56}"
+      DTS:ExecutableType="Microsoft.SqlServer.Dts.Tasks.ExecuteSQLTask.ExecuteSQLTask, Microsoft.SqlServer.SQLTask, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create Table Script"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{55E66459-7707-4CB1-9A89-F6FAF4995C0C}"
+          SQLTask:SqlStatementSource="CREATE TABLE [stage].[PAML_LAB] (&#xA;[DateOfBirth] datetime,&#xA;[MemberKey] nvarchar(255),&#xA;[Sex] nvarchar(255),&#xA;[PAMLAccctNum] nvarchar(255),&#xA;[MemberName] nvarchar(255),&#xA;[DateOfService] datetime,&#xA;[ClaimID] nvarchar(255),&#xA;[ProcLine] nvarchar(255),&#xA;[CPT] nvarchar(255),&#xA;[Test] nvarchar(255),&#xA;[Modifier] nvarchar(255),&#xA;[ProviderName] nvarchar(255),&#xA;[ProviderID] nvarchar(255),&#xA;[ProviderTIN] nvarchar(255),&#xA;[RESULTS_(completed by LAB)] nvarchar(255),&#xA;[LOINC_(completed by LAB)] nvarchar(255)&#xA;)&#xA;GO&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load PAML Lab Data"
+      DTS:CreationName="SSIS.Pipeline.3"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{F0CC337E-13FC-47C8-9016-AE32A0A0C95B}"
+      DTS:ExecutableType="SSIS.Pipeline.3"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load PAML Lab Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          defaultBufferSize="3145728"
+          version="1">
+          <components>
+            <component
+              refId="Package\Load PAML Lab Data\Destination - PAML_LAB"
+              componentClassID="{4ADA7EAA-136C-4215-8098-D7A7C27FC0D1}"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination - PAML_LAB"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stage].[PAML_LAB]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[DateOfBirth]"
+                      cachedDataType="date"
+                      cachedName="DateOfBirth"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[DateOfBirth]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[DateOfBirth]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[MemberKey]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="MemberKey"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[MemberKey]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[MemberKey]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[Sex]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Sex"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[Sex]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[Sex]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[PAMLAccctNum]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="PAMLAccctNum"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[PAMLAccctNum]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[PAMLAccctNum]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[MemberName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="MemberName"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[MemberName]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[MemberName]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[DateOfService]"
+                      cachedDataType="date"
+                      cachedName="DateOfService"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[DateOfService]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[DateOfService]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[ClaimID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ClaimID"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[ClaimID]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ClaimID]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[ProcLine]"
+                      cachedDataType="r8"
+                      cachedName="ProcLine"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[ProcLine]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProcLine]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[CPT]"
+                      cachedDataType="r8"
+                      cachedName="CPT"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[CPT]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[CPT]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[Test]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Test"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[Test]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[Test]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[Modifier]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Modifier"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[Modifier]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[Modifier]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[ProviderName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ProviderName"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[ProviderName]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProviderName]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[ProviderID]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ProviderID"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[ProviderID]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProviderID]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[ProviderTIN]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ProviderTIN"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[ProviderTIN]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProviderTIN]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[RESULTS_(completed by LAB)]"
+                      cachedDataType="r8"
+                      cachedName="RESULTS_(completed by LAB)"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[RESULTS_(completed by LAB)]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[RESULTS_(completed by LAB)]" />
+                    <inputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].Columns[LOINC_(completed by LAB)]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="LOINC_(completed by LAB)"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[LOINC_(completed by LAB)]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[LOINC_(completed by LAB)]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[DateOfBirth]"
+                      dataType="date"
+                      name="DateOfBirth" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[MemberKey]"
+                      dataType="wstr"
+                      length="255"
+                      name="MemberKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[Sex]"
+                      dataType="wstr"
+                      length="255"
+                      name="Sex" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[PAMLAccctNum]"
+                      dataType="wstr"
+                      length="255"
+                      name="PAMLAccctNum" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[MemberName]"
+                      dataType="wstr"
+                      length="255"
+                      name="MemberName" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[DateOfService]"
+                      dataType="date"
+                      name="DateOfService" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[ClaimID]"
+                      dataType="wstr"
+                      length="255"
+                      name="ClaimID" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[ProcLine]"
+                      dataType="r8"
+                      name="ProcLine" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[CPT]"
+                      dataType="r8"
+                      name="CPT" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[Test]"
+                      dataType="wstr"
+                      length="255"
+                      name="Test" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[Modifier]"
+                      dataType="wstr"
+                      length="255"
+                      name="Modifier" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[ProviderName]"
+                      dataType="wstr"
+                      length="255"
+                      name="ProviderName" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[ProviderID]"
+                      dataType="wstr"
+                      length="255"
+                      name="ProviderID" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[ProviderTIN]"
+                      dataType="wstr"
+                      length="255"
+                      name="ProviderTIN" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[RESULTS_(completed by LAB)]"
+                      dataType="r8"
+                      name="RESULTS_(completed by LAB)" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input].ExternalColumns[LOINC_(completed by LAB)]"
+                      dataType="wstr"
+                      length="255"
+                      name="LOINC_(completed by LAB)" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load PAML Lab Data\Destination - PAML_LAB.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Destination - PAML_LAB.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load PAML Lab Data\Destination - PAML_LAB.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$"
+              componentClassID="{8C084929-27D1-479F-9641-ABB7CDADF1AC}"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Source - HEDIS_Lab_extract_20151022$"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">HEDIS_Lab_extract_20151022$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceConnectionExcel]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceConnectionExcel]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[DateOfBirth]"
+                      dataType="date"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[DateOfBirth]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[DateOfBirth]"
+                      name="DateOfBirth"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[MemberKey]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[MemberKey]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[MemberKey]"
+                      name="MemberKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[Sex]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[Sex]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[Sex]"
+                      name="Sex"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[PAMLAccctNum]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[PAMLAccctNum]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[PAMLAccctNum]"
+                      name="PAMLAccctNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[MemberName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[MemberName]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[MemberName]"
+                      name="MemberName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[DateOfService]"
+                      dataType="date"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[DateOfService]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[DateOfService]"
+                      name="DateOfService"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ClaimID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[ClaimID]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ClaimID]"
+                      name="ClaimID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProcLine]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[ProcLine]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProcLine]"
+                      name="ProcLine"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[CPT]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[CPT]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[CPT]"
+                      name="CPT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[Test]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[Test]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[Test]"
+                      name="Test"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[Modifier]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[Modifier]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[Modifier]"
+                      name="Modifier"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProviderName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[ProviderName]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProviderName]"
+                      name="ProviderName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProviderID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[ProviderID]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProviderID]"
+                      name="ProviderID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProviderTIN]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[ProviderTIN]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[ProviderTIN]"
+                      name="ProviderTIN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[RESULTS_(completed by LAB)]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[RESULTS_(completed by LAB)]"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[RESULTS_(completed by LAB)]"
+                      name="RESULTS_(completed by LAB)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[LOINC_(completed by LAB)]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[LOINC_(completed by LAB)]"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].Columns[LOINC_(completed by LAB)]"
+                      name="LOINC_(completed by LAB)"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[DateOfBirth]"
+                      dataType="date"
+                      name="DateOfBirth" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[MemberKey]"
+                      dataType="wstr"
+                      length="255"
+                      name="MemberKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[Sex]"
+                      dataType="wstr"
+                      length="255"
+                      name="Sex" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[PAMLAccctNum]"
+                      dataType="wstr"
+                      length="255"
+                      name="PAMLAccctNum" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[MemberName]"
+                      dataType="wstr"
+                      length="255"
+                      name="MemberName" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[DateOfService]"
+                      dataType="date"
+                      name="DateOfService" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[ClaimID]"
+                      dataType="wstr"
+                      length="255"
+                      name="ClaimID" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[ProcLine]"
+                      dataType="r8"
+                      name="ProcLine" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[CPT]"
+                      dataType="r8"
+                      name="CPT" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[Test]"
+                      dataType="wstr"
+                      length="255"
+                      name="Test" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[Modifier]"
+                      dataType="wstr"
+                      length="255"
+                      name="Modifier" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[ProviderName]"
+                      dataType="wstr"
+                      length="255"
+                      name="ProviderName" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[ProviderID]"
+                      dataType="wstr"
+                      length="255"
+                      name="ProviderID" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[ProviderTIN]"
+                      dataType="wstr"
+                      length="255"
+                      name="ProviderTIN" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[RESULTS_(completed by LAB)]"
+                      dataType="r8"
+                      name="RESULTS_(completed by LAB)" />
+                    <externalMetadataColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output].ExternalColumns[LOINC_(completed by LAB)]"
+                      dataType="wstr"
+                      length="255"
+                      name="LOINC_(completed by LAB)" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[DateOfBirth]"
+                      dataType="date"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[DateOfBirth]"
+                      name="DateOfBirth" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[MemberKey]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[MemberKey]"
+                      name="MemberKey" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[Sex]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[Sex]"
+                      name="Sex" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[PAMLAccctNum]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[PAMLAccctNum]"
+                      name="PAMLAccctNum" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[MemberName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[MemberName]"
+                      name="MemberName" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[DateOfService]"
+                      dataType="date"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[DateOfService]"
+                      name="DateOfService" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ClaimID]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ClaimID]"
+                      name="ClaimID" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ProcLine]"
+                      dataType="r8"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ProcLine]"
+                      name="ProcLine" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[CPT]"
+                      dataType="r8"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[CPT]"
+                      name="CPT" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[Test]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[Test]"
+                      name="Test" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[Modifier]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[Modifier]"
+                      name="Modifier" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ProviderName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ProviderName]"
+                      name="ProviderName" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ProviderID]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ProviderID]"
+                      name="ProviderID" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ProviderTIN]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ProviderTIN]"
+                      name="ProviderTIN" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[RESULTS_(completed by LAB)]"
+                      dataType="r8"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[RESULTS_(completed by LAB)]"
+                      name="RESULTS_(completed by LAB)" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[LOINC_(completed by LAB)]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[LOINC_(completed by LAB)]"
+                      name="LOINC_(completed by LAB)" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load PAML Lab Data.Paths[Excel Source Output]"
+              endId="Package\Load PAML Lab Data\Destination - PAML_LAB.Inputs[Destination Input]"
+              name="Excel Source Output"
+              startId="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{284E9F74-556C-44D2-9B47-0DC73CF54D00\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{284E9F74-556C-44D2-9B47-0DC73CF54D00}"
+      DTS:From="Package\Create Table Script"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{284E9F74-556C-44D2-9B47-0DC73CF54D00}"
+      DTS:To="Package\Load PAML Lab Data" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql11">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Create Table Script"
+          TopLeft="5.50000000000001,5.5" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Load PAML Lab Data"
+          TopLeft="20.5,107.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{284E9F74-556C-44D2-9B47-0DC73CF54D00\}]"
+          TopLeft="91,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.5,60"
+              Start="0,0"
+              End="18.5,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="14.5,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.5,30"
+                    Point2="18.5,30"
+                    Point3="18.5,34" />
+                  <mssgle:LineSegment
+                    End="18.5,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load PAML Lab Data">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="273,42"
+          Id="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$"
+          TopLeft="5.5,5.5" />
+        <NodeLayout
+          Size="194,42"
+          Id="Package\Load PAML Lab Data\Destination - PAML_LAB"
+          TopLeft="45,107.5" />
+        <EdgeLayout
+          Id="Package\Load PAML Lab Data.Paths[Excel Source Output]"
+          TopLeft="142,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load PAML Lab Data\Source - HEDIS_Lab_extract_20151022$">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

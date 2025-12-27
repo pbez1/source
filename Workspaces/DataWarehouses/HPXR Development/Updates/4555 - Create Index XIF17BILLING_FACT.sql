@@ -1,0 +1,12 @@
+USE [HPXR]
+GO
+
+/****** Object:  Index [XIF17BILLING_FACT]    Script Date: 6/9/2015 10:23:50 AM ******/
+CREATE NONCLUSTERED INDEX [XIF17BILLING_FACT] ON [dbo].[BILLING_FACT]
+(
+	[MEDICAID_KEY] ASC
+)
+
+GO
+
+

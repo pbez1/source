@@ -1,0 +1,80 @@
+0001	"CAKE, BAR, WAFER                        "
+0002	CAP                                     
+0003	CHEW TAB                                
+0004	CHEWING GUM                             
+0005	CREAM                                   
+0006	VAGINAL PRODUCTS                        
+0007	DRESSING                                
+0008	E.C. CAP                                
+0009	E.C. TAB                                
+0010	CAP SA                                  
+0011	"SUSPENSIONS, (NOT ORAL)                 "
+0012	TAB SA                                  
+0013	INH                                     
+0014	INJ                                     
+0015	GEL                                     
+0016	LOZ                                     
+0017	OINT                                    
+0018	"PAD, MEDICATED PAD                      "
+0019	SPRINKLE                                
+0020	PWD                                     
+0021	"TAB, SL                                 "
+0022	SOLN                                    
+0023	ORAL SUSP                               
+0024	PKT                                     
+0025	AEROSOL                                 
+0026	SUSP                                    
+0027	RECTAL                                  
+0028	TAB(IN CONVENIENCE PACKAGE)             
+0029	TAB                                     
+0030	BUCCAL                                  
+0031	TINC                                    
+0032	STRIP                                   
+0033	"OIL,SHAMPOO,CLEANSER                    "
+0034	"GAUZE, MEDICATED                        "
+0035	EA                                      
+0036	FOAM (NON-CONTRACEPTIVE)                
+0037	TOP SPRAY                               
+0038	CONTRACEPTIVE SUPPLIES                  
+0039	MEDICAL/OSTOMY SUPPLIES                 
+0040	LOTION                                  
+0041	SYRUP                                   
+0042	PASTE                                   
+0043	                                        
+0044	ADH. PATCH                              
+0045	OPHTH INSERT                            
+0046	E.R. PKT                                
+0047	INSULIN SYRINGES - DISPOSABLE           
+0048	INSULIN NEEDLES - DISPOSABLE            
+0049	DOSAGE FORM RULE EXCEPTION              
+0050	INJECTABLE EXCEPTIONS                   
+0051	INSULIN SYRINGES - NON DISPOSABLE       
+0052	DISPOSABLE SYRINGES                     
+0053	KIT                                     
+0054	MISC SUPPLIES                           
+0055	"TAPE, MED. TAPE                         "
+0056	MACHINES                                
+0057	"SWABS, APPLICATORS                      "
+0058	NON INSULIN NEEDLES - DISPOSABLE        
+0059	COMBO PACKS                             
+0060	DOSAGE FORM POLICY EXCEPTION (HC)       
+0061	PUDDINGS                                
+0062	"NON-INSULIN SYRINGE, REUSEABLE          "
+0063	UNIQUE TABLET FORMULATION               
+0064	"TAB, SOLUBLE                            "
+0065	EMULSION                                
+0066	OTIC DROPS                              
+0067	ORAL DROPS                              
+0068	OPHTH DROPS                             
+0069	NASAL DROPS/SPRAYS                      
+0070	NEBS                                    
+0071	ORAL INH                                
+0072	NASAL INHALED STEROIDS                  
+0073	ELIX                                    
+0074	"SOLN, TOP                               "
+0075	DENTAL/MUCOUS MEMBRN PRODUCTS           
+0076	"NON-INSULIN NEEDLE, REUSEABLE           "
+0077	URETHRAL PELLET                         
+0097	TEST CODE                               
+0098	INTRADERMAL (ANTIGENS)                  
+0099	UNKNOWN                                 

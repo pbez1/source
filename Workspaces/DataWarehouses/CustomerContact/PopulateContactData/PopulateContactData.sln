@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "PopulateContactData", "PopulateContactData\PopulateContactData.dtproj", "{7377AA59-AA64-4AC7-9B40-C681015A2A75}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7377AA59-AA64-4AC7-9B40-C681015A2A75}.Development|Default.ActiveCfg = Development
+		{7377AA59-AA64-4AC7-9B40-C681015A2A75}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 2
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://spf-sv-tfs:8080/tfs/businessintelligence
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = PopulateContactData\\PopulateContactData.dtproj
+		SccProjectName1 = PopulateContactData
+		SccLocalPath1 = PopulateContactData
+	EndGlobalSection
+EndGlobal

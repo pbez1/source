@@ -1,0 +1,37 @@
+
+** Instructions from Check at Trizetto **
+*****************************************
+1. Take a backup of the domain using infasetup.bat or .sh backupdomain and provide the required options. 
+ex:D:\apps\Informatica\9.0.1\server : infasetup.bat backupdomain -da gvodat04.dis.trizetto.com:33000 -du GVEYEDVINFO_DOMAIN -dp TriZett0 -dt oracle -ds GVODAT04 -bf upgdombkup -dn Domain_DEN-DIS-APP-112
+
+2. Keep a copy of nodemeta.xml and server.xml (isp/config/nodemeta.xml) and (tomcat/conf/server.xml) 
+so that if some thing goes wrong, you can restore the same. 
+
+3. Now run the below command to update the DB details in the configuration files. 
+infasetup.bat or .sh updateGatewaynode -du <> -dp <> -dt <> -ds <> -da <> 
+ex:infasetup.bat updateGatewaynode -da gvodat04.dis.trizetto.com:33000 -du GVEYETS2INFO_DOMAIN -dp TriZett0 -dt oracle -ds GVODAT04
+
+4.If your domain has multiple nodes, you need to run this on all the nodes. 
+
+5. Run the below command on the one of the node so that DB schema will get updated. 
+infasetup.bat or .sh restoredomain -du <> -dp <> -dt <> -ds <> -da <> -bf <> 
+-bf will be the backup file which you created in step1 . 
+ex:infasetup.bat restoredomain -da gvodat04.dis.trizetto.com:33000 -du GVEYETS2INFO_DOMAIN -dp TriZett0 -dt oracle -ds GVODAT04 -bf upgdombkup
+
+Once this is done, you can start the domain using the new DB. 
+
+
+** Instructions found on ToolBox for IT **
+******************************************
+Steps: 
+1. Take a backup of the domain using infasetup.bat/sh backupdomain and provide the required options. 
+2. Keep a copy of nodemeta.xml and server.xml (server/config/nodemeta.xml) and server/tomcat/conf/server.xml) so that if some thing goes wrong, you can restore the same. 
+3. Now run the below command to update the DB details in the configuration files. 
+infasetup.bat/sh updateGatewaynode -du <> -dp <> -dt <> -ds <> -da <> 
+4.If your domain has multiple nodes, you need to run this on all the nodes. 
+5. Run the below command on the one of the node so that DB schema will get updated. 
+infasetup.bat/sh restoredomain -du <> -dp <> -dt <> -ds <> -da <> -bf <> 
+-bf will be the backup file which you created in step1 . 
+
+Once this is done, you can start the domain using the new DB.
+

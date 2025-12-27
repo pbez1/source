@@ -1,0 +1,193 @@
+
+/*
+
+Script: CCS2989_Billing_Updates.SQL
+Developer:  Jody Pilsworth
+Date:  1/22/2014
+
+Purpose:  Script to add BLCT related data to various Billing targets in HPXR
+
+Modification Log:
+Date		Developer	Change
+--------------------------------------------------------------------------------
+01/22/2014	JEP			Created
+01/27/2014	JEP			Added BILLING_GRP_KEY to PaidBasis table
+01/28/2014	JEP			Added BILLING_GRP_KEY to PaidBasisBILLING_FACT_SASCopy 
+01/30/2014	JEP			Fixed Update to stage BLSB to do inner and not a left join
+
+--------------------------------------------------------------------------------
+
+*/
+
+Use HPXR
+GO
+
+
+-- Add BLCT data to HPXR.stage.CMC_BLSB_SB_DETAIL
+-- ==============================================
+
+Alter Table [stage].[CMC_BLSB_SB_DETAIL]
+Add BLCT_IND char(1) Null
+GO
+
+Update [stage].[CMC_BLSB_SB_DETAIL]
+Set BLCT_IND = 'N'
+GO
+
+-- Add BLCT_CK
+Alter Table [stage].[CMC_BLSB_SB_DETAIL]
+Add BLCT_CK integer Null
+GO
+
+Update BLSB
+Set 
+	BLCT_IND = 'Y'
+	,BLCT_CK = BLCT.BLCT_CK
+From 
+	stage.CMC_BLSB_SB_DETAIL AS BLSB
+		Inner Join FACETS.dbo.CMC_BLCT_COMP_TOTL AS BLCT
+			ON BLSB.BLEI_CK = BLCT.BLEI_CK
+				--AND BLSB.BLBL_DUE_DT = BLCT.BLBL_DUE_DT
+				AND BLSB.CSPI_ID = BLCT.CSPI_ID
+				AND BLSB.PDPD_ID = BLCT.PDPD_ID
+				AND BLSB.PDBL_ID = BLCT.PDBL_ID
+				AND BLSB.BLSB_INVOICE_DTM = BLCT.BLCT_INVOICE_DTM
+				AND BLCT.BLCT_SOURCE = 'S'
+GO
+
+
+-- Add Billing_Grp_Key to HPXR.dbo.BILLING_FACT
+-- ==============================================
+
+ALTER TABLE dbo.BILLING_FACT
+ADD BILLING_GRP_KEY integer null
+GO
+
+UPDATE dbo.BILLING_FACT
+SET BILLING_GRP_KEY = 0
+GO
+
+ALTER TABLE dbo.BILLING_FACT
+ALTER COLUMN BILLING_GRP_KEY integer not null
+GO
+
+ALTER TABLE dbo.BILLING_FACT
+	ADD CONSTRAINT  BILLGFACT_BILLINGGRP_FK FOREIGN KEY (BILLING_GRP_KEY) REFERENCES BILLING_GRP_DIM(BILLING_GRP_KEY)
+		ON DELETE NO ACTION
+		ON UPDATE NO ACTION
+GO
+
+
+-- Adding Billing_FACT FK's that don't appear to have been created ever
+
+ALTER TABLE dbo.BILLING_FACT
+	ADD CONSTRAINT  BILLGFACT_LOB_FK FOREIGN KEY (LOB_KEY) REFERENCES dbo.LINEOFBUS_DIM(LOB_KEY)
+		ON DELETE NO ACTION
+		ON UPDATE NO ACTION
+GO
+
+ALTER TABLE dbo.BILLING_FACT
+	ADD CONSTRAINT  BILLGFACT_USER_FK FOREIGN KEY (USER_KEY) REFERENCES dbo.USER_DIM(USER_KEY)
+		ON DELETE NO ACTION
+		ON UPDATE NO ACTION
+GO
+
+
+-- Add Billing_Grp_Key to HPXR.dbo.PaidBasisBILLING_FACT
+-- ========================================================
+
+ALTER TABLE dbo.PaidBasisBILLING_FACT
+ADD BILLING_GRP_KEY integer null
+GO
+
+UPDATE dbo.PaidBasisBILLING_FACT
+SET BILLING_GRP_KEY = 0
+GO
+
+ALTER TABLE dbo.PaidBasisBILLING_FACT
+ALTER COLUMN BILLING_GRP_KEY integer not null
+GO
+
+
+-- Add Billing_Grp_Key to HPXR.dbo.PaidBasisBILLING_FACT_SASCopy
+-- =============================================================
+
+ALTER TABLE dbo.PaidBasisBILLING_FACT_SASCopy
+ADD BILLING_GRP_KEY integer null
+GO
+
+UPDATE dbo.PaidBasisBILLING_FACT_SASCopy
+SET BILLING_GRP_KEY = 0
+GO
+
+ALTER TABLE dbo.PaidBasisBILLING_FACT_SASCopy
+ALTER COLUMN BILLING_GRP_KEY integer not null
+GO
+
+
+
+
+
+/*
+Testing:
+
+Select Top 500 * From HPXR.stage.CMC_BLSB_SB_DETAIL
+
+Select Top 500 * From FACETS.dbo.CDS_BEIN_BL_INDIC
+
+Select *
+From FACETS.dbo.CDS_BEIN_BL_INDIC
+Where BGBG_ID like 'APTC%'
+
+-- Note: To pull in the correct BLEI_CK
+
+Select * From HPXR.dbo.BILLENT_DIM 
+
+
+-- BLCT Lookup SQL Override
+SELECT Distinct 
+	CMC_BLCT_COMP_TOTL.BLCT_CK as BLCT_CK
+	, CMC_BLCT_COMP_TOTL.BLEI_CK as BLEI_CK
+	, CMC_BLCT_COMP_TOTL.CSPI_ID as CSPI_ID
+	, CMC_BLCT_COMP_TOTL.PDPD_ID as PDPD_ID
+	, CMC_BLCT_COMP_TOTL.PDBL_ID as PDBL_ID
+	, CMC_BLCT_COMP_TOTL.BLCT_INVOICE_DTM as BLCT_INVOICE_DTM 
+	, 'Y' AS BLCT_IND
+FROM FACETS.dbo.CMC_BLCT_COMP_TOTL As CMC_BLCT_COMP_TOTL
+WHERE CMC_BLCT_COMP_TOTL.BLCT_SOURCE = 'S'
+
+Select 
+	BLCT.BLCT_CK
+	,Count(BLSB.BLEI_CK)
+From 
+	HPXR.stage.CMC_BLSB_SB_DETAIL AS BLSB
+		Inner Join FACETS.dbo.CMC_BLCT_COMP_TOTL AS BLCT
+			ON BLSB.BLEI_CK = BLCT.BLEI_CK
+				--AND BLSB.BLBL_DUE_DT = BLCT.BLBL_DUE_DT
+				AND BLSB.CSPI_ID = BLCT.CSPI_ID
+				AND BLSB.PDPD_ID = BLCT.PDPD_ID
+				AND BLSB.PDBL_ID = BLCT.PDBL_ID
+				AND BLSB.BLSB_INVOICE_DTM = BLCT.BLCT_INVOICE_DTM
+				AND BLCT.BLCT_SOURCE = 'S'
+Group By 
+	BLCT.BLCT_CK
+
+
+Select 
+	BLCT.BLCT_CK
+	,BLSB.*
+From 
+	HPXR.stage.CMC_BLSB_SB_DETAIL AS BLSB
+		Inner Join FACETS.dbo.CMC_BLCT_COMP_TOTL AS BLCT
+			ON BLSB.BLEI_CK = BLCT.BLEI_CK
+				--AND BLSB.BLBL_DUE_DT = BLCT.BLBL_DUE_DT
+				AND BLSB.CSPI_ID = BLCT.CSPI_ID
+				AND BLSB.PDPD_ID = BLCT.PDPD_ID
+				AND BLSB.PDBL_ID = BLCT.PDBL_ID
+				AND BLSB.BLSB_INVOICE_DTM = BLCT.BLCT_INVOICE_DTM
+				AND BLCT.BLCT_SOURCE = 'S'
+Where
+	BLCT.BLCT_CK = 2
+ 
+
+*/

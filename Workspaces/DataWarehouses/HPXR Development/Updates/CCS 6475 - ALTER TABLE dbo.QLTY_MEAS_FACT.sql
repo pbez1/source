@@ -1,0 +1,15 @@
+use HPXR
+go
+
+ALTER TABLE [dbo].[QLTY_MEAS_FACT]
+	ADD DEL_IND char(1) null
+	,SRC_DEL_DTTIME datetime null
+go
+
+UPDATE [QLTY_MEAS_FACT]
+set DEL_IND = 'N'
+go
+
+ALTER TABLE [QLTY_MEAS_FACT]
+ALTER COLUMN DEL_IND char(1) not null
+go

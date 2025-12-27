@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="ds_DSI">
+  <ConnectionProperties>
+    <Extension>SQL</Extension>
+    <ConnectString>Data Source=spf-sv-delldb;Initial Catalog=DSI</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>17bd6c55-557d-41bc-a7a8-644da416acd7</DataSourceID>
+</RptDataSource>

@@ -1,0 +1,118 @@
+
+-- Script to update CLAIM_LINE_DIM
+-- ===============================
+
+-- Drop Table FK's
+ALTER TABLE dbo.CLAIM_FACT DROP CONSTRAINT CLAIM_LINE_FK
+GO
+
+--ALTER TABLE dbo.CLAIM_FACT
+--	ADD CONSTRAINT  CLAIM_LINE_FK FOREIGN KEY (CLAIM_LINE_KEY) REFERENCES CLAIM_LINE_DIM(CLAIM_LINE_KEY)
+--		ON DELETE NO ACTION
+--		ON UPDATE NO ACTION
+--go
+
+
+-- Create Backup of Table
+Select *
+Into dbo.CLAIM_LINE_DIM_Backup20090724
+From dbo.CLAIM_LINE_DIM
+GO
+
+-- Drop and Recreate Table with new fields
+Drop Table dbo.CLAIM_LINE_DIM
+GO
+CREATE TABLE dbo.CLAIM_LINE_DIM
+(
+	CLAIM_LINE_KEY  integer  NOT NULL ,
+	CLAIM_LINE_TYPE_CD  varchar(10)  NULL ,
+	CLAIM_LINE_TYPE_DESC  varchar(50)  NULL ,
+	POS_CD  varchar(10)  NULL ,
+	POS_DESC  varchar(120)  NULL ,
+	ROOM_CD  varchar(10)  NULL ,
+	ROOM_DESC  varchar(50)  NULL ,
+	EXPLANATION_CD  varchar(10)  NULL ,
+	EXPLANATION_DESC  varchar(50)  NULL ,
+	DISALLOW_DESC  varchar(50)  NULL ,
+	DISALLOW_CD  varchar(10)  NULL ,
+	CAP_LINE_ITEM_CD  varchar(20)  NULL ,
+	CAP_LINE_ITEM_DESC  varchar(100)  NULL ,
+	PRICING_CD  varchar(20)  NULL ,
+	PRICING_DESC  varchar(100)  NULL ,
+	ACCT_CAT_CD varchar(20) NULL ,				-- Added 6/18/2008 JEP for ver 29
+	ACCT_CAT_DESC varchar(100) NULL ,			-- Added 6/18/2008 JEP for ver 29
+	IN_OUT_NTWK_CD varchar(20) NULL ,			-- Added 6/20/2008 JEP for ver 29
+	IN_OUT_NTWK_DESC varchar(100) NULL ,		-- Added 6/20/2008 JEP for ver 29
+	LMT_PFX varchar(20) NULL ,					-- Added 6/26/2008 JEP for ver 29
+	DED_PFX varchar(20) NULL ,					-- Added 6/26/2008 JEP for ver 29
+	DED_ACCUM_NUM integer NULL ,				-- Added 6/26/2008 JEP for ver 29
+	PROC_MOD_CD_1 varchar(10)  NULL ,			-- Added 7/24/2009 JEP for ver 30
+	PROC_MOD_CD_2 varchar(10)  NULL ,			-- Added 7/24/2009 JEP for ver 30
+	PROC_MOD_CD_3 varchar(10)  NULL ,			-- Added 7/24/2009 JEP for ver 30
+	PROC_MOD_CD_4 varchar(10)  NULL ,			-- Added 7/24/2009 JEP for ver 30
+	INS_AUDIT_KEY  integer  NOT NULL ,
+	UPD_AUDIT_KEY  integer  NOT NULL ,
+	CONSTRAINT  PK_CLAIM_LINE_DIM PRIMARY KEY (CLAIM_LINE_KEY  ASC)
+)
+go
+
+
+CREATE UNIQUE INDEX AK_CLAIM_LINE_DIM ON dbo.CLAIM_LINE_DIM
+(
+	CLAIM_LINE_TYPE_CD  ASC,
+	POS_CD  ASC,
+	ROOM_CD  ASC,
+	EXPLANATION_CD  ASC,
+	DISALLOW_CD  ASC,
+	CAP_LINE_ITEM_CD  ASC,
+	PRICING_CD ASC,
+	ACCT_CAT_CD ASC,
+	IN_OUT_NTWK_CD ASC,
+	LMT_PFX ASC,
+	DED_PFX ASC,
+	DED_ACCUM_NUM ASC,
+	PROC_MOD_CD_1 ASC,
+	PROC_MOD_CD_2 ASC,
+	PROC_MOD_CD_3 ASC,
+	PROC_MOD_CD_4 ASC
+)
+go
+
+-- Adding Zero Key Record
+IF (SELECT COUNT(*) FROM dbo.CLAIM_LINE_DIM WHERE CLAIM_LINE_KEY = 0) = 0
+BEGIN
+    INSERT INTO dbo.CLAIM_LINE_DIM
+		(
+			CLAIM_LINE_KEY,
+			CLAIM_LINE_TYPE_CD,
+			CLAIM_LINE_TYPE_DESC,
+			POS_CD,
+			POS_DESC,
+			ROOM_CD,
+			ROOM_DESC,
+			EXPLANATION_CD,
+			EXPLANATION_DESC,
+			DISALLOW_DESC,
+			DISALLOW_CD,
+			CAP_LINE_ITEM_CD,
+			CAP_LINE_ITEM_DESC,
+			PRICING_CD,
+			PRICING_DESC,
+			ACCT_CAT_CD,
+			ACCT_CAT_DESC,
+			IN_OUT_NTWK_CD,
+			IN_OUT_NTWK_DESC,
+			LMT_PFX,
+			DED_PFX,
+			DED_ACCUM_NUM,
+			PROC_MOD_CD_1,
+			PROC_MOD_CD_2,
+			PROC_MOD_CD_3,
+			PROC_MOD_CD_4,
+			INS_AUDIT_KEY,
+			UPD_AUDIT_KEY
+		) 
+    VALUES(0, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 0, '', '', '', '', 0, 0)
+END
+GO
+

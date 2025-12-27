@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{D2ABAB84-BF74-430A-B69E-9DC6D40DDA17}") = "Enterprise Metrics", "HPXR Enterprise Metrics- SSAS\Enterprise Metrics.dwproj", "{DB22251D-2B66-41D8-B13C-D20F3533B5E3}"
+EndProject
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "Enterprise Metrics - SSIS", "Enterprise Metrics - SSIS\Enterprise Metrics - SSIS.dtproj", "{F2A8435D-4CF2-49DA-BD46-B0731FC323D5}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 3
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://spf-sv-tfs:8080/tfs/businessintelligence
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Enterprise\u0020Metrics\u0020-\u0020SSIS\\Enterprise\u0020Metrics\u0020-\u0020SSIS.dtproj
+		SccProjectName1 = Enterprise\u0020Metrics\u0020-\u0020SSIS
+		SccLocalPath1 = Enterprise\u0020Metrics\u0020-\u0020SSIS
+		SccProjectUniqueName2 = HPXR\u0020Enterprise\u0020Metrics-\u0020SSAS\\Enterprise\u0020Metrics.dwproj
+		SccProjectName2 = HPXR\u0020Enterprise\u0020Metrics-\u0020SSAS
+		SccLocalPath2 = HPXR\u0020Enterprise\u0020Metrics-\u0020SSAS
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DB22251D-2B66-41D8-B13C-D20F3533B5E3}.Development|Default.ActiveCfg = Development
+		{DB22251D-2B66-41D8-B13C-D20F3533B5E3}.Development|Default.Build.0 = Development
+		{DB22251D-2B66-41D8-B13C-D20F3533B5E3}.Development|Default.Deploy.0 = Development
+		{F2A8435D-4CF2-49DA-BD46-B0731FC323D5}.Development|Default.ActiveCfg = Development
+		{F2A8435D-4CF2-49DA-BD46-B0731FC323D5}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

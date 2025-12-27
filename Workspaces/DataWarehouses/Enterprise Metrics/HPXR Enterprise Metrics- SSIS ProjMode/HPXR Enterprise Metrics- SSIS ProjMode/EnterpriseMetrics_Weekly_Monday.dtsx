@@ -1,0 +1,141 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/15/2015 11:26:15 AM"
+  DTS:CreationName="SSIS.Package.3"
+  DTS:CreatorComputerName="BND-IT-DSK1004"
+  DTS:CreatorName="PACIFICSOURCE\e1004"
+  DTS:DTSID="{085B1B8F-0E95-4E1C-9832-9C74D8189C0E}"
+  DTS:ExecutableType="SSIS.Package.3"
+  DTS:LastModifiedProductVersion="11.0.3436.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="EnterpriseMetricsWeekly"
+  DTS:PackageType="5"
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{443F7D90-57DF-4649-83B3-1CD883ECE3C4}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">6</DTS:Property>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{0555D795-8AFE-4DF0-BF0D-AB5B4B348C98}"
+      DTS:ObjectName="destServer">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-bidevdb1</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{C20AE837-CF4C-42E5-8F6F-EEABFC02CB6F}"
+      DTS:ObjectName="sourceServerReportAux">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-bidvdb1</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{683B5B31-8505-4B1D-B539-20774F62448B}"
+      DTS:ObjectName="sourceServerShoreTel">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-sqldw01</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{32C0165F-F732-48CA-9ED8-F65D4474A7EB}"
+      DTS:ObjectName="Span">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">Week</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Auto Adjudication"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{4BF27D4E-BEDF-4BD6-BB83-35583B5AB2BF}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Auto Adjudication"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>AutoAdjudication.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>Span</ParameterName>
+            <BindedVariableOrParameterName>$Package::Span</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\CallServiceLevels"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{EA1B686A-06AA-4117-9D95-DBD8A763BFA5}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="CallServiceLevels"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>CallServiceLevels.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerShoreTel</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>Span</ParameterName>
+            <BindedVariableOrParameterName>$Package::Span</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql11">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="163,42"
+          Id="Package\Auto Adjudication"
+          TopLeft="268,101" />
+        <NodeLayout
+          Size="160,42"
+          Id="Package\CallServiceLevels"
+          TopLeft="318,246" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

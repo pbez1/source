@@ -1,0 +1,53 @@
+
+USE HPXR 
+GO
+
+-- Dropping incorrectly named constrain
+IF (SELECT id=OBJECT_ID('CLMNFACT_DRG_FK')) IS NOT NULL
+BEGIN
+    ALTER TABLE dbo.CLAIM_FACT DROP CONSTRAINT CLMNFACT_DRG_FK
+	PRINT 'DROP CONSTRAINT CLMNFACT_DRG_FK'
+END
+GO
+
+-- Dropping correct named constraint (including in case of error)
+IF (SELECT id=OBJECT_ID('CLMLNFACT_DRG_FK')) IS NOT NULL
+BEGIN
+    ALTER TABLE dbo.CLAIM_FACT DROP CONSTRAINT CLMLNFACT_DRG_FK
+	PRINT 'DROP CONSTRAINT CLMLNFACT_DRG_FK'
+END
+GO
+
+-- Adding correct named constraint
+IF (SELECT id=OBJECT_ID('CLMLNFACT_DRG_FK')) IS NULL
+BEGIN
+    ALTER TABLE dbo.CLAIM_FACT ADD CONSTRAINT CLMLNFACT_DRG_FK FOREIGN KEY (DRG_KEY) REFERENCES DRG_DIM(DRG_KEY)
+	PRINT 'ADD CONSTRAINT CLMLNFACT_DRG_FK'
+END
+GO
+
+--------------------------------------------------------------------------
+
+-- Dropping unnecessary default only used when new field originally added to Claim fact
+ALTER TABLE [dbo].[CLAIM_FACT] DROP CONSTRAINT [DF_CLAIM_FACT_RXCLAIMLINE_KEY]
+GO
+
+--------------------------------------------------------------------------
+
+-- Recreating CLAIM_FACT.XIF54CLAIM_FACT
+IF EXISTS (SELECT 'X' FROM sysindexes WHERE name = 'XIF54CLAIM_FACT')
+BEGIN
+    DROP INDEX dbo.CLAIM_FACT.XIF54CLAIM_FACT
+	PRINT 'DROP INDEX dbo.CLAIM_FACT.XIF54CLAIM_FACT'
+END
+GO
+
+IF NOT EXISTS (SELECT 'X' FROM sysindexes WHERE name = 'XIF54CLAIM_FACT')
+BEGIN
+    CREATE INDEX XIF54CLAIM_FACT ON dbo.CLAIM_FACT (RXCLAIMLINE_KEY ASC)
+	PRINT 'CREATE INDEX XIF54CLAIM_FACT'
+END
+GO
+
+
+

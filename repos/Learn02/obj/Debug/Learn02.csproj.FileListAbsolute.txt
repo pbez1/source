@@ -1,0 +1,7 @@
+C:\Users\dba13\source\repos\Learn02\bin\Debug\Learn02.exe.config
+C:\Users\dba13\source\repos\Learn02\bin\Debug\Learn02.exe
+C:\Users\dba13\source\repos\Learn02\bin\Debug\Learn02.pdb
+C:\Users\dba13\source\repos\Learn02\obj\Debug\Learn02.csproj.AssemblyReference.cache
+C:\Users\dba13\source\repos\Learn02\obj\Debug\Learn02.csproj.CoreCompileInputs.cache
+C:\Users\dba13\source\repos\Learn02\obj\Debug\Learn02.exe
+C:\Users\dba13\source\repos\Learn02\obj\Debug\Learn02.pdb

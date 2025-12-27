@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "HPXR Enterprise Metrics- SSIS ProjMode", "HPXR Enterprise Metrics- SSIS ProjMode\HPXR Enterprise Metrics- SSIS ProjMode.dtproj", "{0CF45083-722C-4E82-BF68-342A54172E70}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 2
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://spf-sv-tfs:8080/tfs/businessintelligence
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = HPXR\u0020Enterprise\u0020Metrics-\u0020SSIS\u0020ProjMode\\HPXR\u0020Enterprise\u0020Metrics-\u0020SSIS\u0020ProjMode.dtproj
+		SccProjectName1 = HPXR\u0020Enterprise\u0020Metrics-\u0020SSIS\u0020ProjMode
+		SccLocalPath1 = HPXR\u0020Enterprise\u0020Metrics-\u0020SSIS\u0020ProjMode
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0CF45083-722C-4E82-BF68-342A54172E70}.Development|Default.ActiveCfg = Development
+		{0CF45083-722C-4E82-BF68-342A54172E70}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

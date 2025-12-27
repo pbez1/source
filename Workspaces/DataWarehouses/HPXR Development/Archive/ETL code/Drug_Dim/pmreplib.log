@@ -1,0 +1,2 @@
+ERROR : REP_12164 [Tue Oct 27 14:52:15 2009] : (5676|828) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DEV]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Tue Oct 27 14:53:27 2009] : (5676|828) Failed to connect to repository service [HPXR_REP_DEV].

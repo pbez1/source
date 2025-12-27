@@ -1,0 +1,14 @@
+
+-- Updating new field
+Update HPXR.dbo.CLAIM_FACT
+Set ADJ_ALWD_UNITS_OF_SERV_NUM = ALWD_UNITS_OF_SERV_NUM
+go
+-- Checking for Differences
+Select 
+	CLAIM_ID
+	, CLAIM_NUM
+	, ALWD_UNITS_OF_SERV_NUM
+	, ADJ_ALWD_UNITS_OF_SERV_NUM
+From HPXR.dbo.CLAIM_FACT 
+Where ALWD_UNITS_OF_SERV_NUM <> ADJ_ALWD_UNITS_OF_SERV_NUM
+go

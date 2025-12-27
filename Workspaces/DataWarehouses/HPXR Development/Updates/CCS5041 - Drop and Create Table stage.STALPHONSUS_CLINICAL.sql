@@ -1,0 +1,52 @@
+USE [HPXR_STAGE]
+GO
+
+/****** Object:  Table [dbo].[STALPHONSUS_CLINICAL]    Script Date: 10/28/2015 3:59:55 PM ******/
+IF OBJECT_ID('stage.STALPHONSUS_CLINICAL', 'U') IS NOT NULL
+	DROP TABLE stage.[STALPHONSUS_CLINICAL]
+GO
+
+/****** Object:  Table [dbo].[STALPHONSUS_CLINICAL]    Script Date: 10/28/2015 3:59:55 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+SET ANSI_PADDING ON
+GO
+
+CREATE TABLE stage.[STALPHONSUS_CLINICAL](
+	[ENCOUNTER_NUMBER] [varchar](40) NULL,
+	[PROVIDER_LAST_NAME] [varchar](26) NULL,
+	[PROVIDER_FIRST_NAME] [varchar](26) NULL,
+	[PROVIDER_MIDDLE_INITIAL] [varchar](24) NULL,
+	[PROVIDER_TYPE] [varchar](16) NULL,
+	[PROVIDER_NPI] [varchar](16) NULL,
+	[PROVIDER_TAX_ID] [varchar](16) NULL,
+	[SERVICE_DATE] [datetime] NULL,
+	[BMI_VALUE] [varchar](65) NULL,
+	[BMI_VCODE] [varchar](13) NULL,
+	[ICD_TYPE] [varchar](9) NULL,
+	[LOINC_CODE] [varchar](65) NULL,
+	[LOINC_CODE_DESC] [varchar](65) NULL,
+	[LOINC_RESULT] [varchar](65) NULL,
+	[CPTII_CODE] [varchar](65) NULL,
+	[BMI_WEIGHT] [varchar](40) NULL,
+	[BP_SYSTOLIC] [varchar](12) NULL,
+	[BP_DIASTOLIC] [varchar](13) NULL,
+	[MEMBER_ID] [varchar](256) NULL,
+	[MEMBER_FIRST_NAME] [varchar](256) NULL,
+	[MEMBER_LAST_NAME] [varchar](256) NULL,
+	[MEMBER_DOB] [datetime] NULL,
+	[MEMBER_GENDER] [varchar](256) NULL,
+	[AS_OF_DATE] [datetime] NULL,
+	[FILE_NAME] varchar(255) NULL
+) ON [PRIMARY]
+
+GO
+
+SET ANSI_PADDING OFF
+GO
+
+

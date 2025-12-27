@@ -1,0 +1,513 @@
+
+-- ================================================================
+--
+-- Facets 4.71 Upgrade // HPXR Schema Changes
+--
+-- Author: Jody Pilsworth
+-- Date: 7/6/2010
+-- Desc: Script to Update the HPXR database objects for Facets 4.71
+--
+-- Modifications:
+-- Author:		Date:		Description:
+-- Pilsworth	07/06/2010	Created
+-- Pilsworth	08/02/2010	Added stage.CDDO; Commented out for now
+-- ================================================================
+
+
+-- HPXR Base Table Mods
+-- ====================
+
+-- Diagnosis_Dim
+ALTER TABLE DIAGNOSIS_DIM
+ALTER COLUMN DIAG_CD_DESC VARCHAR(228) NULL
+GO
+
+
+-- HPXR Stage Table Mods
+-- =====================
+
+--a.	Stage.CDDL
+IF OBJECT_ID (N'stage.CMC_CDDL_CL_LINE', N'U') IS NOT NULL
+    DROP TABLE stage.CMC_CDDL_CL_LINE;
+GO
+CREATE TABLE [stage].[CMC_CDDL_CL_LINE](
+	[CLCL_ID] [char](12) NOT NULL,
+	[CDDL_SEQ_NO] [smallint] NOT NULL,
+	[MEME_CK] [int] NOT NULL,
+	[PRPR_ID] [char](12) NOT NULL,
+	[LOBD_ID] [char](4) NOT NULL,
+	[PDVC_LOBD_PTR] [char](1) NOT NULL,
+	[CRPL_POOL_ID] [char](12) NOT NULL,
+	[CRFD_FUND_ID] [char](4) NOT NULL,
+	[CDDL_CUR_STS] [char](2) NOT NULL,
+	[DPPY_PFX] [char](4) NOT NULL,
+	[CGPY_PFX] [char](4) NOT NULL,
+	[LTLT_PFX] [char](4) NOT NULL,
+	[DEDE_PFX] [char](4) NOT NULL,
+	[DPPC_PRICE_ID] [char](4) NOT NULL,
+	[DPDP_ID] [char](5) NOT NULL,
+	[DPCG_DP_ID_ALT] [char](5) NOT NULL,
+	[CDDL_ALTDP_EXCD_ID] [char](3) NOT NULL,
+	[PSDC_ID] [char](2) NOT NULL,
+	[CGCG_ID] [char](2) NOT NULL,
+	[CGCG_RULE] [char](3) NOT NULL,
+	[CDDL_FROM_DT] [datetime] NOT NULL,
+	[CDDL_CHG_AMT] [money] NOT NULL,
+	[CDDL_CONSIDER_CHG] [money] NOT NULL,
+	[CDDL_ALLOW] [money] NOT NULL,
+	[CDDL_TOOTH_NO] [char](2) NOT NULL,
+	[CDDL_TOOTH_BEG] [char](2) NOT NULL,
+	[CDDL_TOOTH_END] [char](2) NOT NULL,
+	[CDDL_SURF] [char](6) NOT NULL,
+	[CDDL_UNITS] [smallint] NOT NULL,
+	[CDDL_UNITS_ALLOW] [smallint] NOT NULL,
+	[CDDL_DED_AMT] [money] NOT NULL,
+	[CDDL_DED_AC_NO] [smallint] NOT NULL,
+	[CDDL_COPAY_AMT] [money] NOT NULL,
+	[CDDL_COINS_AMT] [money] NOT NULL,
+	[CDDL_RISK_WH_AMT] [money] NOT NULL,
+	[CDDL_PAID_AMT] [money] NOT NULL,
+	[CDDL_DISALL_AMT] [money] NOT NULL,
+	[CDDL_DISALL_EXCD] [char](3) NOT NULL,
+	[CDDL_AG_PRICE] [money] NOT NULL,
+	[CDDL_PF_PRICE] [money] NOT NULL,
+	[CDDL_DP_PRICE] [money] NOT NULL,
+	[CDDL_IP_PRICE] [money] NOT NULL,
+	[CDDL_DISC_AMT] [money] NOT NULL,
+	[CDDL_PRICE_IND] [char](1) NOT NULL,
+	[CDDL_CL_NTWK_IND] [char](1) NOT NULL,
+	[CDDL_REF_IND] [char](1) NOT NULL,
+	[CDDL_CAP_IND] [char](1) NOT NULL,
+	[CDDL_SB_PYMT_AMT] [money] NOT NULL,
+	[CDDL_PR_PYMT_AMT] [money] NOT NULL,
+	[CDDL_EOB_EXCD] [char](3) NOT NULL,
+	[DPTC_CD] [char](1) NOT NULL,
+	[UTUT_CD] [char](3) NOT NULL,
+	[RPTC_RPT_CAT] [char](4) NOT NULL,
+	[CDDL_CGPY_EXP_CAT] [char](4) NOT NULL,
+	[CDDL_CGPY_ACCT_CAT] [char](4) NOT NULL,
+	[CDDL_UMREF_ID] [char](9) NOT NULL,
+	[CDDL_REFSV_SEQ_NO] [smallint] NOT NULL,
+	[CDDL_EXT_LINE_NO] [smallint] NOT NULL,
+	[CDDL_OOP_CALC_BASE] [money] NOT NULL,
+	[CDDL_GWID] [varchar](32) NOT NULL,
+	[CDDL_TOT_PA_LIAB] [money] NOT NULL,
+	[CDDL_DIS_PA_LIAB] [money] NOT NULL,
+	[CDDL_PRED_CLCL_ID] [char](12) NOT NULL,
+	[VBBD_RULE] [char](4) NOT NULL,
+	[CDDL_VBB_EXCD_ID] [char](3) NOT NULL,
+	[IDCD_ID] [varchar](10) NOT NULL,
+	[IDCD_ID_REL] [varchar](10) NOT NULL,
+	[IDCD_ID_SUB] [varchar](10) NOT NULL,
+	[IDCD_ID_SUB_REL] [varchar](10) NOT NULL,
+	[IDCD_ID_TRANS] [varchar](10) NOT NULL,
+	[IDCD_ID_TRANS_REL] [varchar](10) NOT NULL,
+	[CDDL_CLMD_TYPE2] [char](2) NOT NULL,
+	[CDDL_CLMD_TYPE3] [char](2) NOT NULL,
+	[CDDL_CLMD_TYPE4] [char](2) NOT NULL,
+	[CDDL_LOCK_TOKEN] [smallint] NOT NULL,
+	[ATXR_SOURCE_ID] [datetime] NOT NULL,
+ CONSTRAINT [CMCX_CDDL_PRIMARY] PRIMARY KEY NONCLUSTERED 
+		(
+			[CLCL_ID] ASC,
+			[CDDL_SEQ_NO] ASC
+		)
+) ON [PRIMARY]
+GO
+
+--b.	Stage.CDML
+IF OBJECT_ID (N'stage.CMC_CDML_CL_LINE', N'U') IS NOT NULL
+    DROP TABLE stage.CMC_CDML_CL_LINE;
+GO
+CREATE TABLE [stage].[CMC_CDML_CL_LINE](
+	[CLCL_ID] [char](12) NOT NULL,
+	[CDML_SEQ_NO] [smallint] NOT NULL,
+	[MEME_CK] [int] NOT NULL,
+	[PRPR_ID] [char](12) NOT NULL,
+	[LOBD_ID] [char](4) NOT NULL,
+	[PDVC_LOBD_PTR] [char](1) NOT NULL,
+	[CRPL_POOL_ID] [char](12) NOT NULL,
+	[CRFD_FUND_ID] [char](4) NOT NULL,
+	[CDML_CUR_STS] [char](2) NOT NULL,
+	[SEPY_PFX] [char](4) NOT NULL,
+	[LTLT_PFX] [char](4) NOT NULL,
+	[DEDE_PFX] [char](4) NOT NULL,
+	[SEPC_PRICE_ID] [char](4) NOT NULL,
+	[RCRC_ID] [char](4) NOT NULL,
+	[SESE_ID] [char](4) NOT NULL,
+	[SESE_RULE] [char](3) NOT NULL,
+	[PSCD_ID] [char](2) NOT NULL,
+	[IPCD_ID] [char](7) NOT NULL,
+	[IDCD_ID] [varchar](10) NOT NULL,
+	[IDCD_ID_REL] [varchar](10) NOT NULL,
+	[CDML_FROM_DT] [datetime] NOT NULL,
+	[CDML_TO_DT] [datetime] NOT NULL,
+	[CDML_ROOM_TYPE] [char](2) NOT NULL,
+	[CDML_CHG_AMT] [money] NOT NULL,
+	[CDML_ANES_PHY_STAT] [char](1) NOT NULL,
+	[CDML_HCPCS_AMT] [money] NOT NULL,
+	[CDML_CONSIDER_CHG] [money] NOT NULL,
+	[CDML_ALLOW] [money] NOT NULL,
+	[CDML_UNITS] [smallint] NOT NULL,
+	[CDML_UNITS_ALLOW] [smallint] NOT NULL,
+	[CDML_DED_AMT] [money] NOT NULL,
+	[CDML_DED_ACC_NO] [smallint] NOT NULL,
+	[CDML_COPAY_AMT] [money] NOT NULL,
+	[CDML_COINS_AMT] [money] NOT NULL,
+	[CDML_RISK_WH_AMT] [money] NOT NULL,
+	[CDML_PAID_AMT] [money] NOT NULL,
+	[CDML_DISALL_AMT] [money] NOT NULL,
+	[CDML_DISALL_EXCD] [char](3) NOT NULL,
+	[CDML_AG_PRICE] [money] NOT NULL,
+	[CDML_PF_PRICE] [money] NOT NULL,
+	[CDML_IP_PRICE] [money] NOT NULL,
+	[CDML_SE_PRICE] [money] NOT NULL,
+	[CDML_DISC_AMT] [money] NOT NULL,
+	[CDML_SUP_DISC_AMT] [money] NOT NULL,
+	[CDML_ITS_DISC_AMT] [money] NOT NULL,
+	[CDML_PRICE_IND] [char](1) NOT NULL,
+	[CDML_CL_NTWK_IND] [char](1) NOT NULL,
+	[CDML_REF_IND] [char](1) NOT NULL,
+	[CDML_PC_IND] [char](1) NOT NULL,
+	[CDML_CAP_IND] [char](1) NOT NULL,
+	[CDML_SB_PYMT_AMT] [money] NOT NULL,
+	[CDML_PR_PYMT_AMT] [money] NOT NULL,
+	[CDML_PRE_PAID_AMT] [money] NOT NULL,
+	[RPTC_RPT_CAT] [char](4) NOT NULL,
+	[CDML_SEPY_EXP_CAT] [char](4) NOT NULL,
+	[CDML_SEPY_ACCT_CAT] [char](4) NOT NULL,
+	[CDML_UMREF_ID] [char](9) NOT NULL,
+	[CDML_REFSV_SEQ_NO] [smallint] NOT NULL,
+	[CDML_UMAUTH_ID] [char](9) NOT NULL,
+	[CDML_AUTHSV_SEQ_NO] [smallint] NOT NULL,
+	[CDML_PRE_AUTH_IND] [char](1) NOT NULL,
+	[CDML_POS_IND] [char](1) NOT NULL,
+	[CDML_EOB_EXCD] [char](3) NOT NULL,
+	[CDML_OOP_CALC_BASE] [money] NOT NULL,
+	[CDML_IPCD_MOD2] [char](2) NOT NULL,
+	[CDML_IPCD_MOD3] [char](2) NOT NULL,
+	[CDML_IPCD_MOD4] [char](2) NOT NULL,
+	[CDML_CLMD_TYPE2] [char](2) NOT NULL,
+	[CDML_CLMD_TYPE3] [char](2) NOT NULL,
+	[CDML_CLMD_TYPE4] [char](2) NOT NULL,
+	[CDML_CLMD_TYPE5] [char](2) NOT NULL,
+	[CDML_CLMD_TYPE6] [char](2) NOT NULL,
+	[CDML_CLMD_TYPE7] [char](2) NOT NULL,
+	[CDML_CLMD_TYPE8] [char](2) NOT NULL,
+	[APCD_ID] [char](4) NOT NULL,
+	[APSI_STS_IND] [char](2) NOT NULL,
+	[CDML_EXT_LINE_NO] [smallint] NOT NULL,
+	[CDML_MU_EDIT_IND] [char](1) NOT NULL,
+	[CDML_GWID] [varchar](32) NOT NULL,
+	[CDML_TOT_PA_LIAB] [money] NOT NULL,
+	[CDML_DIS_PA_LIAB] [money] NOT NULL,
+	[IDCD_ID_SUB] [varchar](10) NOT NULL,
+	[IDCD_ID_SUB_REL] [varchar](10) NOT NULL,
+	[IDCD_ID_TRANS] [varchar](10) NOT NULL,
+	[IDCD_ID_TRANS_REL] [varchar](10) NOT NULL,
+	[PRCF_MCTR_SPEC] [char](4) NOT NULL,
+	[CDML_LOCK_TOKEN] [smallint] NOT NULL,
+	[ATXR_SOURCE_ID] [datetime] NOT NULL,
+ CONSTRAINT [CMCX_CDML_PRIMARY] PRIMARY KEY NONCLUSTERED 
+		(
+			[CLCL_ID] ASC,
+			[CDML_SEQ_NO] ASC
+		)
+) ON [PRIMARY]
+GO
+
+--c.	Stage.CLDH
+IF OBJECT_ID (N'stage.CMC_CLDH_DEN_HIST', N'U') IS NOT NULL
+    DROP TABLE stage.CMC_CLDH_DEN_HIST;
+GO
+CREATE TABLE [stage].[CMC_CLDH_DEN_HIST](
+	[CLCL_ID] [char](12) NOT NULL,
+	[CLDH_SEQ_NO] [smallint] NOT NULL,
+	[MEME_CK] [int] NOT NULL,
+	[CLDH_INPUT_DT] [datetime] NOT NULL,
+	[CLDH_FROM_DT] [datetime] NOT NULL,
+	[CSPI_ID] [char](8) NOT NULL,
+	[PDPD_ID] [char](8) NOT NULL,
+	[PRPR_ID] [char](12) NOT NULL,
+	[CGCG_ID] [char](2) NOT NULL,
+	[PSDC_ID] [char](2) NOT NULL,
+	[DPTC_CD] [char](1) NOT NULL,
+	[UTUT_CD] [char](3) NOT NULL,
+	[CLDH_SURF] [char](6) NOT NULL,
+	[CLDH_CL_NTWK_IND] [char](1) NOT NULL,
+	[CLDH_REF_IND] [char](1) NOT NULL,
+	[CLDH_INPUT_METH] [char](1) NOT NULL,
+	[DPDP_ID] [char](5) NOT NULL,
+	[DPCG_DP_ID_ALT] [char](5) NOT NULL,
+	[CLDH_TOOTH_BEG] [char](2) NOT NULL,
+	[CLDH_TOOTH_END] [char](2) NOT NULL,
+	[CLDH_CHG_AMT] [money] NOT NULL,
+	[CLDH_ALLOW] [money] NOT NULL,
+	[CLDH_UNITS_ALLOW] [smallint] NOT NULL,
+	[CLDH_DED_AMT] [money] NOT NULL,
+	[CLDH_DED_AC_NO] [smallint] NOT NULL,
+	[CLDH_COPAY_AMT] [money] NOT NULL,
+	[CLDH_COINS_AMT] [money] NOT NULL,
+	[CLDH_PAID_AMT] [money] NOT NULL,
+	[CLDH_ELIG_EXCD] [char](3) NOT NULL,
+	[CLDH_ERR_IND] [char](1) NOT NULL,
+	[DEDE_PFX] [char](4) NOT NULL,
+	[LTLT_PFX] [char](4) NOT NULL,
+	[CLDH_PAID_DT] [datetime] NOT NULL,
+	[CLDH_STS] [char](2) NOT NULL,
+	[CLCL_ID_ADJ_TO] [char](12) NOT NULL,
+	[IDCD_ID] [varchar](10) NOT NULL,
+	[CLDH_LOCK_TOKEN] [smallint] NOT NULL,
+	[ATXR_SOURCE_ID] [datetime] NOT NULL,
+ CONSTRAINT [CMCX_CLDH_PRIMARY] PRIMARY KEY NONCLUSTERED 
+		(
+			[CLCL_ID] ASC,
+			[CLDH_SEQ_NO] ASC
+		)
+) ON [PRIMARY]
+GO
+
+--d.	Stage.CLHP
+IF OBJECT_ID (N'stage.CMC_CLHP_HOSP', N'U') IS NOT NULL
+    DROP TABLE stage.CMC_CLHP_HOSP;
+GO
+CREATE TABLE [stage].[CMC_CLHP_HOSP](
+	[CLCL_ID] [char](12) NOT NULL,
+	[MEME_CK] [int] NOT NULL,
+	[CLHP_FAC_TYPE] [char](2) NOT NULL,
+	[CLHP_BILL_CLASS] [char](1) NOT NULL,
+	[CLHP_FREQUENCY] [char](1) NOT NULL,
+	[CLHP_PRPR_ID_ADM] [char](12) NOT NULL,
+	[CLHP_PRPR_ID_OTH1] [char](12) NOT NULL,
+	[CLHP_PRPR_ID_OTH2] [char](12) NOT NULL,
+	[CLHP_PRPR_ID_OPER] [char](12) NOT NULL,
+	[CLHP_ADM_TYP] [char](2) NOT NULL,
+	[CLHP_ADM_DT] [datetime] NOT NULL,
+	[CLHP_DC_STAT] [char](2) NOT NULL,
+	[CLHP_DC_DT] [datetime] NOT NULL,
+	[CLHP_STAMENT_FR_DT] [datetime] NOT NULL,
+	[CLHP_STAMENT_TO_DT] [datetime] NOT NULL,
+	[CLHP_MED_REC_NO] [char](17) NOT NULL,
+	[CLHP_IPCD_METH] [char](1) NOT NULL,
+	[AGRG_ID] [char](4) NOT NULL,
+	[CLHP_INPUT_AGRG_ID] [char](4) NOT NULL,
+	[CLHP_ADM_HOUR_CD] [char](2) NOT NULL,
+	[CLHP_ADM_SOURCE] [char](1) NOT NULL,
+	[CLHP_DC_HOUR_CD] [char](2) NOT NULL,
+	[CLHP_BIRTH_WGT] [smallint] NOT NULL,
+	[CLHP_COVD_DAYS] [smallint] NOT NULL,
+	[CLHP_ICD_QUAL_IND] [char](1) NOT NULL,
+	[CLHP_PRPR_AD_NPI] [varchar](10) NOT NULL,
+	[CLHP_PRPR_AD_TAX] [varchar](9) NOT NULL,
+	[CLHP_PRPR_OP_NPI] [varchar](10) NOT NULL,
+	[CLHP_PRPR_OP_TAX] [varchar](9) NOT NULL,
+	[CLHP_PRPR_O1_NPI] [varchar](10) NOT NULL,
+	[CLHP_PRPR_O1_TAX] [varchar](9) NOT NULL,
+	[CLHP_PRPR_O2_NPI] [varchar](10) NOT NULL,
+	[CLHP_PRPR_O2_TAX] [varchar](9) NOT NULL,
+	[CLHP_LOCK_TOKEN] [smallint] NOT NULL,
+	[ATXR_SOURCE_ID] [datetime] NOT NULL,
+	[SYS_LAST_UPD_DTM] [datetime] NULL,
+	[SYS_USUS_ID] [varchar](48) NULL,
+	[SYS_DBUSER_ID] [varchar](48) NULL,
+ CONSTRAINT [CMCX_CLHP_PRIMARY] PRIMARY KEY NONCLUSTERED 
+		(
+			[CLCL_ID] ASC
+		)
+) ON [PRIMARY]
+GO
+
+--e.	Stage.CLMD
+IF OBJECT_ID (N'stage.CMC_CLMD_DIAG', N'U') IS NOT NULL
+    DROP TABLE stage.CMC_CLMD_DIAG;
+GO
+CREATE TABLE [stage].[CMC_CLMD_DIAG](
+	[CLCL_ID] [char](12) NOT NULL,
+	[CLMD_TYPE] [char](2) NOT NULL,
+	[MEME_CK] [int] NOT NULL,
+	[IDCD_ID] [varchar](10) NOT NULL,
+	[CLMD_POA_IND] [char](1) NOT NULL,
+	[IDCD_ID_SUB] [varchar](10) NOT NULL,
+	[IDCD_ID_TRANS] [varchar](10) NOT NULL,
+	[CLMD_LOCK_TOKEN] [smallint] NOT NULL,
+ CONSTRAINT [CMCX_CLMD_PRIMARY] PRIMARY KEY NONCLUSTERED 
+		(
+			[CLCL_ID] ASC,
+			[CLMD_TYPE] ASC
+		)
+) ON [PRIMARY]
+GO
+
+--f.	Stage.CLMI
+IF OBJECT_ID (N'stage.CMC_CLMI_MISC', N'U') IS NOT NULL
+    DROP TABLE stage.CMC_CLMI_MISC;
+GO
+CREATE TABLE [stage].[CMC_CLMI_MISC](
+	[CLCL_ID] [char](12) NOT NULL,
+	[MEME_CK] [int] NOT NULL,
+	[CLMI_ITS_SCCF_NO] [char](17) NOT NULL,
+	[CLMI_ITS_FEE] [money] NOT NULL,
+	[CLMI_ITS_AMT] [money] NOT NULL,
+	[CLMI_ITS_CLM_ID] [char](2) NOT NULL,
+	[CLMI_ITS_ADM_AMT] [money] NOT NULL,
+	[CLMI_ITS_SUB_TYPE] [char](1) NOT NULL,
+	[CLMI_ITS_CUR_STS] [char](2) NOT NULL,
+	[CLMI_ITS_SB_ID_ACT] [char](17) NOT NULL,
+	[CLMI_ITS_NPOS_IND] [char](1) NOT NULL,
+	[CLMI_OUTLAB_AMT] [money] NOT NULL,
+	[CLMI_ITS_FUNC_CD] [char](2) NOT NULL,
+	[CLMI_XREF_SCCF_NO] [char](17) NOT NULL,
+	[CLMI_ADJ_RECD_DT] [datetime] NOT NULL,
+	[CLMI_ADJ_RSN_CD] [char](3) NOT NULL,
+	[CLMI_ITS_SBSB_ID] [char](17) NOT NULL,
+	[CLMI_HOST_PLAN_CD] [char](3) NOT NULL,
+	[CLMI_LOCAL_PLAN_CD] [char](3) NOT NULL,
+	[CLMI_PRCS_SITE_CD] [char](3) NOT NULL,
+	[CLMI_PLAN_PAYER_CD] [char](1) NOT NULL,
+	[CLMI_PRCE_METH] [char](2) NOT NULL,
+	[CLMI_PRCE_PRI_RULE] [char](6) NOT NULL,
+	[CLMI_PRCE_SEC_RULE] [char](6) NOT NULL,
+	[CLMI_DELIVERY_METH] [char](1) NOT NULL,
+	[CLMI_PROGRAM_CODE] [char](1) NOT NULL,
+	[CLMI_SUPP_DISC_AMT] [money] NOT NULL,
+	[ITPC_ID] [char](8) NOT NULL,
+	[CLMI_HOME_PLAN_CD] [char](3) NOT NULL,
+	[CLMI_INVEST_IND] [char](1) NOT NULL,
+	[CLMI_INVEST_DAYS] [smallint] NOT NULL,
+	[CLMI_CARVEOUT_IND] [char](1) NOT NULL,
+	[CLMI_CARVEOUT_DAYS] [smallint] NOT NULL,
+	[CLMI_INTL_CD] [char](1) NOT NULL,
+	[CLMI_SURCHG_AMT] [money] NOT NULL,
+	[CLMI_NAT_OOA_CD] [char](1) NOT NULL,
+	[CLMI_PMT_RSTRC_IND] [char](1) NOT NULL,
+	[CLMI_ADJ_SF_IND] [char](1) NOT NULL,
+	[CLMI_SP_ROOM_RATE] [money] NOT NULL,
+	[CLMI_PVT_ROOM_RATE] [money] NOT NULL,
+	[CLMI_PER_DIEM_RATE] [money] NOT NULL,
+	[CLMI_CASE_ALLW_AMT] [money] NOT NULL,
+	[CLMI_ASSIGN_BN_IND] [char](1) NOT NULL,
+	[CLMI_CFA_DISP_DT] [datetime] NOT NULL,
+	[CLMI_PCT_FCTR] [money] NOT NULL,
+	[CLMI_ITS_CL_TYPE] [char](2) NOT NULL,
+	[CLMI_ATTACH_IND] [char](1) NOT NULL,
+	[CLMI_INVEST_BEG_DT] [datetime] NOT NULL,
+	[CLMI_INVEST_END_DT] [datetime] NOT NULL,
+	[CLMI_CARVE_BEG_DT] [datetime] NOT NULL,
+	[CLMI_CARVE_END_DT] [datetime] NOT NULL,
+	[CLMI_SPPQ_IND] [char](1) NOT NULL,
+	[CLMI_PERF_POS_IND] [char](1) NOT NULL,
+	[CLMI_ICALC_DIS_AMT] [money] NOT NULL,
+	[CLMI_POS_PRC_IND] [char](3) NOT NULL,
+	[CLMI_LINE_BUS_CD] [char](1) NOT NULL,
+	[CLMI_ECR_CD] [char](1) NOT NULL,
+	[CLMI_835_IND] [char](1) NOT NULL,
+	[CLMI_MPPQ_ASGN] [char](1) NOT NULL,
+	[CLMI_MPPQ_UNASGN] [char](1) NOT NULL,
+	[CLMI_ASO_IND] [char](1) NOT NULL,
+	[CLMI_WORK_COMP_IND] [char](1) NOT NULL,
+	[CLMI_OPL_PR_ARG_CD] [char](1) NOT NULL,
+	[CLMI_STRLN_ADJ_IND] [char](1) NOT NULL,
+	[CLMI_DF_CHK_DT] [datetime] NOT NULL,
+	[CLMI_DF_CHK_NUM] [char](10) NOT NULL,
+	[CLMI_ESTIMATE_IND] [char](1) NOT NULL,
+	[CLMI_BOID] [char](4) NOT NULL,
+	[CLMI_ADDL_DATA] [varchar](255) NOT NULL,
+	[CLMI_LOCK_TOKEN] [smallint] NOT NULL,
+	[ATXR_SOURCE_ID] [datetime] NOT NULL,
+ CONSTRAINT [CMCX_CLMI_PRIMARY] PRIMARY KEY NONCLUSTERED 
+		(
+			[CLCL_ID] ASC
+		)
+) ON [PRIMARY]
+GO
+
+
+--g.	Stage.CDDO
+--IF OBJECT_ID (N'stage.CMC_CDDO_DNLI_OVR', N'U') IS NOT NULL
+--    DROP TABLE stage.CMC_CDDO_DNLI_OVR;
+--GO
+--CREATE TABLE [stage].[CMC_CDDO_DNLI_OVR]
+--(
+--	[CLCL_ID] [char](12) NOT NULL,
+--	[CDDL_SEQ_NO] [smallint] NOT NULL,
+--	[CDDO_OR_ID] [char](2) NOT NULL,
+--	[MEME_CK] [int] NOT NULL,
+--	[CDDO_OR_AMT] [money] NOT NULL,
+--	[CDDO_OR_VALUE] [varchar](30) NOT NULL,
+--	[CDDO_OR_DT] [datetime] NOT NULL,
+--	[EXCD_ID] [char](3) NOT NULL,
+--	[CDDO_OR_USID] [char](10) NOT NULL,
+--	[CDDO_AUTO_GEN] [char](1) NOT NULL,
+--	[CDDO_LOCK_TOKEN] [smallint] NOT NULL
+--) 
+--GO
+
+----g.	Stage.CLST
+--IF OBJECT_ID (N'stage.CMC_CLST_STATUS', N'U') IS NOT NULL
+--    DROP TABLE stage.CMC_CLST_STATUS;
+--GO
+--CREATE TABLE [stage].[CMC_CLST_STATUS](
+--	[CLCL_ID] [char](12) NOT NULL,
+--	[CLST_SEQ_NO] [smallint] NOT NULL,
+--	[MEME_CK] [int] NOT NULL,
+--	[CLST_STS] [char](2) NOT NULL,
+--	[CLMI_ITS_CUR_STS] [char](2) NOT NULL,
+--	[USUS_ID] [char](10) NOT NULL,
+--	[CLST_STS_DTM] [datetime] NOT NULL,
+--	[CLST_MCTR_REAS] [char](4) NOT NULL,
+--	[CLST_USID_ROUTE] [char](10) NOT NULL,
+--	[CLST_LOCK_TOKEN] [smallint] NOT NULL
+--) ON [PRIMARY]
+--GO
+--
+----h.	Stage.CSTK
+--IF OBJECT_ID (N'stage.CMC_CSTK_TASK', N'U') IS NOT NULL
+--    DROP TABLE stage.CMC_CSTK_TASK;
+--GO
+--CREATE TABLE [stage].[CMC_CSTK_TASK](
+--	[CSSC_ID] [char](12) NOT NULL,
+--	[CSTK_SEQ_NO] [smallint] NOT NULL,
+--	[CSTK_CUSTOMER] [char](12) NOT NULL,
+--	[CSTK_CUST_IND] [char](1) NOT NULL,
+--	[CSPD_CAT] [char](1) NOT NULL,
+--	[CSTK_ABOUT_TYPE] [char](1) NOT NULL,
+--	[CSTK_ASSIGN_USID] [char](10) NOT NULL,
+--	[CSTK_ASSIGN_UDEPT] [char](10) NOT NULL,
+--	[CSTK_COMP_IND] [char](1) NOT NULL,
+--	[CSTK_INPUT_DTM] [datetime] NOT NULL,
+--	[CSTK_INPUT_IND] [char](1) NOT NULL,
+--	[CSTK_INPUT_UDEPT] [char](10) NOT NULL,
+--	[CSTK_INPUT_USID] [char](10) NOT NULL,
+--	[CSTK_FINAL_DTM] [datetime] NOT NULL,
+--	[CSTK_LAST_UPD_DTM] [datetime] NOT NULL,
+--	[CSTK_LAST_UPD_USID] [char](10) NOT NULL,
+--	[CSTK_MCTR_CATG] [char](4) NOT NULL,
+--	[CSTK_MCTR_POC] [char](4) NOT NULL,
+--	[CSTK_MCTR_PRTY] [char](4) NOT NULL,
+--	[CSTK_MCTR_REAS] [char](4) NOT NULL,
+--	[CSTK_MCTR_SUBJ] [char](4) NOT NULL,
+--	[CSTK_NEXT_REV_INT] [smallint] NOT NULL,
+--	[CSTK_NEXT_REV_DT] [datetime] NOT NULL,
+--	[CSTK_PRIM_USID] [char](10) NOT NULL,
+--	[CSTK_RECD_DT] [datetime] NOT NULL,
+--	[CSTK_STS] [char](2) NOT NULL,
+--	[CSTK_SUMMARY] [varchar](255) NOT NULL,
+--	[CSTK_TASKNOTES] [varchar](255) NOT NULL,
+--	[CSTK_PAGE_TYPE] [char](4) NOT NULL,
+--	[GRGR_CK] [int] NOT NULL,
+--	[MEME_CK] [int] NOT NULL,
+--	[MEME_FAM_LINK_ID] [char](12) NOT NULL,
+--	[PRPR_ID] [char](12) NOT NULL,
+--	[SBSB_CK] [int] NOT NULL,
+--	[SGSG_CK] [int] NOT NULL,
+--	[USUS_SITE_CODE] [char](2) NOT NULL,
+--	[CSTK_LOCK_TOKEN] [smallint] NOT NULL,
+--	[ATXR_SOURCE_ID] [datetime] NOT NULL,
+-- CONSTRAINT [CMCX_CSTK_PRIMARY] PRIMARY KEY CLUSTERED 
+--		(
+--			[CSSC_ID] ASC,
+--			[CSTK_SEQ_NO] ASC
+--		)
+--) ON [PRIMARY]
+--GO
+

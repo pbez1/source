@@ -1,0 +1,704 @@
+/*
+ * ER/Studio Data Architect 9.0 SQL Code Generation
+ * Company :      PS
+ * Project :      CustomerContact.DM1
+ * Author :       PS
+ *
+ * Date Created : Wednesday, February 15, 2012 14:12:20
+ * Target DBMS : Microsoft SQL Server 2008
+ */
+
+IF OBJECT_ID('CodeManagement') IS NOT NULL
+BEGIN
+    DROP TABLE CodeManagement
+    PRINT '<<< DROPPED TABLE CodeManagement >>>'
+END
+go
+IF OBJECT_ID('ContactAddress') IS NOT NULL
+BEGIN
+    DROP TABLE ContactAddress
+    PRINT '<<< DROPPED TABLE ContactAddress >>>'
+END
+go
+IF OBJECT_ID('ContactAffiliation') IS NOT NULL
+BEGIN
+    DROP TABLE ContactAffiliation
+    PRINT '<<< DROPPED TABLE ContactAffiliation >>>'
+END
+go
+IF OBJECT_ID('ContactPreference') IS NOT NULL
+BEGIN
+    DROP TABLE ContactPreference
+    PRINT '<<< DROPPED TABLE ContactPreference >>>'
+END
+go
+IF OBJECT_ID('Contact') IS NOT NULL
+BEGIN
+    DROP TABLE Contact
+    PRINT '<<< DROPPED TABLE Contact >>>'
+END
+go
+IF OBJECT_ID('ContactMaster') IS NOT NULL
+BEGIN
+    DROP TABLE ContactMaster
+    PRINT '<<< DROPPED TABLE ContactMaster >>>'
+END
+go
+IF OBJECT_ID('STAGE_CODE_MGT') IS NOT NULL
+BEGIN
+    DROP TABLE STAGE_CODE_MGT
+    PRINT '<<< DROPPED TABLE STAGE_CODE_MGT >>>'
+END
+go
+IF OBJECT_ID('STAGE_GROUP_SUBGRP_DIM') IS NOT NULL
+BEGIN
+    DROP TABLE STAGE_GROUP_SUBGRP_DIM
+    PRINT '<<< DROPPED TABLE STAGE_GROUP_SUBGRP_DIM >>>'
+END
+go
+IF OBJECT_ID('STAGE_MEMBER_DIM') IS NOT NULL
+BEGIN
+    DROP TABLE STAGE_MEMBER_DIM
+    PRINT '<<< DROPPED TABLE STAGE_MEMBER_DIM >>>'
+END
+go
+IF OBJECT_ID('STAGE_PROVIDER_ADDRESS') IS NOT NULL
+BEGIN
+    DROP TABLE STAGE_PROVIDER_ADDRESS
+    PRINT '<<< DROPPED TABLE STAGE_PROVIDER_ADDRESS >>>'
+END
+go
+IF OBJECT_ID('STAGE_PROVIDER_DIM') IS NOT NULL
+BEGIN
+    DROP TABLE STAGE_PROVIDER_DIM
+    PRINT '<<< DROPPED TABLE STAGE_PROVIDER_DIM >>>'
+END
+go
+IF OBJECT_ID('STAGE_MEMBER_ELIGIBILITY') IS NOT NULL
+BEGIN
+    DROP TABLE STAGE_MEMBER_ELIGIBILITY
+    PRINT '<<< DROPPED TABLE STAGE_MEMBER_ELIGIBILITY >>>'
+END
+go
+
+/* 
+ * TABLE: STAGE_CODE_MGT 
+ */
+
+CREATE TABLE STAGE_CODE_MGT(
+    CODE_KEY         int             NOT NULL,
+    CODE_TYPE        varchar(50)     NOT NULL,
+    CODE_CATEGORY    varchar(50)     NULL,
+    CODE_VALUE       varchar(20)     NOT NULL,
+    CODE_DESC        varchar(255)    NOT NULL,
+    EFF_DATE         datetime        NOT NULL,
+    END_DATE         datetime        NOT NULL,
+    SOURCE           varchar(50)     NOT NULL,
+    CONSTRAINT PK_STAGE_STAGE_CODE_MGT PRIMARY KEY CLUSTERED (CODE_KEY)
+)
+go
+
+
+
+IF OBJECT_ID('STAGE_CODE_MGT') IS NOT NULL
+    PRINT '<<< CREATED TABLE STAGE_CODE_MGT >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE STAGE_CODE_MGT >>>'
+go
+
+/* 
+ * TABLE: CodeManagement 
+ */
+
+CREATE TABLE CodeManagement(
+    CodeKey            int             IDENTITY(1,1),
+    CodeType           varchar(20)     NULL,
+    CodeDescription    varchar(100)    NULL,
+    CodeCategory       varchar(20)     NULL,
+    CodeSource         varchar(20)     NULL,
+    CreateDate         datetime        NULL,
+    ModifyDate         datetime        NULL,
+    ArchiveDate        datetime        NULL,
+    CONSTRAINT PK_CodeManagement PRIMARY KEY CLUSTERED (CodeKey),
+    CONSTRAINT AK_CodeManagement_CodeType  UNIQUE (CodeType)
+)
+go
+
+
+
+IF OBJECT_ID('CodeManagement') IS NOT NULL
+    PRINT '<<< CREATED TABLE CodeManagement >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE CodeManagement >>>'
+go
+
+/* 
+ * TABLE: Contact 
+ */
+
+CREATE TABLE Contact(
+    ContactKey                int             IDENTITY(1,1),
+    ContactMasterKey          int             NOT NULL,
+    SourceSystemTypeKey       varchar(20)     NULL,
+    SourceSystemID            varchar(20)     NULL,
+    UniversalID               varchar(20)     NULL,
+    ContactName               varchar(100)    NULL,
+    ContactStatus             varchar(20)     NULL,
+    ContactRelation           varchar(100)    NULL,
+    FirstName                 varchar(50)     NULL,
+    LastName                  varchar(50)     NULL,
+    MiddleName                varchar(50)     NULL,
+    BirthDate                 datetime        NULL,
+    Gender                    char(1)         NULL,
+    Prefix                    varchar(20)     NULL,
+    Suffix                    varchar(20)     NULL,
+    [Credentials]             varchar(20)     NULL,
+    Phone                     varchar(30)     NULL,
+    MobilePhone               varchar(20)     NULL,
+    Fax                       varchar(30)     NULL,
+    Email                     varchar(50)     NULL,
+    PreferredLanguage         varchar(20)     NULL,
+    PrimaryMedicalCoverage    varchar(20)     NULL,
+    PrimaryDentalCoverage     varchar(20)     NULL,
+    BusinessLine              varchar(100)     NULL,
+    ModifyDate                datetime        NULL,
+    CONSTRAINT PK_Contact PRIMARY KEY CLUSTERED (ContactKey, ContactMasterKey)
+)
+go
+
+
+
+IF OBJECT_ID('Contact') IS NOT NULL
+    PRINT '<<< CREATED TABLE Contact >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE Contact >>>'
+go
+
+/* 
+ * TABLE: ContactAddress 
+ */
+
+CREATE TABLE ContactAddress(
+    ContactKey          int             NOT NULL,
+    ContactMasterKey    int             NOT NULL,
+    AddressTypeKey      int             NOT NULL,
+    Address1            varchar(100)    NULL,
+    Address2            varchar(100)    NULL,
+    Address3            varchar(100)    NULL,
+    City                varchar(30)     NULL,
+    State               char(2)         NULL,
+    StateName           varchar(30)     NULL,
+    Zip                 varchar(20)     NULL,
+    Phone               varchar(20)     NULL,
+    PhoneExt            varchar(10)     NULL,
+    Fax                 varchar(20)     NULL,
+    FaxExt              varchar(10)     NULL,
+    Email               varchar(50)     NULL,
+    County              varchar(20)     NULL,
+    CountyName          varchar(100)    NULL,
+    Country             varchar(20)     NULL,
+    ModifyDate          datetime        NULL,
+    CONSTRAINT PK_ContactAddress PRIMARY KEY CLUSTERED (ContactKey, ContactMasterKey, AddressTypeKey)
+)
+go
+
+
+
+IF OBJECT_ID('ContactAddress') IS NOT NULL
+    PRINT '<<< CREATED TABLE ContactAddress >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE ContactAddress >>>'
+go
+
+/* 
+ * TABLE: ContactAffiliation 
+ */
+
+CREATE TABLE ContactAffiliation(
+    ContactKey            int            NOT NULL,
+    ContactMasterKey      int            NOT NULL,
+    AffiliationTypeKey    varchar(20)    NOT NULL,
+    AffiliationID         varchar(20)    NULL,
+    AffiliationName       varchar(50)    NULL,
+    FirstName             varchar(30)    NULL,
+    LastName              varchar(30)    NULL,
+    MiddleName            varchar(30)    NULL,
+    BirthDate             datetime       NULL,
+    Gender                char(1)        NULL,
+    BusinessLine          varchar(20)    NULL,
+    ModifyDate            datetime       NULL,
+    CONSTRAINT PK_ContactAffiliation PRIMARY KEY CLUSTERED (ContactKey, ContactMasterKey, AffiliationTypeKey)
+)
+go
+
+
+
+IF OBJECT_ID('ContactAffiliation') IS NOT NULL
+    PRINT '<<< CREATED TABLE ContactAffiliation >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE ContactAffiliation >>>'
+go
+
+/* 
+ * TABLE: ContactMaster 
+ */
+
+CREATE TABLE ContactMaster(
+    ContactMasterKey    int             IDENTITY(1,1),
+    UniversalID         varchar(20)     NULL,
+    ContactName         varchar(100)    NULL,
+    ContactStatus       varchar(20)     NULL,
+    FirstName           varchar(50)     NULL,
+    LastName            varchar(50)     NULL,
+    MiddleName          varchar(50)     NULL,
+    BirthDate           datetime        NULL,
+    Gender              char(1)         NULL,
+    Prefix              varchar(50)     NULL,
+    Suffix              varchar(50)     NULL,
+    [Credentials]		varchar(20)		NULL,
+    Phone               varchar(30)     NULL,
+    MobilePhone         varchar(20)     NULL,
+    Fax                 varchar(30)     NULL,
+    Email               varchar(50)     NULL,
+    Address1            varchar(100)    NULL,
+    Address2            varchar(100)    NULL,
+    Address3            varchar(100)    NULL,
+    City                varchar(30)     NULL,
+    State               char(2)         NULL,
+    StateName           varchar(30)     NULL,
+    Zip                 varchar(20)     NULL,
+    County              varchar(20)     NULL,
+    CountyName          varchar(100)    NULL,
+    Country             varchar(20)     NULL,
+    ModifyDate          datetime        NULL,
+    CONSTRAINT PK_ContactMaster PRIMARY KEY CLUSTERED (ContactMasterKey)
+)
+go
+
+
+
+IF OBJECT_ID('ContactMaster') IS NOT NULL
+    PRINT '<<< CREATED TABLE ContactMaster >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE ContactMaster >>>'
+go
+
+/* 
+ * TABLE: ContactPreference 
+ */
+
+CREATE TABLE ContactPreference(
+    ContactKey           int            NOT NULL,
+    ContactMasterKey     int            NOT NULL,
+    PreferenceTypeKey    int            NOT NULL,
+    UniversalID          varchar(20)    NULL,
+    UserValueText        varchar(50)    NULL,
+    UserValueBool        bit            NULL,
+    UserValueNumeric     float          NULL,
+    UserValueDate        datetime       NULL,
+    ModifyDate           datetime       NULL,
+    CONSTRAINT PK_ContactPreference PRIMARY KEY NONCLUSTERED (ContactKey, ContactMasterKey, PreferenceTypeKey)
+)
+go
+
+
+
+IF OBJECT_ID('ContactPreference') IS NOT NULL
+    PRINT '<<< CREATED TABLE ContactPreference >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE ContactPreference >>>'
+go
+
+/* 
+ * TABLE: STAGE_GROUP_SUBGRP_DIM 
+ */
+
+CREATE TABLE STAGE_GROUP_SUBGRP_DIM(
+    GRP_SUBGRP_KEY            int             NOT NULL,
+    GRP_SRCKEY                varchar(20)     NOT NULL,
+    GRP_ID                    varchar(20)     NOT NULL,
+    GRP_NAME                  varchar(100)    NOT NULL,
+    GRP_TYPE                  varchar(30)     NULL,
+    TOT_EMP_NUM               int             NULL,
+    EMP_NUM_BND_CD            varchar(10)     NULL,
+    STS_CD                    varchar(20)     NULL,
+    STS_DESC                  varchar(100)    NULL,
+    ADDR_LINE1                varchar(40)     NOT NULL,
+    ADDR_LINE2                varchar(40)     NULL,
+    ADDR_LINE3                varchar(40)     NULL,
+    CITY_NAME                 varchar(30)     NOT NULL,
+    STATE_CD                  varchar(2)      NOT NULL,
+    POSTL_CD                  varchar(10)     NOT NULL,
+    COUNTY_CD                 varchar(10)     NULL,
+    COUNTY_DESC               varchar(100)    NULL,
+    PHONE_NUM                 varchar(20)     NULL,
+    SUBGRP_SRCKEY             varchar(20)     NULL,
+    SUBGRP_ID                 varchar(20)     NULL,
+    SUBGRP_NAME               varchar(100)    NULL,
+    PARNT_GRP_SRCKEY          varchar(20)     NULL,
+    PARNT_GRP_ID              varchar(20)     NULL,
+    PARNT_GRP_NAME            varchar(100)    NULL,
+    CLIENT_STATE_CD           varchar(10)     NULL,
+    RNWL_MO_DAY_NUM           varchar(100)    NULL,
+    BILL_LVL_CD               varchar(10)     NULL,
+    ORIG_EFF_DT               datetime        NULL,
+    REC_CNCL_DT               datetime        NULL,
+    RNSTMT_DT                 datetime        NULL,
+    REC_CNCLN_ENTERD_DT       datetime        NULL,
+    CNCLN_RSN_CD              varchar(10)     NULL,
+    CNCLN_RSN_DESC            varchar(100)    NULL,
+    EXPLAN_CD                 varchar(10)     NULL,
+    EXPLAN_DESC               varchar(100)    NULL,
+    TERM_DT                   datetime        NULL,
+    POLICY_NUM                varchar(30)     NULL,
+    GRP_POLICY_NAME           varchar(100)    NULL,
+    PHONE_EXT                 varchar(4)      NULL,
+    FAX_NUM                   varchar(20)     NULL,
+    FAX_EXT                   varchar(4)      NULL,
+    EMAIL                     varchar(40)     NULL,
+    CLIENT_ID                 char(2)         NULL,
+    CLIENT_NAME               varchar(100)    NULL,
+    VIP_TYPE_CD               varchar(20)     NULL,
+    VIP_TYPE_DESC             varchar(100)    NULL,
+    MEMB_REL_ENT_ID           varchar(20)     NULL,
+    MEMB_REL_ENT_NAME         varchar(100)    NULL,
+    MKTG_REL_ENT_ID           varchar(20)     NULL,
+    MKTG_REL_ENT_NAME         varchar(100)    NULL,
+    SRVC_ENT_REL_ID           varchar(20)     NULL,
+    SRVC_ENT_REL_NAME         varchar(100)    NULL,
+    GRP_PRIOR_ANVRSRY_DT      datetime        NULL,
+    GRP_CURR_ANVRSRY_DT       datetime        NULL,
+    GRP_NEXT_ANVRSRY_DT       datetime        NULL,
+    CONTRACT_ANCHOR_DT        datetime        NULL,
+    PLAN_MATERIALS_SENT_DT    datetime        NULL,
+    CONTACT_LAST_NAME         varchar(40)     NULL,
+    CONTACT_FIRST_NAME        varchar(20)     NULL,
+    CONTACT_MID_INIT          char(1)         NULL,
+    INS_AUDIT_KEY             int             NOT NULL,
+    UPD_AUDIT_KEY             int             NOT NULL,
+    RENEW_MONTH               varchar(50)     NULL,
+    AREA_CD                   varchar(10)     NULL,
+    AREA_DESC                 varchar(100)    NULL,
+    BUS_TYPE                  varchar(100)    NULL,
+    BUS_LINE                  varchar(100)    NULL,
+    BUS_CLIENT                varchar(100)    NULL,
+    CONSTRAINT PK_STAGE_GROUP_SUBGRP_DIM PRIMARY KEY CLUSTERED (GRP_SUBGRP_KEY)
+)
+go
+
+
+
+IF OBJECT_ID('STAGE_GROUP_SUBGRP_DIM') IS NOT NULL
+    PRINT '<<< CREATED TABLE STAGE_GROUP_SUBGRP_DIM >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE STAGE_GROUP_SUBGRP_DIM >>>'
+go
+
+/* 
+ * TABLE: STAGE_MEMBER_DIM 
+ */
+
+CREATE TABLE STAGE_MEMBER_DIM(
+    MEM_KEY                  int             NOT NULL,
+    MEM_SRCKEY               varchar(20)     NOT NULL,
+    MEM_DERIVED_ID           varchar(25)     NULL,
+    MEM_RECORD_NUM           varchar(11)     NULL,
+    SEX_CD                   varchar(1)      NULL,
+    SSN                      varchar(9)      NULL,
+    DEATH_DT                 datetime        NULL,
+    BIRTH_DT                 datetime        NULL,
+    CASE_ID                  varchar(20)     NULL,
+    RELAT_CD                 varchar(10)     NULL,
+    RELAT_DESC               varchar(100)    NULL,
+    COMP_RELAT_CD            varchar(10)     NULL,
+    COMP_RELAT_DESC          varchar(100)    NULL,
+    SUFFIX                   int             NULL,
+    SUB_SRCKEY               varchar(20)     NOT NULL,
+    SUB_ID                   varchar(20)     NOT NULL,
+    TITLE                    varchar(20)     NULL,
+    FIRST_NAME               varchar(20)     NOT NULL,
+    LAST_NAME                varchar(40)     NOT NULL,
+    MID_INIT                 varchar(1)      NULL,
+    ADDR_LN_1                varchar(100)    NULL,
+    ADDR_LN_2                varchar(100)    NULL,
+    ADDR_LN_3                varchar(100)    NULL,
+    CITY_NAME                varchar(100)    NULL,
+    STATE_CD                 varchar(10)     NULL,
+    STATE_NAME               varchar(100)    NULL,
+    POSTL_CD                 varchar(10)     NULL,
+    CNTY_CD                  varchar(10)     NULL,
+    CNTY_NAME                varchar(100)    NULL,
+    LANG_CD                  varchar(10)     NULL,
+    LANG_DESC                varchar(100)    NULL,
+    STUD_IND                 char(1)         NOT NULL,
+    LST_STUD_VRFN_DT         datetime        NULL,
+    SUB_HIRE_DT              datetime        NULL,
+    SUB_ORIG_EFF_DT          datetime        NULL,
+    SUB_APPL_RCVD_DT         datetime        NULL,
+    MEM_ADDED_DT             datetime        NULL,
+    EMP_IND                  char(1)         NULL,
+    BILLENT_KEY              int             NOT NULL,
+    FULL_NAME                varchar(60)     NOT NULL,
+    LAST_FIRST_NAME          varchar(60)     NOT NULL,
+    MEDICAID_NUM             varchar(20)     NULL,
+    MEDICARE_ELIG_IND        char(1)         NULL,
+    CASE_MGT_IND             char(1)         NULL,
+    STS_CD                   varchar(10)     NULL,
+    STS_DESC                 varchar(100)    NULL,
+    FAMILY_LINK_ID           varchar(20)     NULL,
+    WORK_PHONE               varchar(20)     NULL,
+    WORK_PHONE_EXT           varchar(4)      NULL,
+    HANDICAP_CD              varchar(20)     NULL,
+    HANDICAP_DESC            varchar(100)    NULL,
+    HANDICAP_EFF_DT          datetime        NULL,
+    HANDICAP_TERM_DT         datetime        NULL,
+    HANDICAP_ORIG_CD         varchar(20)     NULL,
+    HANDICAP_ORIG_DESC       varchar(100)    NULL,
+    HANDICAP_ORIG_EFF_DT     datetime        NULL,
+    HANDICAP_ORIG_TERM_DT    datetime        NULL,
+    ORIG_EFF_DT              datetime        NULL,
+    PREXIST_EFF_DT           datetime        NULL,
+    PREXIST_TERM_DT          datetime        NULL,
+    PREV_PREXIST_EFF_DT      datetime        NULL,
+    PREV_PREXIST_TERM_DT     datetime        NULL,
+    STU_TYPE_CD              varchar(20)     NULL,
+    STU_TYPE_DESC            varchar(100)    NULL,
+    SUB_VIP_CD               varchar(20)     NULL,
+    SUB_VIP_DESC             varchar(100)    NULL,
+    USER_ID                  varchar(20)     NULL,
+    LST_ADDR_UPDATE_DT       datetime        NULL,
+    LST_MEM_UPDATE_DT        datetime        NULL,
+    DPNDT_COVG_CD            varchar(20)     NULL,
+    DPNDT_COVG_DESC          varchar(100)    NULL,
+    ID_CARD_REQUEST_DT       datetime        NULL,
+    ORIG_MEM_ID              varchar(20)     NULL,
+    MARITAL_STS_CD           varchar(20)     NULL,
+    MARITAL_STS_DESC         varchar(100)    NULL,
+    MEM_APP_IMAGE            varchar(100)    NULL,
+    MEM_RESTRICTED_IND       char(1)         NULL,
+    APPLICANT_TYPE_CD        char(4)         NULL,
+    APPLICANT_TYPE_DESC      varchar(100)    NULL,
+    INS_AUDIT_KEY            int             NOT NULL,
+    UPD_AUDIT_KEY            int             NOT NULL,
+    EMAIL                    varchar(50)     NULL,
+    PRIVACY_IND              char(1)         NULL,
+    PHONE                    varchar(20)     NULL,
+    PHONE_EXT                varchar(4)      NULL,
+    GRP_SRCKEY               varchar(20)     NULL,
+    GRP_ID                   varchar(20)     NULL,
+    MAIL_ADDR_LN_1           varchar(100)    NULL,
+    MAIL_ADDR_LN_2           varchar(100)    NULL,
+    MAIL_ADDR_LN_3           varchar(100)    NULL,
+    MAIL_CITY_NAME           varchar(100)    NULL,
+    MAIL_STATE_CD            varchar(10)     NULL,
+    MAIL_STATE_NAME          varchar(100)    NULL,
+    MAIL_POSTL_CD            varchar(10)     NULL,
+    MAIL_CNTY_CD             varchar(10)     NULL,
+    MAIL_CNTY_NAME           varchar(100)    NULL,
+    HIC_NUM                  varchar(20)     NULL,
+    ORIG_HIC_NUM             varchar(20)     NULL,
+    MASTER_MEM_ID            varchar(20)     NULL,
+    CONSTRAINT PK_STAGE_MEMBER_DIM PRIMARY KEY CLUSTERED (MEM_KEY)
+)
+go
+
+
+
+IF OBJECT_ID('STAGE_MEMBER_DIM') IS NOT NULL
+    PRINT '<<< CREATED TABLE STAGE_MEMBER_DIM >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE STAGE_MEMBER_DIM >>>'
+go
+
+/* 
+ * TABLE: STAGE_PROVIDER_ADDRESS 
+ */
+
+CREATE TABLE STAGE_PROVIDER_ADDRESS(
+    PROV_ADDR_KEY              int             NOT NULL,
+    PROV_KEY                   int             NOT NULL,
+    PROV_ADDR_SRCKEY           varchar(12)     NOT NULL,
+    ADDR_TYPE_CD               varchar(3)      NULL,
+    ADDR_TYPE_DESC             varchar(100)    NULL,
+    ADDR_EFF_DT                datetime        NULL,
+    ADDR_TERM_DT               datetime        NULL,
+    ADDR_LN_1                  varchar(40)     NULL,
+    ADDR_LN_2                  varchar(40)     NULL,
+    ADDR_LN_3                  varchar(40)     NULL,
+    ADDR_CITY                  varchar(19)     NULL,
+    ADDR_STATE                 varchar(2)      NULL,
+    ADDR_POSTAL_CD             varchar(11)     NULL,
+    ADDR_COUNTY                varchar(20)     NULL,
+    PHONE_NUM                  varchar(20)     NULL,
+    PHONE_EXT                  varchar(4)      NULL,
+    FAX_NUM                    varchar(20)     NULL,
+    FAX_EXT                    varchar(4)      NULL,
+    EMAIL                      varchar(40)     NULL,
+    PRACTICE_IND               char(1)         NULL,
+    MAIL_TYPE_CD               varchar(3)      NULL,
+    TERM_RSN_CD                varchar(4)      NULL,
+    TERM_RSN_DESC              varchar(100)    NULL,
+    PROVIDER_DIRECTORY_IND     char(1)         NULL,
+    PROVIDER_DIRECTORY_DESC    varchar(50)     NULL,
+    ADDR_LONGITUDE             int             NULL,
+    ADDR_LATITUDE              int             NULL,
+    GEOACCESS_RTRN_CD          varchar(3)      NULL,
+    GEOACCESS_RTRN_DESC        varchar(100)    NULL,
+    INS_AUDIT_KEY              int             NOT NULL,
+    UPD_AUDIT_KEY              int             NOT NULL,
+    CONSTRAINT PK_STAGE_PROVIDER_ADDRESS PRIMARY KEY CLUSTERED (PROV_ADDR_KEY)
+)
+go
+
+
+
+IF OBJECT_ID('STAGE_PROVIDER_ADDRESS') IS NOT NULL
+    PRINT '<<< CREATED TABLE STAGE_PROVIDER_ADDRESS >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE STAGE_PROVIDER_ADDRESS >>>'
+go
+
+/* 
+ * TABLE: STAGE_PROVIDER_DIM 
+ */
+
+CREATE TABLE STAGE_PROVIDER_DIM(
+    PROV_KEY            int             NOT NULL,
+    PROV_SRCKEY         varchar(20)     NOT NULL,
+    ENTITY_TYPE_DESC    varchar(40)     NULL,
+    PROV_TYPE_CD        varchar(10)     NULL,
+    PROV_TYPE_DESC      varchar(100)    NULL,
+    PROV_NAME           varchar(100)    NULL,
+    PRIM_SPEC_CD        varchar(10)     NULL,
+    PRIM_SPEC_DESC      varchar(100)    NULL,
+    PRIM_SPEC2_CD       varchar(10)     NULL,
+    PRIM_SPEC2_DESC     varchar(100)    NULL,
+    LGCY_PROV_ID        varchar(20)     NULL,
+    NATL_PROV_ID        varchar(20)     NULL,
+    FIRST_NAME          varchar(30)     NULL,
+    LAST_NAME           varchar(40)     NULL,
+    MID_INIT            varchar(1)      NULL,
+    COMM_PRAC_ID        varchar(20)     NULL,
+    TAX_ID              varchar(20)     NULL,
+    SSN                 varchar(9)      NULL,
+    STATUS              varchar(2)      NULL,
+    SEX                 char(1)         NULL,
+    BIRTH_DT            datetime        NULL,
+    LANGUAGE_CD         varchar(10)     NULL,
+    LANGUAGE_DESC       varchar(100)    NULL,
+    TERM_DT             datetime        NULL,
+    TERM_REAS_CD        varchar(10)     NULL,
+    TERM_REAS_DESC      varchar(100)    NULL,
+    ADDR_SRCKEY         varchar(20)     NULL,
+    PRIM_ADDR_TYPE      varchar(20)     NULL,
+    ENTITY_TYPE_CODE    varchar(10)     NULL,
+    PRIM_ADDR_LINE1     varchar(100)    NULL,
+    PRIM_ADDR_LINE2     varchar(100)    NULL,
+    PRIM_ADDR_LINE3     varchar(100)    NULL,
+    PRIM_CITY_NAME      varchar(30)     NULL,
+    PRIM_COUNTY         varchar(30)     NULL,
+    PRIM_STATE_CD       varchar(2)      NULL,
+    PRIM_POSTAL_CD      varchar(20)     NULL,
+    PRIM_CTRY_CD        varchar(10)     NULL,
+    PRIM_PHONE_NUM      varchar(20)     NULL,
+    PRIM_PHONE_EXT      varchar(10)     NULL,
+    REMIT_ADDR_LINE1    varchar(100)    NULL,
+    REMIT_ADDR_LINE2    varchar(100)    NULL,
+    REMIT_ADDR_LINE3    varchar(100)    NULL,
+    REMIT_CITY_NAME     varchar(30)     NULL,
+    REMIT_COUNTY        varchar(30)     NULL,
+    REMIT_STATE_CD      varchar(2)      NULL,
+    REMIT_POSTAL_CD     varchar(20)     NULL,
+    REMIT_COUNTRY_CD    varchar(10)     NULL,
+    REMIT_PHONE_NUM     varchar(20)     NULL,
+    REMIT_PHONE_EXT     varchar(10)     NULL,
+    SERVICE_REP         varchar(50)     NULL,
+    NON_PAR_EFF_DT      datetime        NULL,
+    NON_PAR_TERM_DT     datetime        NULL,
+    EDI_DEST_ID         varchar(20)     NULL,
+    INS_AUDIT_KEY       int             NOT NULL,
+    UPD_AUDIT_KEY       int             NOT NULL,
+    CLAIM_EFT_CD        varchar(10)     NULL,
+    CLAIM_EFT_DESC      varchar(100)    NULL,
+    CONSTRAINT PK_STAGE_PROVIDER_DIM PRIMARY KEY CLUSTERED (PROV_KEY)
+)
+go
+
+
+
+IF OBJECT_ID('STAGE_PROVIDER_DIM') IS NOT NULL
+    PRINT '<<< CREATED TABLE STAGE_PROVIDER_DIM >>>'
+ELSE
+    PRINT '<<< FAILED CREATING TABLE STAGE_PROVIDER_DIM >>>'
+go
+
+/* 
+ * INDEX: AK_STAGE_CODE_MGT 
+ */
+
+CREATE UNIQUE INDEX AK_STAGE_CODE_MGT ON STAGE_CODE_MGT(CODE_CATEGORY, CODE_TYPE, CODE_VALUE)
+go
+IF EXISTS (SELECT * FROM sys.indexes WHERE object_id=OBJECT_ID('STAGE_CODE_MGT') AND name='AK_STAGE_CODE_MGT')
+    PRINT '<<< CREATED INDEX STAGE_CODE_MGT.AK_STAGE_CODE_MGT >>>'
+ELSE
+    PRINT '<<< FAILED CREATING INDEX STAGE_CODE_MGT.AK_STAGE_CODE_MGT >>>'
+go
+
+/* 
+ * TABLE: Contact 
+ */
+
+ALTER TABLE Contact ADD CONSTRAINT FK_Contact_ContactMaster_ContactMasterKey 
+    FOREIGN KEY (ContactMasterKey)
+    REFERENCES ContactMaster(ContactMasterKey)
+go
+
+
+/* 
+ * TABLE: ContactAddress 
+ */
+
+ALTER TABLE ContactAddress ADD CONSTRAINT RefContact32 
+    FOREIGN KEY (ContactKey, ContactMasterKey)
+    REFERENCES Contact(ContactKey, ContactMasterKey)
+go
+
+
+/* 
+ * TABLE: ContactAffiliation 
+ */
+
+ALTER TABLE ContactAffiliation ADD CONSTRAINT RefContact33 
+    FOREIGN KEY (ContactKey, ContactMasterKey)
+    REFERENCES Contact(ContactKey, ContactMasterKey)
+go
+
+
+/* 
+ * TABLE: ContactPreference 
+ */
+
+ALTER TABLE ContactPreference ADD CONSTRAINT RefContact34 
+    FOREIGN KEY (ContactKey, ContactMasterKey)
+    REFERENCES Contact(ContactKey, ContactMasterKey)
+go
+
+
+CREATE TABLE [dbo].[STAGE_MEMBER_ELIGIBILITY](
+	[MEM_KEY] [int] NOT NULL,
+	[MEM_SRCKEY] [varchar](20) NOT NULL,
+	[MASTER_MEM_ID] [varchar](20) NULL,
+	[BIRTH_DT] [datetime] NULL,
+	[FULL_NAME] [varchar](60) NOT NULL,
+	[SUB_DEP_IND] [varchar](1) NOT NULL,
+	[CURR_ELIG_IND] [varchar](1) NOT NULL,
+	[MAX_ELIG_MED_TERM_DT_KEY] [int] NULL,
+	[MAX_ELIG_MED_EFF_DT_KEY] [int] NULL,
+	[MAX_ELIG_NONMED_TERM_DT_KEY] [int] NULL,
+	[MAX_ELIG_NONMED_EFF_DT_KEY] [int] NULL,
+	[MAX_NONELIG_MED_TERM_DT_KEY] [int] NULL,
+	[MAX_NONELIG_MED_EFF_DT_KEY] [int] NULL,
+	[MAX_NONELIG_NONMED_TERM_DT_KEY] [int] NULL,
+	[MAX_NONELIG_NONMED_EFF_DT_KEY] [int] NULL
+) ON [PRIMARY]
+GO

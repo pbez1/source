@@ -1,0 +1,1163 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="8/28/2012 2:53:54 PM"
+  DTS:CreationName="SSIS.Package.3"
+  DTS:CreatorComputerName="BND-IT-LAP1004"
+  DTS:CreatorName="PACIFICSOURCE\e1004"
+  DTS:DTSID="{CB95A33A-7850-4DF1-998F-0E356803F429}"
+  DTS:ExecutableType="SSIS.Package.3"
+  DTS:LastModifiedProductVersion="11.0.3436.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="MedicaidCCOCallServiceLevels"
+  DTS:PackageType="5"
+  DTS:VersionBuild="60"
+  DTS:VersionGUID="{3E691A5D-2B60-4DD3-87C3-F78BA4784B78}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">6</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationServer]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{49d197be-ecfc-4d43-81e3-8f18fa120994}"
+      DTS:ObjectName="DestinationServer">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[User::destServer]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=spf-sv-bidevdb1;Initial Catalog=ReportAux;Provider=SQLNCLI11;OLE DB Services=2;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-MOHI - Total COB Work Items Remaining-{0D31C798-69A6-4743-B59C-4A724778BD19}spf-sv-bidevdb1.HPXR1;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceServer]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{b425b46b-e79e-46e3-89fc-26f0a2394149}"
+      DTS:ObjectName="SourceServer">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[User::sourceServer]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=spf-sv-sqldw01;Initial Catalog=CCHPReport;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-MOHI - Total COB Work Items Remaining-{F86BA3F1-AFB5-4481-AF5D-C3940244E114}or1sql01\sql2008prod1.ECRS_COB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0F1D06FF-F5E1-4069-9A5C-EECAF0C973A9}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="destServer">
+      <DTS:VariableValue
+        DTS:DataType="8">spf-sv-bidevdb1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F32C6256-49C2-47E5-8D93-C16EED682D58}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="sourceServer">
+      <DTS:VariableValue
+        DTS:DataType="8">spf-sv-sqldw01</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1DB03A7F-AC11-4721-8DF1-8EAE89BEA7DF}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="Span">
+      <DTS:VariableValue
+        DTS:DataType="8">Week</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Empty Container to Drive Workflow"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{3D87A9D5-F24C-4C73-8E2E-DD56A45C4710}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Empty Container to Drive Workflow">
+      <DTS:Variables />
+      <DTS:Executables />
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Month"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{0DBD9500-7667-440E-87F8-6252BD64567E}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Month">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Month\Insert Metric Result Data"
+          DTS:CreationName="SSIS.Pipeline.3"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{B961327D-3765-4689-96E0-FF511FA9FF91}"
+          DTS:ExecutableType="SSIS.Pipeline.3"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Insert Metric Result Data"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult"
+                  componentClassID="{4ADA7EAA-136C-4215-8098-D7A7C27FC0D1}"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Destination EM_MeasureResult"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[EM_MeasureResult]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,FIRE_TRIGGERS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[DestinationServer]"
+                      connectionManagerRefId="Package.ConnectionManagers[DestinationServer]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[NumeratorValue]"
+                          cachedDataType="numeric"
+                          cachedName="NumeratorValue"
+                          cachedPrecision="18"
+                          cachedScale="2"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[NumeratorValue]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[NumeratorValue]" />
+                        <inputColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[DenominatorValue]"
+                          cachedDataType="numeric"
+                          cachedName="DenominatorValue"
+                          cachedPrecision="18"
+                          cachedScale="2"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[DenominatorValue]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[DenominatorValue]" />
+                        <inputColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[PeriodDateStart]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="PeriodDateStart"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateStart]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateStart]" />
+                        <inputColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[PeriodDateEnd]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="PeriodDateEnd"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateEnd]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]" />
+                        <inputColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[Deleted]"
+                          cachedDataType="ui1"
+                          cachedName="Deleted"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Deleted]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Deleted]" />
+                        <inputColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[Comments]"
+                          cachedCodepage="1252"
+                          cachedDataType="text"
+                          cachedName="Comments"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Comments]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Comments]" />
+                        <inputColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[Measure_Definition_Code]"
+                          cachedDataType="i8"
+                          cachedName="Measure_Definition_Code"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Definition_Code]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Result_sysid]"
+                          dataType="i8"
+                          name="Measure_Result_sysid" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[NumeratorValue]"
+                          dataType="numeric"
+                          name="NumeratorValue"
+                          precision="18"
+                          scale="5" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[DenominatorValue]"
+                          dataType="numeric"
+                          name="DenominatorValue"
+                          precision="18"
+                          scale="5" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateStart]"
+                          dataType="dbTimeStamp"
+                          name="PeriodDateStart" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateEnd]"
+                          dataType="dbTimeStamp"
+                          name="PeriodDateEnd" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[InsertDateTime]"
+                          dataType="dbTimeStamp"
+                          name="InsertDateTime" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[UpdateDateTime]"
+                          dataType="dbTimeStamp"
+                          name="UpdateDateTime" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Deleted]"
+                          dataType="ui1"
+                          name="Deleted" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Comments]"
+                          codePage="1252"
+                          dataType="text"
+                          name="Comments" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Definition_Code]"
+                          dataType="i8"
+                          name="Measure_Definition_Code" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Month\Insert Metric Result Data\Source Data"
+                  componentClassID="{165A526D-D5DE-47FF-96A6-F8274C19826B}"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="Source Data"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SET NOCOUNT ON
+
+declare @results table
+(
+	[Measure_Definition_Code] [bigint] NOT NULL,
+	[NumeratorValue] [decimal](18, 2) NULL,
+	[DenominatorValue] [decimal](18, 2) NULL,
+	[PeriodDateStart] [datetime] NULL,
+	[PeriodDateEnd] [datetime] NULL,
+	[Deleted] [tinyint] NULL,
+	[Comments] [varchar](max) NULL
+)
+
+declare @startDate datetime,@endDate datetime
+set @startDate = DATEADD(month, DATEDIFF(month, 0, GETDATE())-1, 0)
+set @endDate = DATEADD(s,-1,DATEADD(mm, DATEDIFF(m,0,GETDATE()),0))
+
+--DATEADD(DAY,-1,DATEADD(month, DATEDIFF(month, 0, GETDATE()), 0))
+
+--set @startDate = '2/1/2013'
+--set @endDate = '2/28/2013 23:59:00'
+
+INSERT INTO @results 
+--call stored proc here (replace example shown below):
+execute dbo.spEM_MedicaidCCOCallServiceLevels @startDate, @endDate
+
+select *
+from @results</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Month\Insert Metric Result Data\Source Data.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[SourceServer]"
+                      connectionManagerRefId="Package.ConnectionManagers[SourceServer]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[NumeratorValue]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[NumeratorValue]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[NumeratorValue]"
+                          name="NumeratorValue"
+                          precision="18"
+                          scale="2"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[DenominatorValue]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[DenominatorValue]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[DenominatorValue]"
+                          name="DenominatorValue"
+                          precision="18"
+                          scale="2"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateStart]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateStart]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateStart]"
+                          name="PeriodDateStart"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateEnd]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]"
+                          name="PeriodDateEnd"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Deleted]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Deleted]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Deleted]"
+                          name="Deleted"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Comments]"
+                          codePage="1252"
+                          dataType="text"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Comments]"
+                          name="Comments"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]"
+                          dataType="i8"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Measure_Definition_Code]"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]"
+                          name="Measure_Definition_Code"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[NumeratorValue]"
+                          dataType="numeric"
+                          name="NumeratorValue"
+                          precision="18"
+                          scale="2" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[DenominatorValue]"
+                          dataType="numeric"
+                          name="DenominatorValue"
+                          precision="18"
+                          scale="2" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateStart]"
+                          dataType="dbTimeStamp"
+                          name="PeriodDateStart" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateEnd]"
+                          dataType="dbTimeStamp"
+                          name="PeriodDateEnd" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Deleted]"
+                          dataType="ui1"
+                          name="Deleted" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                          codePage="1252"
+                          dataType="text"
+                          name="Comments" />
+                        <externalMetadataColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Measure_Definition_Code]"
+                          dataType="i8"
+                          name="Measure_Definition_Code" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Measure_Definition_Code]"
+                          dataType="i8"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Measure_Definition_Code]"
+                          name="Measure_Definition_Code" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[NumeratorValue]"
+                          dataType="numeric"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[NumeratorValue]"
+                          name="NumeratorValue"
+                          precision="18"
+                          scale="2" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[DenominatorValue]"
+                          dataType="numeric"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[DenominatorValue]"
+                          name="DenominatorValue"
+                          precision="18"
+                          scale="2" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateStart]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateStart]"
+                          name="PeriodDateStart" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateEnd]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateEnd]"
+                          name="PeriodDateEnd" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Deleted]"
+                          dataType="ui1"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Deleted]"
+                          name="Deleted" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                          codePage="1252"
+                          dataType="text"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                          name="Comments" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Month\Insert Metric Result Data.Paths[OLE DB Source Output]"
+                  endId="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Month\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Week"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{747ec317-e297-44ac-b89b-3ebd08c7fdd9}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Week">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Week\Insert Metric Result Data"
+          DTS:CreationName="SSIS.Pipeline.3"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{504b0b8c-386c-450c-908e-3f5b9bba64e5}"
+          DTS:ExecutableType="SSIS.Pipeline.3"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Insert Metric Result Data"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult"
+                  componentClassID="{4ADA7EAA-136C-4215-8098-D7A7C27FC0D1}"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Destination EM_MeasureResult"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[EM_MeasureResult]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,FIRE_TRIGGERS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[DestinationServer]"
+                      connectionManagerRefId="Package.ConnectionManagers[DestinationServer]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[NumeratorValue]"
+                          cachedDataType="numeric"
+                          cachedName="NumeratorValue"
+                          cachedPrecision="18"
+                          cachedScale="2"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[NumeratorValue]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[NumeratorValue]" />
+                        <inputColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[DenominatorValue]"
+                          cachedDataType="numeric"
+                          cachedName="DenominatorValue"
+                          cachedPrecision="18"
+                          cachedScale="2"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[DenominatorValue]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[DenominatorValue]" />
+                        <inputColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[PeriodDateStart]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="PeriodDateStart"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateStart]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateStart]" />
+                        <inputColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[PeriodDateEnd]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="PeriodDateEnd"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateEnd]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]" />
+                        <inputColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[Deleted]"
+                          cachedDataType="ui1"
+                          cachedName="Deleted"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Deleted]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Deleted]" />
+                        <inputColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[Comments]"
+                          cachedCodepage="1252"
+                          cachedDataType="text"
+                          cachedName="Comments"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Comments]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Comments]" />
+                        <inputColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[Measure_Definition_Code]"
+                          cachedDataType="i8"
+                          cachedName="Measure_Definition_Code"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Definition_Code]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Result_sysid]"
+                          dataType="i8"
+                          name="Measure_Result_sysid" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[NumeratorValue]"
+                          dataType="numeric"
+                          name="NumeratorValue"
+                          precision="18"
+                          scale="5" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[DenominatorValue]"
+                          dataType="numeric"
+                          name="DenominatorValue"
+                          precision="18"
+                          scale="5" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateStart]"
+                          dataType="dbTimeStamp"
+                          name="PeriodDateStart" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateEnd]"
+                          dataType="dbTimeStamp"
+                          name="PeriodDateEnd" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[InsertDateTime]"
+                          dataType="dbTimeStamp"
+                          name="InsertDateTime" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[UpdateDateTime]"
+                          dataType="dbTimeStamp"
+                          name="UpdateDateTime" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Deleted]"
+                          dataType="ui1"
+                          name="Deleted" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Comments]"
+                          codePage="1252"
+                          dataType="text"
+                          name="Comments" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Definition_Code]"
+                          dataType="i8"
+                          name="Measure_Definition_Code" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Week\Insert Metric Result Data\Source Data"
+                  componentClassID="{165A526D-D5DE-47FF-96A6-F8274C19826B}"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="Source Data"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SET NOCOUNT ON
+
+declare @results table
+(
+	[Measure_Definition_Code] [bigint] NOT NULL,
+	[NumeratorValue] [decimal](18, 2) NULL,
+	[DenominatorValue] [decimal](18, 2) NULL,
+	[PeriodDateStart] [datetime] NULL,
+	[PeriodDateEnd] [datetime] NULL,
+	[Deleted] [tinyint] NULL,
+	[Comments] [varchar](max) NULL
+)
+
+declare @startDate datetime,@endDate datetime
+set @startDate = dateadd(dd,-7,CAST(CONVERT(VARCHAR(10), GETDATE(), 101) AS DATETIME))
+set @endDate = dateadd(ss,-1,CAST(CONVERT(VARCHAR(10), GETDATE(), 101) AS DATETIME))
+
+
+--set @startDate = '2/1/2013'
+--set @endDate = '2/28/2013 23:59:00'
+
+INSERT INTO @results 
+--call stored proc here (replace example shown below):
+execute dbo.spEM_MedicaidCCOCallServiceLevels @startDate, @endDate
+
+select *
+from @results</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Week\Insert Metric Result Data\Source Data.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[SourceServer]"
+                      connectionManagerRefId="Package.ConnectionManagers[SourceServer]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[NumeratorValue]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[NumeratorValue]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[NumeratorValue]"
+                          name="NumeratorValue"
+                          precision="18"
+                          scale="2"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[DenominatorValue]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[DenominatorValue]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[DenominatorValue]"
+                          name="DenominatorValue"
+                          precision="18"
+                          scale="2"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateStart]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateStart]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateStart]"
+                          name="PeriodDateStart"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateEnd]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]"
+                          name="PeriodDateEnd"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Deleted]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Deleted]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Deleted]"
+                          name="Deleted"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Comments]"
+                          codePage="1252"
+                          dataType="text"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Comments]"
+                          name="Comments"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]"
+                          dataType="i8"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Measure_Definition_Code]"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]"
+                          name="Measure_Definition_Code"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[NumeratorValue]"
+                          dataType="numeric"
+                          name="NumeratorValue"
+                          precision="18"
+                          scale="2" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[DenominatorValue]"
+                          dataType="numeric"
+                          name="DenominatorValue"
+                          precision="18"
+                          scale="2" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateStart]"
+                          dataType="dbTimeStamp"
+                          name="PeriodDateStart" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateEnd]"
+                          dataType="dbTimeStamp"
+                          name="PeriodDateEnd" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Deleted]"
+                          dataType="ui1"
+                          name="Deleted" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                          codePage="1252"
+                          dataType="text"
+                          name="Comments" />
+                        <externalMetadataColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Measure_Definition_Code]"
+                          dataType="i8"
+                          name="Measure_Definition_Code" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Measure_Definition_Code]"
+                          dataType="i8"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Measure_Definition_Code]"
+                          name="Measure_Definition_Code" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[NumeratorValue]"
+                          dataType="numeric"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[NumeratorValue]"
+                          name="NumeratorValue"
+                          precision="18"
+                          scale="2" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[DenominatorValue]"
+                          dataType="numeric"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[DenominatorValue]"
+                          name="DenominatorValue"
+                          precision="18"
+                          scale="2" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateStart]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateStart]"
+                          name="PeriodDateStart" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateEnd]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateEnd]"
+                          name="PeriodDateEnd" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Deleted]"
+                          dataType="ui1"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Deleted]"
+                          name="Deleted" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                          codePage="1252"
+                          dataType="text"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                          name="Comments" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Week\Insert Metric Result Data.Paths[OLE DB Source Output]"
+                  endId="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Week\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{4F9DABF9-78D8-4811-9643-2E7F9AACD511}"
+      DTS:EvalOp="1"
+      DTS:Expression="@Span==&quot;Month&quot;"
+      DTS:From="Package\Empty Container to Drive Workflow"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Month" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{BB5B4AF9-FD0D-46DB-9C32-EEC75399706A}"
+      DTS:EvalOp="1"
+      DTS:Expression="@Span==&quot;Week&quot;"
+      DTS:From="Package\Empty Container to Drive Workflow"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Week" />
+  </DTS:PrecedenceConstraints>
+  <DTS:PackageVariables>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{7AB1965A-3CF1-4F40-8DBB-91FC57E3F1EC}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{4F9DABF9-78D8-4811-9643-2E7F9AACD511}">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;PrecedenceConstraint xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:EvalOp&gt;Expression&lt;/dwd:EvalOp&gt;&lt;/PrecedenceConstraint&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{6B0C85C0-FD99-43E2-8F3E-64E4B6DBD6AA}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{504b0b8c-386c-450c-908e-3f5b9bba64e5}">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;TaskHost xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:DtsDataFlowDiagram&gt;&lt;dwd:BoundingLeft&gt;1000&lt;/dwd:BoundingLeft&gt;&lt;dwd:BoundingTop&gt;1000&lt;/dwd:BoundingTop&gt;&lt;dwd:Layout&gt;&lt;dds&gt;&lt;diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="Microsoft.DataWarehouse.Layout.GraphLayout110" defaultlineroute="Microsoft.DataWarehouse.Layout.GraphLayout110" version="7" nextobject="10" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="0" scrolltop="0" gridx="150" gridy="150" marginx="1000" marginy="1000" zoom="100" x="17489" y="21934" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="1" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="0" backpictureclsid="{00000000-0000-0000-0000-000000000000}"&gt;&lt;font&gt;&lt;ddsxmlobjectstreamwrapper binary="01010000900180380100065461686f6d61" /&gt;&lt;/font&gt;&lt;mouseicon&gt;&lt;ddsxmlobjectstreamwrapper binary="6c74000000000000" /&gt;&lt;/mouseicon&gt;&lt;/diagram&gt;&lt;layoutmanager&gt;&lt;ddsxmlobj /&gt;&lt;/layoutmanager&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="OLE DB Source" left="2209" top="3003" logicalid="4" controlid="1" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Week\Insert Metric Result Data\Source Data" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="OLE DB Destination" left="2709" top="5505" logicalid="5" controlid="2" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Week\Insert Metric Result Data\Destination EM_MeasureResult" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="3609" top="3768" logicalid="6" controlid="3" masterid="0" hint1="0" hint2="0" width="1299" height="2237" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="32768" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" /&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Week\Insert Metric Result Data.Paths[OLE DB Source Output]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector sourceid="1" destid="2" sourceattachpoint="7" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="4008" y="4167" /&gt;&lt;point x="4008" y="4836" /&gt;&lt;point x="4508" y="4836" /&gt;&lt;point x="4508" y="5505" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;/dds&gt;&lt;/dwd:Layout&gt;&lt;/dwd:DtsDataFlowDiagram&gt;&lt;dwd:DtsComponentDesignerPropertiesList&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;1	DataSourceViewID&lt;/dwd:key&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;/dwd:DtsComponentDesignerPropertiesList&gt;&lt;/TaskHost&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{AECED4CB-2874-4DB2-8B51-C8F689E5FD0B}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{504b0b8c-386c-450c-908e-3f5b9bba64e5}-379">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;PipelinePath xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:SourceName&gt;OLE DB Source Output&lt;/dwd:SourceName&gt;&lt;dwd:DestinationName&gt;OLE DB Destination Input&lt;/dwd:DestinationName&gt;&lt;/PipelinePath&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{1559AFEB-3F31-49D5-8A82-7AE4023AEB7D}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{B961327D-3765-4689-96E0-FF511FA9FF91}">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;TaskHost xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:DtsDataFlowDiagram&gt;&lt;dwd:BoundingLeft&gt;1000&lt;/dwd:BoundingLeft&gt;&lt;dwd:BoundingTop&gt;1000&lt;/dwd:BoundingTop&gt;&lt;dwd:Layout&gt;&lt;dds&gt;&lt;diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="Microsoft.DataWarehouse.Layout.GraphLayout110" defaultlineroute="Microsoft.DataWarehouse.Layout.GraphLayout110" version="7" nextobject="10" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="0" scrolltop="0" gridx="150" gridy="150" marginx="1000" marginy="1000" zoom="100" x="17489" y="21934" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="1" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="0" backpictureclsid="{00000000-0000-0000-0000-000000000000}"&gt;&lt;font&gt;&lt;ddsxmlobjectstreamwrapper binary="01010000900180380100065461686f6d61" /&gt;&lt;/font&gt;&lt;mouseicon&gt;&lt;ddsxmlobjectstreamwrapper binary="6c74000000000000" /&gt;&lt;/mouseicon&gt;&lt;/diagram&gt;&lt;layoutmanager&gt;&lt;ddsxmlobj /&gt;&lt;/layoutmanager&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="OLE DB Source" left="2209" top="3003" logicalid="4" controlid="1" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Month\Insert Metric Result Data\Source Data" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="OLE DB Destination" left="6831" top="8512" logicalid="5" controlid="2" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Month\Insert Metric Result Data\Destination EM_MeasureResult" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="3609" top="3768" logicalid="6" controlid="3" masterid="0" hint1="0" hint2="0" width="5421" height="5244" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="32768" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" /&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Month\Insert Metric Result Data.Paths[OLE DB Source Output]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector lineroutestyle="Microsoft.DataWarehouse.Layout.GraphLayout110" sourceid="1" destid="2" sourceattachpoint="7" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="4008" y="4167" /&gt;&lt;point x="4008" y="6339" /&gt;&lt;point x="8630" y="6339" /&gt;&lt;point x="8630" y="8512" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;/dds&gt;&lt;/dwd:Layout&gt;&lt;/dwd:DtsDataFlowDiagram&gt;&lt;dwd:DtsComponentDesignerPropertiesList&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;346	OverwriteParamsSQLProp&lt;/dwd:key&gt;&lt;dwd:value xsi:type="xsd:boolean"&gt;false&lt;/dwd:value&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;90	TableInfoObjectType&lt;/dwd:key&gt;&lt;dwd:value xsi:type="xsd:int"&gt;0&lt;/dwd:value&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;90	DataSourceViewID&lt;/dwd:key&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;49	DataSourceViewID&lt;/dwd:key&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;292	DataSourceViewID&lt;/dwd:key&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;49	TableInfoObjectType&lt;/dwd:key&gt;&lt;dwd:value xsi:type="xsd:string"&gt;Table&lt;/dwd:value&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;346	DataSourceViewID&lt;/dwd:key&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;346	UsedTableName&lt;/dwd:key&gt;&lt;dwd:value xsi:type="xsd:string"&gt;[dbo].[EM_MEASURE_DEFINITION]&lt;/dwd:value&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;90	UsedTableName&lt;/dwd:key&gt;&lt;dwd:value xsi:type="xsd:string"&gt;[dbo].[EM_MEASURE_DEFINITION]&lt;/dwd:value&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;346	TableInfoObjectType&lt;/dwd:key&gt;&lt;dwd:value xsi:type="xsd:int"&gt;0&lt;/dwd:value&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;1	DataSourceViewID&lt;/dwd:key&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;90	OverwriteParamsSQLProp&lt;/dwd:key&gt;&lt;dwd:value xsi:type="xsd:boolean"&gt;true&lt;/dwd:value&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;292	TableInfoObjectType&lt;/dwd:key&gt;&lt;dwd:value xsi:type="xsd:string"&gt;Table&lt;/dwd:value&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;/dwd:DtsComponentDesignerPropertiesList&gt;&lt;/TaskHost&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{0A5DE1E9-0C46-48CC-B277-95B45974E7C4}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{B961327D-3765-4689-96E0-FF511FA9FF91}-379">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;PipelinePath xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:SourceName&gt;OLE DB Source Output&lt;/dwd:SourceName&gt;&lt;dwd:DestinationName&gt;OLE DB Destination Input&lt;/dwd:DestinationName&gt;&lt;/PipelinePath&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{EA838E82-197A-4334-80C0-7EE776F8E3E6}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{BB5B4AF9-FD0D-46DB-9C32-EEC75399706A}">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;PrecedenceConstraint xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:EvalOp&gt;Expression&lt;/dwd:EvalOp&gt;&lt;/PrecedenceConstraint&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{8BA3263F-80DB-4AD4-9891-25A0696519F0}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="package-diagram">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;Package xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:DtsControlFlowDiagram&gt;&lt;dwd:BoundingLeft&gt;1000&lt;/dwd:BoundingLeft&gt;&lt;dwd:BoundingTop&gt;1000&lt;/dwd:BoundingTop&gt;&lt;dwd:Layout&gt;&lt;dds&gt;&lt;diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="Microsoft.DataWarehouse.Layout.GraphLayout110" defaultlineroute="Microsoft.DataWarehouse.Layout.GraphLayout110" version="7" nextobject="24" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="0" scrolltop="0" gridx="150" gridy="150" marginx="1000" marginy="1000" zoom="100" x="17489" y="22860" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="1" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}"&gt;&lt;font&gt;&lt;ddsxmlobjectstreamwrapper binary="01010000900180380100065461686f6d61" /&gt;&lt;/font&gt;&lt;mouseicon&gt;&lt;ddsxmlobjectstreamwrapper binary="6c74000000000000" /&gt;&lt;/mouseicon&gt;&lt;/diagram&gt;&lt;layoutmanager&gt;&lt;ddsxmlobj /&gt;&lt;/layoutmanager&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="Data Flow Task" left="1471" top="8218" logicalid="10" controlid="1" masterid="2" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Month\Insert Metric Result Data" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsContainerObjectManagedBridge.2" tooltip="Sequence Container" left="1000" top="6000" logicalid="11" controlid="2" masterid="0" hint1="0" hint2="0" width="4339" height="5821" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="00080000f3100000bd160000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="Caption" value="Month" vartype="8" /&gt;&lt;property name="CaptionHeight" value="1164" vartype="3" /&gt;&lt;property name="Collapsed" value="0" vartype="11" /&gt;&lt;property name="CollapsedWidth" value="4339" vartype="3" /&gt;&lt;property name="LogicalObject" value="Package\Month" vartype="8" /&gt;&lt;property name="RealHeight" value="0" vartype="3" /&gt;&lt;property name="RealWidth" value="0" vartype="3" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsContainerObjectManagedBridge.2" tooltip="Sequence Container" left="7029" top="5867" logicalid="12" controlid="3" masterid="0" hint1="0" hint2="0" width="4339" height="5821" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="00080000f3100000bd160000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="Caption" value="Week" vartype="8" /&gt;&lt;property name="CaptionHeight" value="1164" vartype="3" /&gt;&lt;property name="Collapsed" value="0" vartype="11" /&gt;&lt;property name="CollapsedWidth" value="4339" vartype="3" /&gt;&lt;property name="LogicalObject" value="Package\Week" vartype="8" /&gt;&lt;property name="RealHeight" value="0" vartype="3" /&gt;&lt;property name="RealWidth" value="0" vartype="3" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="Data Flow Task" left="7500" top="8085" logicalid="13" controlid="4" masterid="3" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Week\Insert Metric Result Data" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsContainerObjectManagedBridge.2" tooltip="Sequence Container" left="3514" top="1000" logicalid="14" controlid="5" masterid="0" hint1="0" hint2="0" width="4339" height="1905" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="00080000f310000071070000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="Caption" value="Empty Container to Drive Workflow" vartype="8" /&gt;&lt;property name="CaptionHeight" value="1164" vartype="3" /&gt;&lt;property name="Collapsed" value="0" vartype="11" /&gt;&lt;property name="CollapsedWidth" value="4339" vartype="3" /&gt;&lt;property name="LogicalObject" value="Package\Empty Container to Drive Workflow" vartype="8" /&gt;&lt;property name="RealHeight" value="0" vartype="3" /&gt;&lt;property name="RealWidth" value="0" vartype="3" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="2770" top="2506" logicalid="15" controlid="6" masterid="0" hint1="0" hint2="0" width="2763" height="3994" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="16711680" linestyle="0" linerender="2" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"&gt;&lt;adornment percentpos="0" controlid="10" width="423" height="423" side="0" behavior="2" himetric="0" distfromline="175" startobj="0" x="4535" y="2905" visible="1" allowoverlap="1" usepercent="1" /&gt;&lt;/polyline&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package.PrecedenceConstraints[Constraint]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector lineroutestyle="Microsoft.DataWarehouse.Layout.GraphLayout110" sourceid="5" destid="2" sourceattachpoint="5" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="5133" y="2905" /&gt;&lt;point x="5133" y="4452" /&gt;&lt;point x="3169" y="4452" /&gt;&lt;point x="3169" y="6000" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="5834" top="2506" logicalid="16" controlid="7" masterid="0" hint1="0" hint2="0" width="3764" height="3861" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="16711680" linestyle="0" linerender="2" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"&gt;&lt;adornment percentpos="24.6499072043192" controlid="14" width="423" height="423" side="0" behavior="2" himetric="1461" distfromline="175" startobj="0" x="5635" y="4541" visible="1" allowoverlap="1" usepercent="1" /&gt;&lt;/polyline&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package.PrecedenceConstraints[Constraint 1]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector lineroutestyle="Microsoft.DataWarehouse.Layout.GraphLayout110" sourceid="5" destid="3" sourceattachpoint="9" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="6233" y="2905" /&gt;&lt;point x="6233" y="4366" /&gt;&lt;point x="9198" y="4366" /&gt;&lt;point x="9198" y="5867" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="@Span==&amp;quot;Month&amp;quot;" left="4535" top="2905" logicalid="19" controlid="10" masterid="6" hint1="0" hint2="0" width="423" height="423" noresize="1" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="1" selectable="0" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="1" groupcollapsed="0" tabstop="0" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="00080000a7010000a7010000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="RESERVED_IS_DECORATION" value="6" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="@Span==&amp;quot;Week&amp;quot;" left="5635" top="4541" logicalid="23" controlid="14" masterid="7" hint1="0" hint2="0" width="423" height="423" noresize="1" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="1" selectable="0" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="1" groupcollapsed="0" tabstop="0" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="00080000a7010000a7010000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="RESERVED_IS_DECORATION" value="7" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;/dds&gt;&lt;/dwd:Layout&gt;&lt;/dwd:DtsControlFlowDiagram&gt;&lt;/Package&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{213EDE32-F15E-497E-8FB6-2CBD26B40A2D}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="package-diagram">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;Package xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:DtsControlFlowDiagram&gt;&lt;dwd:BoundingLeft&gt;1000&lt;/dwd:BoundingLeft&gt;&lt;dwd:BoundingTop&gt;1000&lt;/dwd:BoundingTop&gt;&lt;dwd:Layout&gt;&lt;dds&gt;&lt;diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="Microsoft.DataWarehouse.Layout.GraphLayout110" defaultlineroute="Microsoft.DataWarehouse.Layout.GraphLayout110" version="7" nextobject="24" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="0" scrolltop="0" gridx="150" gridy="150" marginx="1000" marginy="1000" zoom="100" x="17489" y="22860" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="1" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}"&gt;&lt;font&gt;&lt;ddsxmlobjectstreamwrapper binary="01010000900180380100065461686f6d61" /&gt;&lt;/font&gt;&lt;mouseicon&gt;&lt;ddsxmlobjectstreamwrapper binary="6c74000000000000" /&gt;&lt;/mouseicon&gt;&lt;/diagram&gt;&lt;layoutmanager&gt;&lt;ddsxmlobj /&gt;&lt;/layoutmanager&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="Data Flow Task" left="1471" top="8218" logicalid="10" controlid="1" masterid="2" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Month\Insert Metric Result Data" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsContainerObjectManagedBridge.2" tooltip="Sequence Container" left="1000" top="6000" logicalid="11" controlid="2" masterid="0" hint1="0" hint2="0" width="4339" height="5821" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="00080000f3100000bd160000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="Caption" value="Month" vartype="8" /&gt;&lt;property name="CaptionHeight" value="1164" vartype="3" /&gt;&lt;property name="Collapsed" value="0" vartype="11" /&gt;&lt;property name="CollapsedWidth" value="4339" vartype="3" /&gt;&lt;property name="LogicalObject" value="Package\Month" vartype="8" /&gt;&lt;property name="RealHeight" value="0" vartype="3" /&gt;&lt;property name="RealWidth" value="0" vartype="3" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsContainerObjectManagedBridge.2" tooltip="Sequence Container" left="7029" top="5867" logicalid="12" controlid="3" masterid="0" hint1="0" hint2="0" width="4339" height="5821" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="00080000f3100000bd160000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="Caption" value="Week" vartype="8" /&gt;&lt;property name="CaptionHeight" value="1164" vartype="3" /&gt;&lt;property name="Collapsed" value="0" vartype="11" /&gt;&lt;property name="CollapsedWidth" value="4339" vartype="3" /&gt;&lt;property name="LogicalObject" value="Package\Week" vartype="8" /&gt;&lt;property name="RealHeight" value="0" vartype="3" /&gt;&lt;property name="RealWidth" value="0" vartype="3" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="Data Flow Task" left="7500" top="8085" logicalid="13" controlid="4" masterid="3" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Week\Insert Metric Result Data" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsContainerObjectManagedBridge.2" tooltip="Sequence Container" left="3514" top="1000" logicalid="14" controlid="5" masterid="0" hint1="0" hint2="0" width="4339" height="1905" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="00080000f310000071070000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="Caption" value="Empty Container to Drive Workflow" vartype="8" /&gt;&lt;property name="CaptionHeight" value="1164" vartype="3" /&gt;&lt;property name="Collapsed" value="0" vartype="11" /&gt;&lt;property name="CollapsedWidth" value="4339" vartype="3" /&gt;&lt;property name="LogicalObject" value="Package\Empty Container to Drive Workflow" vartype="8" /&gt;&lt;property name="RealHeight" value="0" vartype="3" /&gt;&lt;property name="RealWidth" value="0" vartype="3" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="2770" top="2506" logicalid="15" controlid="6" masterid="0" hint1="0" hint2="0" width="2763" height="3994" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="16711680" linestyle="0" linerender="2" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"&gt;&lt;adornment percentpos="0" controlid="10" width="423" height="423" side="0" behavior="2" himetric="0" distfromline="175" startobj="0" x="4535" y="2905" visible="1" allowoverlap="1" usepercent="1" /&gt;&lt;/polyline&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package.PrecedenceConstraints[Constraint]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector lineroutestyle="Microsoft.DataWarehouse.Layout.GraphLayout110" sourceid="5" destid="2" sourceattachpoint="5" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="5133" y="2905" /&gt;&lt;point x="5133" y="4452" /&gt;&lt;point x="3169" y="4452" /&gt;&lt;point x="3169" y="6000" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="5834" top="2506" logicalid="16" controlid="7" masterid="0" hint1="0" hint2="0" width="3764" height="3861" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="16711680" linestyle="0" linerender="2" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"&gt;&lt;adornment percentpos="24.6499072043192" controlid="14" width="423" height="423" side="0" behavior="2" himetric="1461" distfromline="175" startobj="0" x="5635" y="4541" visible="1" allowoverlap="1" usepercent="1" /&gt;&lt;/polyline&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package.PrecedenceConstraints[Constraint 1]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector lineroutestyle="Microsoft.DataWarehouse.Layout.GraphLayout110" sourceid="5" destid="3" sourceattachpoint="9" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="6233" y="2905" /&gt;&lt;point x="6233" y="4366" /&gt;&lt;point x="9198" y="4366" /&gt;&lt;point x="9198" y="5867" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="@Span==&amp;quot;Month&amp;quot;" left="4535" top="2905" logicalid="19" controlid="10" masterid="6" hint1="0" hint2="0" width="423" height="423" noresize="1" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="1" selectable="0" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="1" groupcollapsed="0" tabstop="0" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="00080000a7010000a7010000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="RESERVED_IS_DECORATION" value="6" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="@Span==&amp;quot;Week&amp;quot;" left="5635" top="4541" logicalid="23" controlid="14" masterid="7" hint1="0" hint2="0" width="423" height="423" noresize="1" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="1" selectable="0" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="1" groupcollapsed="0" tabstop="0" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="00080000a7010000a7010000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="RESERVED_IS_DECORATION" value="7" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;/dds&gt;&lt;/dwd:Layout&gt;&lt;/dwd:DtsControlFlowDiagram&gt;&lt;/Package&gt;</DTS:Property>
+    </DTS:PackageVariable>
+  </DTS:PackageVariables>
+</DTS:Executable>

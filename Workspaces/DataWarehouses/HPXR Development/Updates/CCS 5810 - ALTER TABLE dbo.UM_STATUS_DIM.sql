@@ -1,0 +1,11 @@
+USE HPXR
+GO
+
+ALTER TABLE dbo.UM_STATUS_DIM
+	add TIMELY varchar(1) NULL
+GO
+
+
+UPDATE dbo.UM_STATUS_DIM
+set TIMELY = ''
+GO

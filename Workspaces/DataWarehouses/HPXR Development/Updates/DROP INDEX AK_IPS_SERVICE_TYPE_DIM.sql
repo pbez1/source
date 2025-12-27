@@ -1,0 +1,6 @@
+USE [HPXR]
+GO
+
+/****** Object:  Index [AK_IPS_SERVICE_TYPE_DIM]    Script Date: 8/10/2016 3:35:55 PM ******/
+DROP INDEX [AK_IPS_SERVICE_TYPE_DIM] ON [dbo].[IPS_SERVICE_TYPE_DIM] WITH ( ONLINE = OFF )
+GO

@@ -1,0 +1,840 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/22/2020 2:25:22 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SPF-IT-VM2746"
+  DTS:CreatorName="PACIFICSOURCE\etla08"
+  DTS:DTSID="{70EF6DEB-9809-4EC9-A291-019D7961ED46}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="13.0.2150.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="ReunifyFacetsData"
+  DTS:PackageType="5"
+  DTS:VersionBuild="109"
+  DTS:VersionGUID="{AC5ACA84-E3C8-4389-8F8A-9354C03F506F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{27769F90-9572-48E5-8744-CEE7463C6F4C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="EndTime">
+      <DTS:VariableValue
+        DTS:DataType="7">3/14/2020 9:41:43 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A9F88BCC-14AE-4070-B5A8-C8DD680D5A29}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="StartTime">
+      <DTS:VariableValue
+        DTS:DataType="7">3/16/2020 4:14:57 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\CMC_CDML_CL_LINE Non Clustered Indexes"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{441aa1f5-5e4d-4dac-865f-398455b8cce6}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="CMC_CDML_CL_LINE Non Clustered Indexes">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\CMC_CDML_CL_LINE Non Clustered Indexes\Create CMCX_CDML_FROM_DT Index"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{32cd604d-83ca-4dcf-bc7f-49c4b5fa1b74}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Create CMCX_CDML_FROM_DT Index"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{98BC8C88-31E2-4B41-A429-ADE05F348AA8}"
+              SQLTask:SqlStatementSource="CREATE NONCLUSTERED INDEX [CMCX_CDML_FROM_DT] &#xA;ON [dbo].[CMC_CDML_CL_LINE] ([CDML_FROM_DT] ASC)&#xA;INCLUDE ([CLCL_ID],[PRPR_ID],[MEME_CK],[CDML_CUR_STS]) &#xA;WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = ON, DROP_EXISTING = OFF, &#xA;  ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 100) &#xA;ON [PRIMARY]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\CMC_CLCL_CLAIM Non Clustered Indexes"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{1A9B86D0-C54E-470D-B5FB-62481108C997}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="CMC_CLCL_CLAIM Non Clustered Indexes">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\CMC_CLCL_CLAIM Non Clustered Indexes\Create CMCX_CLCL_LAST_ACT_DTM Index"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{ecbe1b84-c6f5-40eb-ab38-597a3b87d429}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Create CMCX_CLCL_LAST_ACT_DTM Index"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{98BC8C88-31E2-4B41-A429-ADE05F348AA8}"
+              SQLTask:SqlStatementSource="CREATE NONCLUSTERED INDEX [CMCX_CLCL_LAST_ACT_DTM] &#xA;ON [dbo].[CMC_CLCL_CLAIM] ([CLCL_LAST_ACT_DTM] ASC)&#xA;INCLUDE([CLCL_ID],[MEME_CK],[PRPR_ID],[CLCL_CUR_STS]) &#xA;WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = ON, DROP_EXISTING = OFF, &#xA;&#x9;ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 100) &#xA;ON [PRIMARY]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\CMC_CLCL_CLAIM Non Clustered Indexes\Create CMCX_CLCL_PAID_DT Index"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{751343a6-7832-4ad5-a043-6119014a39c0}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Create CMCX_CLCL_PAID_DT Index"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="4">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{98BC8C88-31E2-4B41-A429-ADE05F348AA8}"
+              SQLTask:SqlStatementSource="CREATE NONCLUSTERED INDEX [CMCX_CLCL_PAID_DT] &#xA;&#x9;ON [dbo].[CMC_CLCL_CLAIM] ([CLCL_PAID_DT] ASC)&#xA;&#x9;INCLUDE([CLCL_ID],[MEME_CK],[PRPR_ID],[CLCL_CUR_STS]) &#xA;&#x9;WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = ON, DROP_EXISTING = OFF, &#xA;&#x9; &#x9;ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 100) &#xA;&#x9;ON [PRIMARY]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\CMC_CLST_STATUS Non Clustered Indexes"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{b62a4af3-b0ad-433d-9066-44c748e89819}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="CMC_CLST_STATUS Non Clustered Indexes">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\CMC_CLST_STATUS Non Clustered Indexes\Create CMCX_CLST_STS_DTM Index"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{6669442c-ff58-428d-b754-8cded4ed30ce}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Create CMCX_CLST_STS_DTM Index"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{98BC8C88-31E2-4B41-A429-ADE05F348AA8}"
+              SQLTask:SqlStatementSource="CREATE NONCLUSTERED INDEX [CMCX_CLST_STS_DTM] &#xA;&#x9;ON [dbo].[CMC_CLST_STATUS]([CLST_STS_DTM] ASC)&#xA;&#x9;INCLUDE([CLCL_ID],[MEME_CK],[CLST_STS]) &#xA;&#x9;WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = ON, DROP_EXISTING = OFF, ONLINE = OFF, &#xA;&#x9;&#x9;  ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 100) &#xA;&#x9;ON [PRIMARY]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create CMC_CDML_CL_LINE Clustered index"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{68284f57-f84b-49ac-8718-81ea388ae48c}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create CMC_CDML_CL_LINE Clustered index"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{98BC8C88-31E2-4B41-A429-ADE05F348AA8}"
+          SQLTask:SqlStatementSource="ALTER TABLE [dbo].[CMC_CDML_CL_LINE] &#xA;ADD CONSTRAINT [CMCX_CDML_PRIMARY] PRIMARY KEY CLUSTERED ([CLCL_ID] ASC,[CDML_SEQ_NO] ASC)&#xA;WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = ON, IGNORE_DUP_KEY = OFF, &#xA;&#x9;&#x9;ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 100) &#xA;ON [PRIMARY]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create CMC_CLCL_CLAIM Clustered Index"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F606DB6F-7E76-4354-8F69-7E71957796A9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create CMC_CLCL_CLAIM Clustered Index"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{98BC8C88-31E2-4B41-A429-ADE05F348AA8}"
+          SQLTask:SqlStatementSource="ALTER TABLE [dbo].[CMC_CLCL_CLAIM] &#xA;ADD CONSTRAINT [CMCX_CLCL_PRIMARY] PRIMARY KEY CLUSTERED ([CLCL_ID] ASC)&#xA;WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = ON, IGNORE_DUP_KEY = OFF, &#xA;&#x9;ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 100) &#xA;ON [PRIMARY]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create CMC_CLST_STATUS Clustered index"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{a07d50a9-7349-4f0f-8cb2-ec6df7a3348b}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create CMC_CLST_STATUS Clustered index"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="2">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{98BC8C88-31E2-4B41-A429-ADE05F348AA8}"
+          SQLTask:SqlStatementSource="ALTER TABLE [dbo].[CMC_CLST_STATUS] &#xA;ADD CONSTRAINT [CMCX_CLST_PRIMARY] PRIMARY KEY CLUSTERED ([CLCL_ID] ASC,[CLST_SEQ_NO] ASC)&#xA;WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = ON, IGNORE_DUP_KEY = OFF, &#xA;&#x9;ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 100) &#xA;ON [PRIMARY]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create Unifying Views"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{922e530d-7058-4c37-a3b3-b7779036b0e6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create Unifying Views"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{0B0E61F2-7C30-4E79-9D42-F5E9AC200AC8}"
+          SQLTask:SqlStatementSource="EXEC dbo.sp_CreateFacetsUnifyingViews" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Reindex CMC_CLHP_HOSP"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{6bce4d86-51e9-4803-bab7-5c9d18c70ff5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Reindex CMC_CLHP_HOSP"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="3">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{98BC8C88-31E2-4B41-A429-ADE05F348AA8}"
+          SQLTask:SqlStatementSource="ALTER TABLE [dbo].[CMC_CLHP_HOSP] &#xA;ADD CONSTRAINT [CMCX_CLHP_PRIMARY] PRIMARY KEY CLUSTERED ([CLCL_ID] ASC)&#xA;WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = ON, IGNORE_DUP_KEY = OFF, &#xA;&#x9;ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 100) &#xA;ON [PRIMARY]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Reunify CMC_CDML_CL_LINE"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Remerge archived CMC_CDML_CL_LINE data back into Facets"
+      DTS:DTSID="{959c06f6-3ba9-4c95-b08f-0f26ed017adc}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Reunify CMC_CDML_CL_LINE"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{0B0E61F2-7C30-4E79-9D42-F5E9AC200AC8}"
+          SQLTask:SqlStatementSource="EXEC dbo.sp_ReunifyFacetsArchiveData &#xA;@SourceSchema = 'dbo', &#xA;@TargetSchema = 'dbo', &#xA;@SourceTable = 'CMC_CDML_CL_LINE', &#xA;@TargetTable = 'CMC_CDML_CL_LINE'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Reunify CMC_CLCL_CLAIM"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Remerge archived CMC_CLCL_CLAIM data back into Facets"
+      DTS:DTSID="{FAF04FB7-C33E-4F53-A1CC-EB448B6CA17D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Reunify CMC_CLCL_CLAIM"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{0B0E61F2-7C30-4E79-9D42-F5E9AC200AC8}"
+          SQLTask:SqlStatementSource="EXEC dbo.sp_ReunifyFacetsArchiveData &#xA;@SourceSchema = 'dbo', &#xA;@TargetSchema = 'dbo', &#xA;@SourceTable = 'CMC_CLCL_CLAIM', &#xA;@TargetTable = 'CMC_CLCL_CLAIM'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Reunify CMC_CLHP_HOSP"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Remerge archived CMC_CLHP_HOSPdata back into Facets"
+      DTS:DTSID="{db5ef3fd-0101-48e8-ba09-463a416c00ca}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Reunify CMC_CLHP_HOSP"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="3">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{0B0E61F2-7C30-4E79-9D42-F5E9AC200AC8}"
+          SQLTask:SqlStatementSource="EXEC admin.dbo.sp_ReunifyFacetsArchiveData &#xA;@SourceSchema = 'dbo', &#xA;@TargetSchema = 'dbo', &#xA;@SourceTable = 'CMC_CLHP_HOSP', &#xA;@TargetTable = 'CMC_CLHP_HOSP'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Reunify CMC_CLST_STATUS"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Remerge archived CMC_CLST_STATUS data back into Facets"
+      DTS:DTSID="{ac7a8580-cca9-42da-9d2f-302b85802d91}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Reunify CMC_CLST_STATUS"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="2">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{0B0E61F2-7C30-4E79-9D42-F5E9AC200AC8}"
+          SQLTask:SqlStatementSource="EXEC dbo.sp_ReunifyFacetsArchiveData &#xA;@SourceSchema = 'dbo', &#xA;@TargetSchema = 'dbo', &#xA;@SourceTable = 'CMC_CLST_STATUS', &#xA;@TargetTable = 'CMC_CLST_STATUS'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{CBC852C7-ABF5-49DE-8A4C-54ED06831AB6}"
+      DTS:From="Package\Reunify CMC_CLCL_CLAIM"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Create CMC_CLCL_CLAIM Clustered Index" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{0F7805D8-DDF5-479C-85C5-69CB5D0F6581}"
+      DTS:From="Package\Reunify CMC_CDML_CL_LINE"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Create CMC_CDML_CL_LINE Clustered index" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 10]"
+      DTS:CreationName=""
+      DTS:DTSID="{8EABF5B3-D492-409D-8639-D3C5C485C64A}"
+      DTS:From="Package\Create CMC_CLST_STATUS Clustered index"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 10"
+      DTS:To="Package\CMC_CLST_STATUS Non Clustered Indexes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{8F1DA09E-6E22-4C64-93EB-87C13F279A4F}"
+      DTS:From="Package\Reunify CMC_CLST_STATUS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Create CMC_CLST_STATUS Clustered index" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{2CCEC3C6-4F87-4F6C-B811-C26FD92D8213}"
+      DTS:From="Package\Reunify CMC_CLHP_HOSP"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Reindex CMC_CLHP_HOSP" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{5CEB184F-4A9E-4EDF-933F-674E1B6FF029}"
+      DTS:From="Package\Create Unifying Views"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Reunify CMC_CLCL_CLAIM" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{1E9F880C-92AD-44C9-9923-8C96747F7A85}"
+      DTS:From="Package\Create Unifying Views"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Reunify CMC_CDML_CL_LINE" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{60349BDD-CE23-4883-848C-BB6F76FCCBD4}"
+      DTS:From="Package\Create Unifying Views"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Reunify CMC_CLST_STATUS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 7]"
+      DTS:CreationName=""
+      DTS:DTSID="{FA7E7928-45E6-4E30-A86D-812D601231B5}"
+      DTS:From="Package\Create Unifying Views"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 7"
+      DTS:To="Package\Reunify CMC_CLHP_HOSP" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 8]"
+      DTS:CreationName=""
+      DTS:DTSID="{AE1381DD-17E0-4153-B935-C79CDC2C30F8}"
+      DTS:From="Package\Create CMC_CLCL_CLAIM Clustered Index"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 8"
+      DTS:To="Package\CMC_CLCL_CLAIM Non Clustered Indexes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 9]"
+      DTS:CreationName=""
+      DTS:DTSID="{3F9B6A7E-BB5E-425C-A6B0-387295BFD2CC}"
+      DTS:From="Package\Create CMC_CDML_CL_LINE Clustered index"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 9"
+      DTS:To="Package\CMC_CDML_CL_LINE Non Clustered Indexes" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="256,42"
+          Id="Package\CMC_CDML_CL_LINE Non Clustered Indexes\Create CMCX_CDML_FROM_DT Index"
+          TopLeft="5.5,5.5" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="267,103"
+          Size="267,146"
+          Id="Package\CMC_CDML_CL_LINE Non Clustered Indexes"
+          TopLeft="668,311.5" />
+        <NodeLayout
+          Size="282,42"
+          Id="Package\CMC_CLCL_CLAIM Non Clustered Indexes\Create CMCX_CLCL_LAST_ACT_DTM Index"
+          TopLeft="5.5,5.49999999999989" />
+        <NodeLayout
+          Size="248,42"
+          Id="Package\CMC_CLCL_CLAIM Non Clustered Indexes\Create CMCX_CLCL_PAID_DT Index"
+          TopLeft="348.5,5.49999999999989" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="602,102"
+          Size="602,145"
+          Id="Package\CMC_CLCL_CLAIM Non Clustered Indexes"
+          TopLeft="5.50000000000023,312" />
+        <NodeLayout
+          Size="251,42"
+          Id="Package\CMC_CLST_STATUS Non Clustered Indexes\Create CMCX_CLST_STS_DTM Index"
+          TopLeft="5.5,5.5" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="262,103"
+          Size="262,146"
+          Id="Package\CMC_CLST_STATUS Non Clustered Indexes"
+          TopLeft="995.5,311.5" />
+        <NodeLayout
+          Size="289,42"
+          Id="Package\Create CMC_CDML_CL_LINE Clustered index"
+          TopLeft="626,209.5" />
+        <NodeLayout
+          Size="277,42"
+          Id="Package\Create CMC_CLCL_CLAIM Clustered Index"
+          TopLeft="288,209.5" />
+        <NodeLayout
+          Size="283,42"
+          Id="Package\Create CMC_CLST_STATUS Clustered index"
+          TopLeft="976,209.5" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\Create Unifying Views"
+          TopLeft="1329.5,5.49999999999977" />
+        <NodeLayout
+          Size="204,42"
+          Id="Package\Reindex CMC_CLHP_HOSP"
+          TopLeft="1318.5,363.5" />
+        <NodeLayout
+          Size="217,42"
+          Id="Package\Reunify CMC_CDML_CL_LINE"
+          TopLeft="870,107.5" />
+        <NodeLayout
+          Size="204,42"
+          Id="Package\Reunify CMC_CLCL_CLAIM"
+          TopLeft="605.5,107.5" />
+        <NodeLayout
+          Size="202,42"
+          Id="Package\Reunify CMC_CLHP_HOSP"
+          TopLeft="1319.5,209.5" />
+        <NodeLayout
+          Size="212,42"
+          Id="Package\Reunify CMC_CLST_STATUS"
+          TopLeft="1147.5,107.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="707.5,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-281,60"
+              Start="0,0"
+              End="-281,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-277,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-277,30"
+                    Point2="-281,30"
+                    Point3="-281,34" />
+                  <mssgle:LineSegment
+                    End="-281,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="978.5,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-208,60.0000000000001"
+              Start="0,0"
+              End="-208,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.0000000000001" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.0000000000001"
+                    Point2="0,30.0000000000001"
+                    Point3="-4,30.0000000000001" />
+                  <mssgle:LineSegment
+                    End="-204,30.0000000000001" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-204,30.0000000000001"
+                    Point2="-208,30.0000000000001"
+                    Point3="-208,34.0000000000001" />
+                  <mssgle:LineSegment
+                    End="-208,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 10]"
+          TopLeft="1117.5,251.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.00000000000023,60"
+              Start="0,0"
+              End="9.00000000000023,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="5.00000000000023,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.00000000000023,30"
+                    Point2="9.00000000000023,30"
+                    Point3="9.00000000000023,34" />
+                  <mssgle:LineSegment
+                    End="9.00000000000023,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="1253.5,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-136,60"
+              Start="0,0"
+              End="-136,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-132,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-132,30"
+                    Point2="-136,30"
+                    Point3="-136,34" />
+                  <mssgle:LineSegment
+                    End="-136,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="1420.5,251.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,112"
+              Start="0,0"
+              End="0,104.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,104.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="1368.3,47.4999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-660.8,60.0000000000001"
+              Start="0,0"
+              End="-660.8,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.9352850539291" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.9352850539291"
+                    Point2="0,17.9352850539291"
+                    Point3="-4,17.9352850539291" />
+                  <mssgle:LineSegment
+                    End="-656.8,17.9352850539291" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-656.8,17.9352850539291"
+                    Point2="-660.8,17.9352850539291"
+                    Point3="-660.8,21.9352850539291" />
+                  <mssgle:LineSegment
+                    End="-660.8,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="1403.1,47.4999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-424.6,60"
+              Start="0,0"
+              End="-424.6,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.8286755771567" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.8286755771567"
+                    Point2="0,26.8286755771567"
+                    Point3="-4,26.8286755771567" />
+                  <mssgle:LineSegment
+                    End="-420.6,26.8286755771567" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-420.6,26.8286755771567"
+                    Point2="-424.6,26.8286755771567"
+                    Point3="-424.6,30.8286755771567" />
+                  <mssgle:LineSegment
+                    End="-424.6,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="1437.9,47.4999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-184.4,60"
+              Start="0,0"
+              End="-184.4,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.8286755771567" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.8286755771567"
+                    Point2="0,26.8286755771567"
+                    Point3="-4,26.8286755771567" />
+                  <mssgle:LineSegment
+                    End="-180.4,26.8286755771567" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-180.4,26.8286755771567"
+                    Point2="-184.4,26.8286755771567"
+                    Point3="-184.4,30.8286755771567" />
+                  <mssgle:LineSegment
+                    End="-184.4,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 7]"
+          TopLeft="1472.7,47.4999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-52.1999999999998,162"
+              Start="0,0"
+              End="-52.1999999999998,154.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.4252696456086" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,44.4252696456086"
+                    Point2="0,48.4252696456086"
+                    Point3="-4,48.4252696456086" />
+                  <mssgle:LineSegment
+                    End="-48.1999999999998,48.4252696456086" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-48.1999999999998,48.4252696456086"
+                    Point2="-52.1999999999998,48.4252696456086"
+                    Point3="-52.1999999999998,52.4252696456086" />
+                  <mssgle:LineSegment
+                    End="-52.1999999999998,154.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 8]"
+          TopLeft="426.5,251.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-120,60.5"
+              Start="0,0"
+              End="-120,53">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.25"
+                    Point2="0,30.25"
+                    Point3="-4,30.25" />
+                  <mssgle:LineSegment
+                    End="-116,30.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-116,30.25"
+                    Point2="-120,30.25"
+                    Point3="-120,34.25" />
+                  <mssgle:LineSegment
+                    End="-120,53" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 9]"
+          TopLeft="770.5,251.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="31,60"
+              Start="0,0"
+              End="31,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="27,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="27,30"
+                    Point2="31,30"
+                    Point3="31,34" />
+                  <mssgle:LineSegment
+                    End="31,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

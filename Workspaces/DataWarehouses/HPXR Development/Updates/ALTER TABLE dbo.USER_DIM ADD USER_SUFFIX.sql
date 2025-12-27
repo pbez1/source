@@ -1,0 +1,6 @@
+use HPXR
+GO
+
+ALTER TABLE dbo.USER_DIM 
+	ADD USER_SUFFIX varchar(10) not null DEFAULT('')
+GO

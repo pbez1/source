@@ -1,0 +1,96 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="3db02377-d1ec-4226-b384-c318a8e6c87f" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>EnterpriseMetrics</ID>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>EM Measure Result Fact</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="5c2899a2-2ec1-441e-a2be-70fcc89c5a10">
+          <ID>EM Measure Result Fact</ID>
+          <Name>EM Measure Result Fact</Name>
+          <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T08:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="07c997fa-9f6d-4174-8fa1-1e922320ce88">
+            <DataSourceViewID>HPXR_EM</DataSourceViewID>
+            <TableID>dbo_EM_MEASURE_RESULT_FACT</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching dwd:design-time-name="63bcef5a-5f79-4674-bb22-4dcd33553dc2">
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <AggregationStorage>MolapOnly</AggregationStorage>
+            <Source xsi:type="ProactiveCachingTablesBinding" dwd:design-time-name="6b040fe0-6dd1-4be9-b4f8-cc59acdec063">
+              <NotificationTechnique>Server</NotificationTechnique>
+              <TableNotifications>
+                <TableNotification>
+                  <DbTableName>EM_SpanDim</DbTableName>
+                  <DbSchemaName>dbo</DbSchemaName>
+                </TableNotification>
+                <TableNotification>
+                  <DbTableName>EM_MetricDefinitionDim</DbTableName>
+                  <DbSchemaName>dbo</DbSchemaName>
+                </TableNotification>
+                <TableNotification>
+                  <DbTableName>EM_MeasureResultFact</DbTableName>
+                  <DbSchemaName>dbo</DbSchemaName>
+                </TableNotification>
+                <TableNotification>
+                  <DbTableName>EM_MeasureResultDetailFact</DbTableName>
+                  <DbSchemaName>dbo</DbSchemaName>
+                </TableNotification>
+                <TableNotification>
+                  <DbTableName>EM_MeasureResultAttributeDim</DbTableName>
+                  <DbSchemaName>dbo</DbSchemaName>
+                </TableNotification>
+                <TableNotification>
+                  <DbTableName>EM_MeasureDefinitionDim</DbTableName>
+                  <DbSchemaName>dbo</DbSchemaName>
+                </TableNotification>
+                <TableNotification>
+                  <DbTableName>EM_IndexDefinitionDim</DbTableName>
+                  <DbSchemaName>dbo</DbSchemaName>
+                </TableNotification>
+              </TableNotifications>
+            </Source>
+          </ProactiveCaching>
+          <EstimatedRows>341</EstimatedRows>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>EM Measure Result Detail Fact</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="fdd7612c-301d-4205-b545-01695202e919">
+          <ID>EM Measure Result Detail Fact</ID>
+          <Name>EM Measure Result Detail Fact</Name>
+          <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T08:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="ed2858f4-76ef-40a7-8118-3c77f596efcb">
+            <DataSourceViewID>HPXR_EM</DataSourceViewID>
+            <TableID>dbo_EM_MeasureResultDetailFact</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching dwd:design-time-name="2dd00477-368c-44e1-b89e-96090f351859">
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <AggregationStorage>MolapOnly</AggregationStorage>
+            <Source xsi:type="ProactiveCachingInheritedBinding" dwd:design-time-name="7c2427f6-975d-4057-8f33-ee12c517c4b6">
+              <NotificationTechnique>Server</NotificationTechnique>
+            </Source>
+          </ProactiveCaching>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>

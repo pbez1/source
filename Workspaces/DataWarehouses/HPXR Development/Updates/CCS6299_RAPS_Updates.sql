@@ -1,0 +1,89 @@
+/*
+
+Script:  
+Created Date: 12/23/2016
+Created By:  Jody Pilsworth
+
+Modifications:
+Date		Developer	Change
+---------------------------------------------------------------------------
+12/23/2016	JEP			Created
+
+*/
+
+
+USE HPXR
+GO
+
+/*
+-- Saving off old table
+Select *
+Into HPXR.stage.CMS_RAPS_RESP_DETAIL_Backup20161223
+From HPXR.stage.CMS_RAPS_RESP_DETAIL;
+Select *
+Into HPXR.stage.CMS_RAPS_RESP_FILE_SUMMARY_Backup20161223
+From HPXR.stage.CMS_RAPS_RESP_FILE_SUMMARY;
+Select *
+Into HPXR.stage.CMS_RAPS_RESP_PLAN_SUMMARY_Backup20161223
+From HPXR.stage.CMS_RAPS_RESP_PLAN_SUMMARY;
+-- Truncating tables
+Truncate Table stage.CMS_RAPS_RESP_DETAIL;
+Truncate Table stage.CMS_RAPS_RESP_FILE_SUMMARY;
+Truncate Table stage.CMS_RAPS_RESP_PLAN_SUMMARY;
+*/
+
+-- Adding new column
+ALTER TABLE stage.CMS_RAPS_RESP_DETAIL
+ADD SUBMITTER_ID varchar(6) Not Null; 
+GO
+ALTER TABLE stage.CMS_RAPS_RESP_DETAIL
+ADD SUBMITTER_FILE_ID varchar(10) Not Null; 
+GO
+ALTER TABLE stage.CMS_RAPS_RESP_PLAN_SUMMARY
+ADD SUBMITTER_ID varchar(6) Not Null; 
+GO
+
+ALTER TABLE [stage].[CMS_RAPS_RESP_DETAIL] DROP CONSTRAINT [CMS_RAPS_RESP_DETAIL_PK];
+GO
+
+ALTER TABLE [stage].[CMS_RAPS_RESP_DETAIL] 
+ADD CONSTRAINT [CMS_RAPS_RESP_DETAIL_PK] PRIMARY KEY CLUSTERED 
+(
+	[RECORD_TYPE] ASC,
+	[SEQUENCE_NUM] ASC,
+	[HICN] ASC,
+	[CMS_FILE_NAME] ASC,
+	[DX_CLUSTER1_FROM_DT] ASC,
+	SUBMITTER_ID,
+	SUBMITTER_FILE_ID
+)
+GO
+
+
+/*
+UPDATE stage.CMS_RAPS_RESP_DETAIL
+SET SUBMITTER_ID = '';
+
+UPDATE stage.CMS_RAPS_RESP_DETAIL
+SET SUBMITTER_ID = '';
+
+ALTER TABLE stage.CMS_RAPS_RESP_DETAIL
+ALTER COLUMN SUBMITTER_ID varchar(6) Not Null; 
+GO
+ALTER TABLE stage.CMS_RAPS_RESP_DETAIL
+ALTER COLUMN SUBMITTER_FILE_ID varchar(10) Not Null; 
+GO
+*/
+
+
+/*
+
+-- Checks
+
+Select Top 10 * From stage.CMS_RAPS_RESP_DETAIL
+
+Select * From [stage].[CMS_RAPS_RESP_FILE_SUMMARY]
+
+Select * From [stage].[CMS_RAPS_RESP_PLAN_SUMMARY]
+
+*/

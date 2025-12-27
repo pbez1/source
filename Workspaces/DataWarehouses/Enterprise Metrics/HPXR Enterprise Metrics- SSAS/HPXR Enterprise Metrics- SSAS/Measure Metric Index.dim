@@ -1,0 +1,878 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="13fdbb36-f608-4b30-be35-18e558dc50df" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Measure Metric Index</ID>
+  <Name>Measure Metric Index</Name>
+  <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="3" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-945" scrolltop="-9459" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="9578" y="21722" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.3" tooltip="MeasureMetricIndex" left="-615" top="-5953" logicalid="2" controlid="1" masterid="0" hint1="0" hint2="0" width="5715" height="10953" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="0008000053160000c92a0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="MeasureMetricIndex" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-945</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-9459</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>-615</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>-5953</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T08:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="19756c0a-51e7-4a8f-aed6-ef468e3a31ce">
+    <DataSourceViewID>HPXR_EM</DataSourceViewID>
+  </Source>
+  <UnknownMember>Visible</UnknownMember>
+  <ErrorConfiguration dwd:design-time-name="0e3558fc-a17b-4643-b8bf-caaaf408e203">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Collation>Latin1_General_CS_AS</Collation>
+  <Attributes>
+    <Attribute dwd:design-time-name="69215ce2-a76d-47a3-857e-63821a674e5f">
+      <ID>Measure Definition Key</ID>
+      <Name>Measure Definition Key</Name>
+      <Usage>Key</Usage>
+      <EstimatedCount>26</EstimatedCount>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d6d6a25d-eba6-4e13-8a52-f320fd54f982">
+          <DataType>BigInt</DataType>
+          <NullProcessing>UnknownMember</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="08a1e493-451e-4de1-9650-4734a7a97949">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MeasureDefinitionKey</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="871a26e3-e0b7-4e94-9462-c21de657f5cd">
+          <DataType>BigInt</DataType>
+          <NullProcessing>UnknownMember</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="cbf1ebdd-8022-4362-a9b5-cdecc81030f6">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MetricDefinitionKey</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="f8fe81ea-8922-457c-93fc-1ce93d43d428">
+          <DataType>BigInt</DataType>
+          <NullProcessing>UnknownMember</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="d84d475a-0c26-4c28-9d86-ea4d6d97c926">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>IndexDefinitionKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="e4828896-cc32-45b8-ac82-93bb2e78c84a">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="d139066f-0015-49a5-8799-f7c0efa2c3e7">
+          <TableID>MeasureMetricIndex</TableID>
+          <ColumnID>MeasureDefinitionKey</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="790e57e0-f25d-42b6-a1be-7a7266f933ce">
+          <AttributeID>Metric Name</AttributeID>
+          <Name>Metric Name</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="07b39886-91cc-48fd-acf9-f448fca1ed86">
+          <AttributeID>Measure Name</AttributeID>
+          <Name>Measure Name</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="7dbfa516-481e-4767-9ec0-49b747e4ea5a">
+          <AttributeID>Index Name</AttributeID>
+          <Name>Index Name</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="86814460-fc96-4497-9a05-4a01da64debf">
+          <AttributeID>Metric Definition Key</AttributeID>
+          <Name>Metric Definition Key</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="e0bc784c-ef6c-40bc-b15a-6fbc65b32c26">
+          <AttributeID>Index Definition Key</AttributeID>
+          <Name>Index Definition Key</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="28471281-8ff2-47d3-a3bf-23775ef57b04">
+          <AttributeID>Metric Definition Src Key</AttributeID>
+          <Name>Metric Definition Src Key</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="cef6ee84-ca37-4546-b202-0977f141d973">
+          <AttributeID>Metric Goal Src Key</AttributeID>
+          <Name>Metric Goal Src Key</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="10a16d47-ba7b-4415-9673-e796a79e0a11">
+          <AttributeID>Metric Short Name</AttributeID>
+          <Name>Metric Short Name</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="ff9e8876-a565-4bdd-8029-095452f36e6e">
+          <AttributeID>Metric Description</AttributeID>
+          <Name>Metric Description</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="7ce7605e-0554-4851-8fb2-7cf8a939cb33">
+          <AttributeID>Measure Definition Source Table</AttributeID>
+          <Name>Measure Definition Source Table</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="2dcc44cb-619a-422e-bbd2-6340a475c13c">
+          <AttributeID>Measure Definition Source Key</AttributeID>
+          <Name>Measure Definition Source Key</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="bc6409f9-708a-47d6-95b8-55a94b3b1949">
+          <AttributeID>Measure Short Name</AttributeID>
+          <Name>Measure Short Name</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="95581cb5-528d-4c67-aafe-82d186a49b52">
+          <AttributeID>Measure Description</AttributeID>
+          <Name>Measure Description</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="b9d56234-ec43-4c09-bcc1-6a32c9f3f8cd">
+          <AttributeID>Data Source</AttributeID>
+          <Name>Data Source</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="9a432fbc-29f7-408c-945a-2132685fc411">
+          <AttributeID>Result Type</AttributeID>
+          <Name>Result Type</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3ca14676-9a15-4054-a3bd-cb8351f879ea">
+          <AttributeID>Contains Measure Detail Data</AttributeID>
+          <Name>Contains Measure Detail Data</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="155aeb11-8879-4bb1-996f-af40253903b5">
+          <AttributeID>Unit Type</AttributeID>
+          <Name>Unit Type</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="5652b7bb-4eed-4e56-aaa3-566c4a8ed01e">
+          <AttributeID>Index Src Key</AttributeID>
+          <Name>Index Src Key</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="6ac91296-e84b-4d83-a64a-ba17d887c45f">
+          <AttributeID>Index Short Name</AttributeID>
+          <Name>Index Short Name</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="fec3761e-8282-4918-af50-4be31713c5ca">
+          <AttributeID>Index Description</AttributeID>
+          <Name>Index Description</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="24f8e5d6-d3ac-42ed-8b10-b2c5ea54352a">
+          <AttributeID>Metric Create Date Time</AttributeID>
+          <Name>Metric Create Date Time</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="ffadcba4-a378-4816-8d7b-6aec7577786a">
+          <AttributeID>Metric Update Date Time</AttributeID>
+          <Name>Metric Update Date Time</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="9b9371f2-2fa9-45ab-9f53-b549b1ecab05">
+          <AttributeID>Measure Create Date Time</AttributeID>
+          <Name>Measure Create Date Time</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="67e92274-4c32-4066-b3ce-a78f8a5dbbde">
+          <AttributeID>Measure Update Date Time</AttributeID>
+          <Name>Measure Update Date Time</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="b57d4dbb-05a8-4d8c-9ac9-45b5918d7ba1">
+          <AttributeID>Measure Sort Priority Asc</AttributeID>
+          <Name>Measure Sort Priority Asc</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="b90654ee-a84c-4cbe-80c1-42dbb13c2c40">
+          <AttributeID>Index Create Date Time</AttributeID>
+          <Name>Index Create Date Time</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="ea7c0a6c-fd21-46b5-8ec8-c2a7c202282c">
+          <AttributeID>Index Update Date Time</AttributeID>
+          <Name>Index Update Date Time</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="b45a8901-5100-4c7b-90bb-e7f35a58d060">
+          <AttributeID>Index Sort Priority Asc</AttributeID>
+          <Name>Index Sort Priority Asc</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="ed5d26c9-845b-465d-ae95-d7707a890490">
+          <AttributeID>Goal Comparison Operator Value</AttributeID>
+          <Name>Goal Comparison Operator Value</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="dbbda52a-9a9b-44d6-bafe-3be8b72314b2">
+          <AttributeID>Goal Comparison Operator Name</AttributeID>
+          <Name>Goal Comparison Operator Name</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="b0417fe3-dbed-4fdf-9928-ac0fe12cfcb1">
+          <AttributeID>Goal Exceeded</AttributeID>
+          <Name>Goal Exceeded</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="02428d15-523a-4303-bb70-46a8fac46b06">
+          <AttributeID>Goal Met</AttributeID>
+          <Name>Goal Met</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="10a6fc86-0880-48a8-844e-1e44a91c1400">
+          <AttributeID>Goal Partially Met</AttributeID>
+          <Name>Goal Partially Met</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="b7f4407a-e2c7-4e4c-9b4c-59576282f021">
+          <AttributeID>Min Value</AttributeID>
+          <Name>Goal Range Min Value</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="f378aff7-cc64-4d5a-819e-d778bd5c744e">
+          <AttributeID>Max Value</AttributeID>
+          <Name>Goal Range Max Value</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="6d63f045-8c54-4edd-a919-f3ed758a4fb7">
+      <ID>Metric Name</ID>
+      <Name>Metric Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="cc6c9ddf-1751-4527-8373-b2a5a9d489b7">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="63b87453-c6eb-48cf-b888-d2733c8bbfc6">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MetricName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyDisplayFolder>Metric</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="5b170fd8-385f-4576-a0b2-2fc3f891b8b7">
+      <ID>Measure Name</ID>
+      <Name>Measure Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="266726a6-1370-49ca-8139-a81e5b88ade8">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="be3213de-336d-4539-897c-403008895643">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MeasureName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="89477cfd-038c-4cec-84ae-937caa78b896">
+      <ID>Index Name</ID>
+      <Name>Index Name</Name>
+      <EstimatedCount>4</EstimatedCount>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="450d5860-8b9c-40ed-a1f0-42f3ff05d310">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="4a0a7200-75bb-4055-b5d7-892c62ba5545">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>IndexName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyDisplayFolder>Index</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="60fb8372-acf5-44f1-9e9e-e98b34639dc9">
+      <ID>Metric Definition Key</ID>
+      <Name>Metric Definition Key</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="b3e44b44-0810-4207-9ad6-803f1aef7dae">
+          <DataType>BigInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="47618c83-a1b9-4f35-9afe-afeaa4fc796f">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MetricDefinitionKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Metric</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="a2d6b537-8aac-4988-b9e2-e0f38ee26f32">
+      <ID>Index Definition Key</ID>
+      <Name>Index Definition Key</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="eb4d5745-ebf5-446d-ab78-6517fe136bd0">
+          <DataType>BigInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="c0e5665a-d5c1-46ed-a631-affbfeb2b5b2">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>IndexDefinitionKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Index</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="5457f715-fa38-48e8-9440-fd626011060d">
+      <ID>Metric Definition Src Key</ID>
+      <Name>Metric Definition Src Key</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="e773ff3b-d099-4c38-bfd5-701a71fb008f">
+          <DataType>BigInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="5c8eb342-aee7-4c4a-ade4-f61a750ba5e7">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MetricDefinitionSrcKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Metric</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="91fef77a-37fe-4193-87bf-35e3b9330908">
+      <ID>Metric Goal Src Key</ID>
+      <Name>Metric Goal Src Key</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="fd7290db-319f-43c1-bd87-e77325d2c623">
+          <DataType>BigInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="623a7d9e-23f3-4df9-bd52-32b483c91b15">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MetricGoalSrcKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Metric</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="2d1918ce-bc5a-4c4a-87b6-e7f111419544">
+      <ID>Metric Short Name</ID>
+      <Name>Metric Short Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d2798c56-50e6-4223-9ffc-74db82e0e068">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="77a5fa70-2a43-474a-873c-7efd1c65ea2d">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MetricShortName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Metric</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="f782a110-d1e1-4f95-a9d5-4d9e72b27a71">
+      <ID>Metric Description</ID>
+      <Name>Metric Description</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="b15ff041-e4c3-45b0-9421-69c6d97cc532">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="c8bff058-6e4b-4c5b-9c05-b8b82af850bd">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MetricDescription</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Metric</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="68bb2890-f107-45bd-900b-7b432654705a">
+      <ID>Measure Definition Source Table</ID>
+      <Name>Measure Definition Source Table</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="c56418a4-80d8-4d40-9ede-1f718e8f7141">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="0c9b7489-68e1-411b-a588-e67680c000d2">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MeasureDefinitionSourceTable</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="7e71e211-e573-4485-a861-a4ad06958a2f">
+      <ID>Measure Definition Source Key</ID>
+      <Name>Measure Definition Source Key</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="1ad018d4-d06b-4477-892b-dc66b73271af">
+          <DataType>BigInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="0a8e271d-2194-4c6d-85c0-c999140a0bb9">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MeasureDefinitionSourceKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="28fadfc7-1147-4629-8e2d-b1ba78c6a113">
+      <ID>Measure Short Name</ID>
+      <Name>Measure Short Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="b0f357fe-d299-4069-a734-3c5df7d5cb77">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="174a8db3-dc54-4a52-925c-a75040d5ef3f">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MeasureShortName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="2dd58549-84c9-47b2-bb3a-cc3099feff94">
+      <ID>Measure Description</ID>
+      <Name>Measure Description</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="ca8f227e-2fc4-4259-b726-11a2bcbe105e">
+          <DataType>WChar</DataType>
+          <DataSize>1024</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="6fd620e6-d9ab-4fd1-b8a4-137539d38f68">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MeasureDescription</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="6a79088d-bfbd-4577-87c8-ff953de5e6f5">
+      <ID>Data Source</ID>
+      <Name>Data Source</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="282cf512-db07-40bd-af03-427752a1d446">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a41a7609-770a-40f8-8274-0409ed8f6209">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>DataSource</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="6f0b942b-9856-4237-ab87-387ad38a8a9d">
+      <ID>Result Type</ID>
+      <Name>Result Type</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="77e355b6-18a0-4811-bad9-16e9b8b71786">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="0593523c-01cd-4c8a-b70f-b5b1f2854768">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>ResultType</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="621be9ce-a4e3-4e4a-af95-20c3050e5ece">
+      <ID>Contains Measure Detail Data</ID>
+      <Name>Contains Measure Detail Data</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="767b4cc5-b9a4-4598-9192-cd133db533b2">
+          <DataType>WChar</DataType>
+          <DataSize>1</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="422b3a61-6593-40dd-a2bb-65503c018430">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>ContainsMeasureDetailData</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="1db111ca-8e17-4c36-b7a0-562423eb69a2">
+      <ID>Unit Type</ID>
+      <Name>Unit Type</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="98e370d3-d916-4096-baba-5d8e006e0246">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="973128c0-e6b6-402c-90d5-ce1316a07774">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>UnitType</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="0f9be3d4-7ed0-400d-a8ef-9d38ccf5a29e">
+      <ID>Index Src Key</ID>
+      <Name>Index Src Key</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="b16f47bd-d2ca-458d-911d-7e81abcf83f7">
+          <DataType>BigInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="fad3bb59-4017-4cdd-9458-3ca19cd5d3d9">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>IndexSrcKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Index</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="757aa004-6d26-49aa-a751-fdc9926df2af">
+      <ID>Index Short Name</ID>
+      <Name>Index Short Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3abff3b7-32bc-4a38-b4cc-aea3b1ea1b4a">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="d583d56d-04b0-4ee3-bf2a-c5f64bd9084e">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>IndexShortName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Index</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="08251abe-9b7e-4be5-8785-6e12a07dd61c">
+      <ID>Index Description</ID>
+      <Name>Index Description</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3ab6ac72-65ce-4aab-9ae2-fe9c3675a526">
+          <DataType>WChar</DataType>
+          <DataSize>1024</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="72e92be5-c05b-4038-8b77-fc1535fa5873">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>IndexDescription</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Index</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="a5688cc8-978e-45e6-ade6-8249c98cda3d">
+      <ID>Metric Create Date Time</ID>
+      <Name>Metric Create Date Time</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="0a25d3e5-ab4f-490c-82d9-97a3e1fbf00e">
+          <DataType>Date</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a3c1c51f-43e2-4b63-9ac1-d2794a07140c">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MetricCreateDateTime</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Metric</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="d5c22ad7-d3f7-47b1-bf49-e5b371365861">
+      <ID>Metric Update Date Time</ID>
+      <Name>Metric Update Date Time</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="761bb87a-b1ea-4854-a447-17558ae014a2">
+          <DataType>Date</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="107293cf-e9fd-4801-a154-4a5904129cde">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MetricUpdateDateTime</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Metric</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="2caf7824-9759-40d0-b861-1b1fefd9c748">
+      <ID>Measure Create Date Time</ID>
+      <Name>Measure Create Date Time</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="21ae4963-dad2-4db2-8418-59d6bebfd95a">
+          <DataType>Date</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ececbe19-f285-4390-8611-41a95f0632f0">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MeasureCreateDateTime</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="1bb312fb-33c5-435b-99d8-80d9179c7831">
+      <ID>Measure Update Date Time</ID>
+      <Name>Measure Update Date Time</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="4a73d39e-c2dc-4c83-a54e-1a54e5e07953">
+          <DataType>Date</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="c2b9d199-25f6-46c5-84f2-6aeac02039f9">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MeasureUpdateDateTime</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="e7d255d9-5411-462b-991b-2e2dc909d9e2">
+      <ID>Measure Sort Priority Asc</ID>
+      <Name>Measure Sort Priority Asc</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="36c3bd22-6cb5-4991-b5da-dbd9727318f2">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="0de2656b-6450-4ac8-ba85-e5aceeccce8e">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MeasureSortPriorityAsc</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Measure</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="9033ae44-4435-46b4-a477-1b9f30a97336">
+      <ID>Index Create Date Time</ID>
+      <Name>Index Create Date Time</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="977f39c6-f71a-4862-9af8-5df9cb5a7368">
+          <DataType>Date</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="2dbd559f-23db-4b22-bb05-27ea3642efe2">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>IndexCreateDateTime</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Index</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="b975e52f-5bbb-4c03-ac7a-3c5985f36fa1">
+      <ID>Index Update Date Time</ID>
+      <Name>Index Update Date Time</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="121d99b9-6299-4eb7-a5da-5c8c87c0ac0c">
+          <DataType>Date</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="045d5106-33c6-4806-8e3b-d2f51570a80f">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>IndexUpdateDateTime</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Index</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="757ba21d-1561-4e89-9bbc-7e4d9fa4c1f7">
+      <ID>Index Sort Priority Asc</ID>
+      <Name>Index Sort Priority Asc</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="56858211-e4ec-468a-9026-a5deef5b9430">
+          <DataType>Integer</DataType>
+          <NullProcessing>Preserve</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="2dad95b3-af4a-45d6-9c18-d06489f7d267">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>IndexSortPriorityAsc</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Index</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="3336f80f-5671-4efa-9530-29703ea9a365">
+      <ID>Goal Comparison Operator Value</ID>
+      <Name>Goal Comparison Operator Value</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="69a4c9c4-8c3d-40ca-a39f-d9b9c935e27c">
+          <DataType>WChar</DataType>
+          <DataSize>5</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="823cde88-1bce-4213-85bb-3fecc37b3660">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>GoalComparisonOperatorValue</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Goal</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="51975212-5375-4612-871c-19c6ebcd8d59">
+      <ID>Goal Comparison Operator Name</ID>
+      <Name>Goal Comparison Operator Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="db48a248-9985-48fa-8894-e37c9c978df5">
+          <DataType>WChar</DataType>
+          <DataSize>255</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="4997e7a7-1228-4a40-b786-e8f5f46dc245">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>GoalComparisonOperatorName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Goal</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="8df20480-fb2d-402e-9c1b-31b97ed960b6">
+      <ID>Goal Exceeded</ID>
+      <Name>Goal Exceeded</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="0d2143d0-6607-43d9-989c-0d424b474b67">
+          <DataType>Double</DataType>
+          <NullProcessing>Preserve</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="57c990b3-ff81-4490-b38c-e351cb642477">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>GoalExceeded</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Goal</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="3de6f98e-3ebf-4a12-b287-c061ab890ff4">
+      <ID>Goal Met</ID>
+      <Name>Goal Met</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="54bfd0af-ebb8-4d91-a8f4-e33ea4dc7d8b">
+          <DataType>Double</DataType>
+          <NullProcessing>Preserve</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="9abacc9f-3fc6-4ccc-a3dc-9aa5357d05ff">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>GoalMet</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Goal</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="902ce698-ab9d-431a-a418-b46d52730c41">
+      <ID>Goal Partially Met</ID>
+      <Name>Goal Partially Met</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d19a810f-43c6-451d-9d25-b2c680b4d056">
+          <DataType>Double</DataType>
+          <NullProcessing>Preserve</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="b34edf30-9891-42d6-8347-976197bf8b62">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>GoalPartiallyMet</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Goal</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="da2280ee-cb1c-45f9-9883-a139482a62ea">
+      <ID>Min Value</ID>
+      <Name>Goal Range Min Value</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="37995330-176a-4a69-9bdc-bc87502ce3ca">
+          <DataType>Double</DataType>
+          <NullProcessing>Preserve</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3c06606d-6bab-4db5-8ecf-cb5008a81113">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MinValue</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Goal</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="685c7447-7be1-4393-af48-62d655b8876d">
+      <ID>Max Value</ID>
+      <Name>Goal Range Max Value</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="32a75c9b-f6c8-4486-8971-3356218f01d4">
+          <DataType>Double</DataType>
+          <NullProcessing>Preserve</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="829135dc-66a2-4f37-a62f-91de51dc2035">
+            <TableID>MeasureMetricIndex</TableID>
+            <ColumnID>MaxValue</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeHierarchyDisplayFolder>Goal</AttributeHierarchyDisplayFolder>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy dwd:design-time-name="3b1ac486-b619-406e-8b75-451558dc76b5">
+      <ID>Hierarchy</ID>
+      <Name>Index Metric Measure</Name>
+      <Levels>
+        <Level dwd:design-time-name="6384b243-e977-4e63-be2b-7aa248c1f109">
+          <ID>Index Name</ID>
+          <Name>Index Name</Name>
+          <SourceAttributeID>Index Name</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="cb463c84-1bc6-4c6f-8a21-11a3c0e7048c">
+          <ID>Metric Name</ID>
+          <Name>Metric Name</Name>
+          <SourceAttributeID>Metric Name</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="00c6711c-3e0f-4112-9e71-1dd5e48376d0">
+          <ID>Measure Name</ID>
+          <Name>Measure Name</Name>
+          <SourceAttributeID>Measure Name</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

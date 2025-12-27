@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "Load Insight Meas", "Load Insight Meas.dtproj", "{D31C90F5-AC80-4A83-9DF7-3A0622587E7E}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 2
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://spf-sv-tfs:8080/tfs/businessintelligence
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Load\u0020Insight\u0020Meas.dtproj
+		SccLocalPath1 = .
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D31C90F5-AC80-4A83-9DF7-3A0622587E7E}.Development|Default.ActiveCfg = Development
+		{D31C90F5-AC80-4A83-9DF7-3A0622587E7E}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

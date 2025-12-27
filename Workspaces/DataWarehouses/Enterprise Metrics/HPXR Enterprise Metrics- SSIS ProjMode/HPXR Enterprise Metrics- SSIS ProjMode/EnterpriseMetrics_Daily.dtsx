@@ -1,0 +1,283 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/15/2015 11:26:15 AM"
+  DTS:CreationName="SSIS.Package.3"
+  DTS:CreatorComputerName="BND-IT-DSK1004"
+  DTS:CreatorName="PACIFICSOURCE\e1004"
+  DTS:DTSID="{8E775C2A-26F1-4554-8B7B-7EB92810549D}"
+  DTS:ExecutableType="SSIS.Package.3"
+  DTS:LastModifiedProductVersion="11.0.5583.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="EnterpriseMetricsWeekly"
+  DTS:PackageType="5"
+  DTS:VersionBuild="29"
+  DTS:VersionGUID="{CEA7D973-CE9D-4A5B-B509-D6627A82CB63}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">6</DTS:Property>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{AFD4A423-514C-48A1-8930-9A8C72819CA2}"
+      DTS:ObjectName="destServer">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-bidevdb1</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{4D723144-8536-41CB-BEC7-1338E0D17E61}"
+      DTS:ObjectName="sourceServerCasetrakker">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">SPF-SV-DYNQADB1</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{D5C23D70-51B8-4F90-A695-0A9F83B4291C}"
+      DTS:ObjectName="sourceServerEAM">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-sqleam1</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{12E07511-DE22-4E21-9B28-40A5F72DFD49}"
+      DTS:ObjectName="sourceServerEPay">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-bidevdb1</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{CBB135AE-C7F9-4C72-845A-3EE54A4B78F1}"
+      DTS:ObjectName="sourceServerOnBaseInterface">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-webdbdv</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{7CA7E957-D20A-48C6-ACB5-F0A8D2E607E0}"
+      DTS:ObjectName="sourceServerReportAux">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-bidevdb1</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\EAMActiveMemberValidationDetail"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{C24A087A-B967-4325-AD27-122AE40674D1}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EAMActiveMemberValidationDetail"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>EAMActiveMemberValidationDetail.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerEAM</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EAMToFacetsDiscrepancyDetail"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{7782283A-EAF5-40AF-9CDD-F511101890EB}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EAMToFacetsDiscrepancyDetail"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>EAMToFacetsDiscrepancyDetail.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerEAM</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ITOpsWebMetrics"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{74A4B31A-A449-4BB3-980A-CC3F94D6C678}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ITOpsWebMetrics"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>ITOpsWebMetrics.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerEPay</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\PendedClaims"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{4A340A08-E190-4088-A18A-8657AB3BF32A}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="PendedClaims"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>PendedClaims.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\PSEx Quotes"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{5AFDD195-F580-4B49-9862-E17CA7CF36C8}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="PSEx Quotes"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>PSExQuotes.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\WEADynamo"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{395AE38B-B40B-4A1E-A858-593CF7221217}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="WEADynamo"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>WEADynamo.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerCasetrakker</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql11">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="240,42"
+          Id="Package\EAMActiveMemberValidationDetail"
+          TopLeft="392,303" />
+        <NodeLayout
+          Size="226,42"
+          Id="Package\EAMToFacetsDiscrepancyDetail"
+          TopLeft="268,101" />
+        <NodeLayout
+          Size="163,42"
+          Id="Package\ITOpsWebMetrics"
+          TopLeft="566,102" />
+        <NodeLayout
+          Size="145,42"
+          Id="Package\PendedClaims"
+          TopLeft="561,234" />
+        <NodeLayout
+          Size="184,42"
+          Id="Package\WEADynamo"
+          TopLeft="314,229" />
+        <NodeLayout
+          Size="141,42"
+          Id="Package\PSEx Quotes"
+          TopLeft="109,258" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

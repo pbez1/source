@@ -1,0 +1,50 @@
+USE [HPXR]
+GO
+
+/****** Object:  Table [dbo].[CASETRAKKER_INPATIENT]    Script Date: 8/4/2014 9:51:08 AM ******/
+DROP TABLE [dbo].[CASETRAKKER_INPATIENT]
+GO
+
+/****** Object:  Table [dbo].[CASETRAKKER_INPATIENT]    Script Date: 8/4/2014 9:51:08 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+SET ANSI_PADDING ON
+GO
+
+CREATE TABLE [dbo].[CASETRAKKER_INPATIENT](
+	[CT_MEMBER_ID] [varchar](20) NOT NULL,
+	[CT_MEMBER_NAME] [varchar](75) NULL,
+	[CT_ADMIT_DT] [datetime] NULL,
+	[CT_DISCHARGE_DT] [datetime] NULL,
+	[CT_ADMIT_DX] [varchar](10) NULL,
+	[CT_ADMIT_DX_DESC] [varchar](40) NULL,
+	[CT_ADMIT_DX_TYPE] [varchar](10) NULL,
+	[CT_SUBSCRIBER_ID] [varchar](20) NULL,
+	[CT_MEMBER_SFX_CHAR] [varchar](10) NULL,
+	[CT_MEMBER_SFX_INT] [int] NULL,
+	[CT_MEMBER_FIRST_NAME] [char](25) NULL,
+	[CT_MEMBER_LAST_NAME] [char](25) NULL,
+	[CT_MEMBER_MIDDLE_INITIAL] [char](25) NULL,
+	[CT_DECISION_DESC] [varchar](20) NULL,
+	[CT_STATUS_DESC] [varchar](40) NULL,
+	[CT_INPATIENT_STAY_ID] [varchar](20) NULL,
+	[CT_ADMIT_FACILITY] [varchar](40) NULL,
+	[CT_ADMIT_PHYSICIAN] [varchar](40) NULL,
+	[MEM_KEY] [int] NULL,
+	[ADMIT_DT_KEY] [int] NULL,
+	[DISCHARGE_DT_KEY] [int] NULL,
+	[DIAG_KEY] [int] NULL,
+	[INS_AUDIT_KEY] [int] NOT NULL,
+	[UPD_AUDIT_KEY] [int] NOT NULL
+) ON [PRIMARY]
+
+GO
+
+SET ANSI_PADDING OFF
+GO
+
+

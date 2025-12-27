@@ -1,0 +1,2170 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="8/28/2012 2:53:54 PM"
+  DTS:CreationName="SSIS.Package.3"
+  DTS:CreatorComputerName="BND-IT-LAP1004"
+  DTS:CreatorName="PACIFICSOURCE\e1004"
+  DTS:DTSID="{7798ECF9-4118-4ED1-BDCB-96A9C8F30FC9}"
+  DTS:ExecutableType="SSIS.Package.3"
+  DTS:LastModifiedProductVersion="11.0.3436.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="IWAuditProcessingTime"
+  DTS:PackageType="5"
+  DTS:VersionBuild="70"
+  DTS:VersionGUID="{6333CF94-2692-4682-BD24-5DABC928E349}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">6</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationServer]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{B9ADA9C8-C537-406F-AD67-9B3CC5896854}"
+      DTS:ObjectName="DestinationServer">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[User::destServer]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=spf-sv-bidevdb1\ETL;Initial Catalog=ReportAux;Provider=SQLNCLI11;OLE DB Services=2;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-MOHI - Total COB Work Items Remaining-{0D31C798-69A6-4743-B59C-4A724778BD19}spf-sv-bidevdb1.HPXR1;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceServer]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{764E9997-CD98-4921-BEE5-59CF7FEFE9B9}"
+      DTS:ObjectName="SourceServer">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[User::sourceServer]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=mesquite\infrastructure;Initial Catalog=OnBase;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-MOHI - Total COB Work Items Remaining-{F86BA3F1-AFB5-4481-AF5D-C3940244E114}or1sql01\sql2008prod1.ECRS_COB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FD25D063-5745-4A58-A3CA-4B157C2CDD41}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="destServer">
+      <DTS:VariableValue
+        DTS:DataType="8">spf-sv-bidevdb1\ETL</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D6F64919-2672-43FE-AD1A-BAB3D78B5A70}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="sourceServer">
+      <DTS:VariableValue
+        DTS:DataType="8">mesquite\infrastructure</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Insert Measure and Measure Detail Data"
+      DTS:CreationName="SSIS.Pipeline.3"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{0EDFEC55-D6E5-4449-ACFB-769BB454855D}"
+      DTS:ExecutableType="SSIS.Pipeline.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Insert Measure and Measure Detail Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          BLOBTempStoragePath=""
+          bufferTempStoragePath=""
+          version="1">
+          <components>
+            <component
+              refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum)"
+              componentClassID="{5B201335-B360-485C-BB93-75C34E09B3D3}"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates and groups values in a dataset."
+              name="Agregates (Sum)"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Inputs[Aggregate Input 1].Columns[PeriodDateStart]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="PeriodDateStart"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PeriodDateStart]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Inputs[Aggregate Input 1].Columns[PeriodDateEnd]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="PeriodDateEnd"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Inputs[Aggregate Input 1].Columns[Deleted]"
+                      cachedDataType="ui1"
+                      cachedName="Deleted"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Deleted]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Inputs[Aggregate Input 1].Columns[NumeratorValue]"
+                      cachedDataType="numeric"
+                      cachedName="NumeratorValue"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeratorValue]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Inputs[Aggregate Input 1].Columns[DenominatorValue]"
+                      cachedDataType="numeric"
+                      cachedName="DenominatorValue"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[DenominatorValue]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Inputs[Aggregate Input 1].Columns[Measure_Definition_Code]"
+                      cachedDataType="i8"
+                      cachedName="Measure_Definition_Code"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[PeriodDateStart]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[PeriodDateStart]"
+                      name="PeriodDateStart">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PeriodDateStart]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[PeriodDateEnd]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[PeriodDateEnd]"
+                      name="PeriodDateEnd">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[Deleted]"
+                      dataType="ui1"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[Deleted]"
+                      name="Deleted">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Deleted]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[NumeratorSum]"
+                      dataType="numeric"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[NumeratorSum]"
+                      name="NumeratorSum"
+                      precision="18"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeratorValue]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[DenominatorSum]"
+                      dataType="numeric"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[DenominatorSum]"
+                      name="DenominatorSum"
+                      precision="18"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[DenominatorValue]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[Measure_Definition_Code]"
+                      dataType="i8"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[Measure_Definition_Code]"
+                      name="Measure_Definition_Code">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Insert Measure and Measure Detail Data\Derive ResultValue"
+              componentClassID="{49928E82-9C4E-49F0-AABE-3812B82707EC}"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Updates column values using expressions"
+              name="Derive ResultValue"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Inputs[Derived Column Input].Columns[NumeratorSum]"
+                      cachedDataType="numeric"
+                      cachedName="NumeratorSum"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[NumeratorSum]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Inputs[Derived Column Input].Columns[DenominatorSumNoNulls]"
+                      cachedDataType="numeric"
+                      cachedName="DenominatorSumNoNulls"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      lineageId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Output].Columns[DenominatorSumNoNulls]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Outputs[Derived Column Output].Columns[ResultValue]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Outputs[Derived Column Output].Columns[ResultValue]"
+                      name="ResultValue"
+                      precision="38"
+                      scale="20"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[NumeratorSum]} / #{Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Output].Columns[DenominatorSumNoNulls]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">NumeratorSum / DenominatorSumNoNulls</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT"
+              componentClassID="{4ADA7EAA-136C-4215-8098-D7A7C27FC0D1}"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="EM_MEASURE_RESULT"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[EM_MeasureResult]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DestinationServer]"
+                  connectionManagerRefId="Package.ConnectionManagers[DestinationServer]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].Columns[PeriodDateStart]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="PeriodDateStart"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateStart]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[PeriodDateStart]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].Columns[PeriodDateEnd]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="PeriodDateEnd"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateEnd]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[PeriodDateEnd]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].Columns[Deleted]"
+                      cachedDataType="ui1"
+                      cachedName="Deleted"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[Deleted]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[Deleted]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].Columns[NumeratorSum]"
+                      cachedDataType="numeric"
+                      cachedName="NumeratorSum"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[NumeratorValue]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[NumeratorSum]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].Columns[DenominatorSumNoNulls]"
+                      cachedDataType="numeric"
+                      cachedName="DenominatorSumNoNulls"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[DenominatorValue]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Output].Columns[DenominatorSumNoNulls]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].Columns[Measure_Definition_Code]"
+                      cachedDataType="i8"
+                      cachedName="Measure_Definition_Code"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Definition_Code]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[Measure_Definition_Code]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Result_sysid]"
+                      dataType="i8"
+                      name="Measure_Result_sysid" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[NumeratorValue]"
+                      dataType="numeric"
+                      name="NumeratorValue"
+                      precision="18"
+                      scale="5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[DenominatorValue]"
+                      dataType="numeric"
+                      name="DenominatorValue"
+                      precision="18"
+                      scale="5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateStart]"
+                      dataType="dbTimeStamp"
+                      name="PeriodDateStart" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateEnd]"
+                      dataType="dbTimeStamp"
+                      name="PeriodDateEnd" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[InsertDateTime]"
+                      dataType="dbTimeStamp"
+                      name="InsertDateTime" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[UpdateDateTime]"
+                      dataType="dbTimeStamp"
+                      name="UpdateDateTime" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[Deleted]"
+                      dataType="ui1"
+                      name="Deleted" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[Comments]"
+                      codePage="1252"
+                      dataType="text"
+                      name="Comments" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Definition_Code]"
+                      dataType="i8"
+                      name="Measure_Definition_Code" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL"
+              componentClassID="{4ADA7EAA-136C-4215-8098-D7A7C27FC0D1}"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="EM_MEASURE_RESULT_DETAIL"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[EM_MeasureResultDetail]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,FIRE_TRIGGERS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DestinationServer]"
+                  connectionManagerRefId="Package.ConnectionManagers[DestinationServer]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[PeriodDateStart]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="PeriodDateStart"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateStart]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PeriodDateStart]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[PeriodDateEnd]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="PeriodDateEnd"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateEnd]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[Deleted]"
+                      cachedDataType="ui1"
+                      cachedName="Deleted"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[Deleted]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Deleted]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[Comments]"
+                      cachedCodepage="1252"
+                      cachedDataType="text"
+                      cachedName="Comments"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[Comments]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Comments]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[NumeratorValue]"
+                      cachedDataType="numeric"
+                      cachedName="NumeratorValue"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[NumeratorValue]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeratorValue]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[DenominatorValue]"
+                      cachedDataType="numeric"
+                      cachedName="DenominatorValue"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[DenominatorValue]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[DenominatorValue]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeName1]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AttributeName1"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName1]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName1]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeSourceInfo1]"
+                      cachedDataType="i8"
+                      cachedName="AttributeSourceInfo1"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo1]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo1]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeValue1]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AttributeValue1"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue1]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue1]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[Measure_Definition_Code]"
+                      cachedDataType="i8"
+                      cachedName="Measure_Definition_Code"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Definition_Code]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeName2]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AttributeName2"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName2]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName2]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeSourceInfo2]"
+                      cachedDataType="i8"
+                      cachedName="AttributeSourceInfo2"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo2]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo2]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeValue2]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AttributeValue2"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue2]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue2]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeName3]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AttributeName3"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName3]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName3]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeSourceInfo3]"
+                      cachedDataType="i8"
+                      cachedName="AttributeSourceInfo3"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo3]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo3]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeValue3]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AttributeValue3"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue3]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue3]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeName4]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AttributeName4"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName4]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName4]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeSourceInfo4]"
+                      cachedDataType="i8"
+                      cachedName="AttributeSourceInfo4"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo4]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo4]" />
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].Columns[AttributeValue4]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="AttributeValue4"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue4]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue4]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Result_Detail_sysid]"
+                      dataType="i8"
+                      name="Measure_Result_Detail_sysid" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Result_sysid]"
+                      dataType="i8"
+                      name="Measure_Result_sysid" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateStart]"
+                      dataType="dbTimeStamp"
+                      name="PeriodDateStart" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateEnd]"
+                      dataType="dbTimeStamp"
+                      name="PeriodDateEnd" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[InsertDateTime]"
+                      dataType="dbTimeStamp"
+                      name="InsertDateTime" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[UpdateDateTime]"
+                      dataType="dbTimeStamp"
+                      name="UpdateDateTime" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[Deleted]"
+                      dataType="ui1"
+                      name="Deleted" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[Comments]"
+                      codePage="1252"
+                      dataType="text"
+                      name="Comments" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[NumeratorValue]"
+                      dataType="numeric"
+                      name="NumeratorValue"
+                      precision="18"
+                      scale="5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[DenominatorValue]"
+                      dataType="numeric"
+                      name="DenominatorValue"
+                      precision="18"
+                      scale="5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Definition_Code]"
+                      dataType="i8"
+                      name="Measure_Definition_Code" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName1" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo1]"
+                      dataType="i8"
+                      name="AttributeSourceInfo1" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue1" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName2" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo2]"
+                      dataType="i8"
+                      name="AttributeSourceInfo2" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue2" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName3" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo3]"
+                      dataType="i8"
+                      name="AttributeSourceInfo3" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue3" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName4" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo4]"
+                      dataType="i8"
+                      name="AttributeSourceInfo4" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue4" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName5]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo5]"
+                      dataType="i8"
+                      name="AttributeSourceInfo5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue5]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName6]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName6" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo6]"
+                      dataType="i8"
+                      name="AttributeSourceInfo6" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue6]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue6" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName7]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName7" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo7]"
+                      dataType="i8"
+                      name="AttributeSourceInfo7" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue7]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue7" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName8]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName8" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo8]"
+                      dataType="i8"
+                      name="AttributeSourceInfo8" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue8]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue8" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName9]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName9" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo9]"
+                      dataType="i8"
+                      name="AttributeSourceInfo9" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue9]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue9" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName10]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName10" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo10]"
+                      dataType="i8"
+                      name="AttributeSourceInfo10" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue10]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue10" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName11]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName11" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo11]"
+                      dataType="i8"
+                      name="AttributeSourceInfo11" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue11]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue11" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName12]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName12" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo12]"
+                      dataType="i8"
+                      name="AttributeSourceInfo12" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue12]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue12" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName13]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName13" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo13]"
+                      dataType="i8"
+                      name="AttributeSourceInfo13" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue13]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue13" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName14]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName14" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo14]"
+                      dataType="i8"
+                      name="AttributeSourceInfo14" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue14]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue14" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName15]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName15" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo15]"
+                      dataType="i8"
+                      name="AttributeSourceInfo15" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue15]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue15" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName16]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName16" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo16]"
+                      dataType="i8"
+                      name="AttributeSourceInfo16" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue16]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue16" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName17]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName17" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo17]"
+                      dataType="i8"
+                      name="AttributeSourceInfo17" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue17]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue17" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName18]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName18" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo18]"
+                      dataType="i8"
+                      name="AttributeSourceInfo18" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue18]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue18" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName19]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName19" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo19]"
+                      dataType="i8"
+                      name="AttributeSourceInfo19" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue19]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue19" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeName20]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName20" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeSourceInfo20]"
+                      dataType="i8"
+                      name="AttributeSourceInfo20" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input].ExternalColumns[AttributeValue20]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue20" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1"
+              componentClassID="{49928E82-9C4E-49F0-AABE-3812B82707EC}"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Updates column values using expressions"
+              name="If Denominator is Null then use Value of 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Inputs[Derived Column Input].Columns[DenominatorSum]"
+                      cachedDataType="numeric"
+                      cachedName="DenominatorSum"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      lineageId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[DenominatorSum]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Output].Columns[DenominatorSumNoNulls]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Output].Columns[DenominatorSumNoNulls]"
+                      name="DenominatorSumNoNulls"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[ISNULL](#{Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[DenominatorSum]}) ==  TRUE  ? 1 : #{Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1].Columns[DenominatorSum]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(DenominatorSum) ==  TRUE  ? 1 : DenominatorSum</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Insert Measure and Measure Detail Data\Multicast"
+              componentClassID="{EC139FBC-694E-490B-8EA7-35690FB0F445}"
+              contactInfo="Multicast;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates copies of a dataset."
+              name="Multicast">
+              <inputs>
+                <input
+                  refId="Package\Insert Measure and Measure Detail Data\Multicast.Inputs[Multicast Input 1]"
+                  name="Multicast Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\Multicast.Outputs[Multicast Output 1]"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 1"
+                  synchronousInputId="Package\Insert Measure and Measure Detail Data\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\Multicast.Outputs[Multicast Output 3]"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 3"
+                  synchronousInputId="Package\Insert Measure and Measure Detail Data\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\Multicast.Outputs[Multicast Output 2]"
+                  dangling="true"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 2"
+                  synchronousInputId="Package\Insert Measure and Measure Detail Data\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Insert Measure and Measure Detail Data\OLE DB Source"
+              componentClassID="{165A526D-D5DE-47FF-96A6-F8274C19826B}"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SET NOCOUNT ON
+
+declare @startdate datetime, @enddate datetime
+
+set @startdate = '11/1/2013 00:00:00'
+set @enddate = '11/30/2013 23:59:59'
+declare @results table
+(
+	
+	[Measure_Definition_Code] [bigint] NULL,
+	--[ResultValue] [decimal](18, 5) NULL,
+	[NumeratorValue] [decimal](18, 5) NULL,
+	[DenominatorValue] [decimal](18, 5) NULL,
+	
+	[AttributeName1] varchar(255) NULL,	--name of field to display (e.g. Member Name)
+	[AttributeSourceInfo1] bigint,	--use the code reference from MDS
+	[AttributeValue1] varchar(255) NULL,	--actual vaule of attribute (e.g. "John Dough")
+	
+	[AttributeName2] varchar(255) NULL,
+	[AttributeSourceInfo2] bigint,
+	[AttributeValue2] varchar(255) NULL,
+	[AttributeName3] varchar(255) NULL,
+	[AttributeSourceInfo3] bigint,
+	[AttributeValue3] varchar(255) NULL,
+	[AttributeName4] varchar(255) NULL,	--add remaining fields as needed
+	[AttributeSourceInfo4] bigint,
+	[AttributeValue4] varchar(255) NULL,
+	--[AttributeName5] varchar(255) NULL,
+	--[AttributeSourceInfo5] bigint,
+	--[AttributeValue5] varchar(255) NULL,
+	--[AttributeName6] varchar(255) NULL,
+	--[AttributeSourceInfo6] bigint,
+	--[AttributeValue6] varchar(255) NULL,
+	--[AttributeName7] varchar(255) NULL,
+	--[AttributeSourceInfo7] bigint,
+	--[AttributeValue7] varchar(255) NULL,
+	--[AttributeName8] varchar(255) NULL,
+	--[AttributeSourceInfo8] bigint,
+	--[AttributeValue8] varchar(255) NULL,
+	--[AttributeName9] varchar(255) NULL,
+	--[AttributeSourceInfo9] bigint,
+	--[AttributeValue9] varchar(255) NULL,
+	--[AttributeName10] varchar(255) NULL,
+	--[AttributeSourceInfo10] bigint,
+	--[AttributeValue10] varchar(255) NULL,
+	--[AttributeName11] varchar(255) NULL,
+	--[AttributeSourceInfo11] bigint,
+	--[AttributeValue11] varchar(255) NULL,
+	--[AttributeName12] varchar(255) NULL,
+	--[AttributeSourceInfo12] bigint,
+	--[AttributeValue12] varchar(255) NULL,
+	--[AttributeName13] varchar(255) NULL,
+	--[AttributeSourceInfo13] bigint,
+	--[AttributeValue13] varchar(255) NULL,
+	--[AttributeName14] varchar(255) NULL,
+	--[AttributeSourceInfo14] bigint,
+	--[AttributeValue14] varchar(255) NULL,
+	--[AttributeName15] varchar(255) NULL,
+	--[AttributeSourceInfo15] bigint,
+	--[AttributeValue15] varchar(255) NULL,
+	--[AttributeName16] varchar(255) NULL,
+	--[AttributeSourceInfo16] bigint,
+	--[AttributeValue16] varchar(255) NULL,
+	--[AttributeName17] varchar(255) NULL,
+	--[AttributeSourceInfo17] bigint,
+	--[AttributeValue17] varchar(255) NULL,
+	--[AttributeName18] varchar(255) NULL,
+	--[AttributeSourceInfo18] bigint,
+	--[AttributeValue18] varchar(255) NULL,
+	--[AttributeName19] varchar(255) NULL,
+	--[AttributeSourceInfo19] bigint,
+	--[AttributeValue19] varchar(255) NULL,
+	--[AttributeName20] varchar(255) NULL,
+	--[AttributeSourceInfo20] bigint,
+	--[AttributeValue20] varchar(255) NULL,
+	[PeriodDateStart] [datetime] NULL,
+	[PeriodDateEnd] [datetime] NULL,
+--	[InsertDateTime] [datetime] NULL,
+--	[UpdateDateTime] [datetime] NULL,
+	[Deleted] [tinyint] NULL,
+	[Comments] [varchar](max) NULL
+)
+
+
+
+
+;with CM3 AS
+(
+	SELECT distinct 
+		t2.keyvalue as [CM: Contract ID]
+		,t10.keyvalue as [CM: IW Form ID]
+		,t6.keyvalue as [CM: IW Form Description]
+		,t8.keyvalue as [CM: Service Rep]
+		,convert(varchar(10),t9.keyvalue,110) as [CM: Proposal Effective Date]
+		,t11.keyvalue as [CM: MA Proposal Effective Date]
+		, t12.keyvalue as [CM: MC Proposal Effective Date]
+		,t3.entrytime as EntryTime
+		,t7.entrytime as ClosedTime
+		,convert(varchar(10),t3.entrytime,110)  AS [CM: IW Audit (Agreement) Entry Time]
+		,convert(varchar(10),t7.entrytime,110) AS [CM: IW Process Complete Entry Time]
+		,CAST(CAST(DATEDIFF(hh, t3.entrytime, t7.entrytime) AS Decimal(9, 0))/ 24 AS Decimal(9, 0)) AS [Days to complete]
+		,CASE 
+			WHEN (CAST(CAST(DATEDIFF(hh, t3.entrytime, t7.entrytime) AS Decimal(9, 0)) / 24 AS Decimal(9, 0))) &gt; 7 
+				THEN 0
+				ELSE 1
+			END AS [Within Due Date (&lt;= 7 Days)]
+		,case 
+			when (t4.entrytime &gt; t3.entrytime) and (t4.entrytime &lt; t7.entrytime) 
+				then convert(varchar(10),t4.entrytime,110)  
+			end as [Entered CM: IW Contract Questions Between Audit (Agreement) and Complete Date]
+		,case 
+			when (t5.entrytime &gt; t3.entrytime) and (t5.entrytime &lt; t7.entrytime) 
+				then convert(varchar(10),t5.entrytime,110)  
+			end as [Entered CM: IW Agreement Set Up Between Audit (Agreement) and Complete Date]
+		,useraccount.realname AS [Completed By]
+
+	FROM OnBase.hsi.doctype AS t0 
+		INNER JOIN OnBase.hsi.itemdata AS t1 ON t0.itemtypenum = t1.itemtypenum 
+		INNER JOIN
+			(SELECT     itemnum, entrytime
+			FROM          OnBase.hsi.wflog
+			WHERE      (statenum = 1297)) AS t3 
+			ON t1.itemnum = t3.itemnum 
+		inner JOIN
+			(SELECT     itemnum, entrytime
+			FROM          OnBase.hsi.wflog AS wflog_1
+			WHERE      (statenum = 713)) AS t4 
+			ON t1.itemnum = t4.itemnum 
+		INNER JOIN
+			(SELECT     itemnum, entrytime
+			FROM          OnBase.hsi.wflog AS wflog_1
+			WHERE      (statenum = 709)) AS t5 
+			ON t1.itemnum = t5.itemnum 
+		INNER JOIN
+			(SELECT     itemnum, entrytime, usernum
+			FROM          OnBase.hsi.wflog AS wflog_2
+			WHERE      (statenum = 568)) AS t7 
+			ON t1.itemnum = t7.itemnum 
+		INNER JOIN [OnBase].hsi.useraccount 
+			ON t7.usernum = useraccount.usernum 
+		inner JOIN
+			(SELECT     keytypenum, itemnum, keyvalue
+			FROM          (SELECT     236 AS keytypenum, itemnum, keyvaluesmall AS keyvalue
+									FROM          OnBase.hsi.keyitem236) AS t0_1) AS t2 
+			ON t1.itemnum = t2.itemnum
+		inner JOIN
+			(SELECT     keytypenum, itemnum, keyvalue
+			FROM          (SELECT     362 AS keytypenum, itemnum, keyvaluechar AS keyvalue
+									FROM          OnBase.hsi.keyitem362) AS t0_2) AS t6 
+			ON t1.itemnum = t6.itemnum 
+		inner JOIN
+			(SELECT     keytypenum, itemnum, keyvalue
+			FROM          (SELECT     263 AS keytypenum, itemnum, keyvaluechar AS keyvalue
+									FROM          OnBase.hsi.keyitem263) AS t0_3) AS t8 
+			ON t1.itemnum = t8.itemnum 
+		left outer JOIN
+			(SELECT     keytypenum, itemnum, keyvalue
+			FROM          (SELECT     317 AS keytypenum, itemnum, keyvaluedate AS keyvalue
+									FROM          OnBase.hsi.keyitem317) AS t0_4) AS t9 
+			ON t1.itemnum = t9.itemnum 
+		left outer JOIN
+			(SELECT     keytypenum, itemnum, keyvalue
+			FROM          (SELECT     309 AS keytypenum, itemnum, keyvaluesmall AS keyvalue
+									FROM          OnBase.hsi.keyitem309) AS t0_4) AS t10 
+			ON t1.itemnum = t10.itemnum 
+		left outer JOIN
+			(SELECT     keytypenum, itemnum, keyvalue
+			FROM          (SELECT     476 AS keytypenum, itemnum, keyvaluedate AS keyvalue
+									FROM          OnBase.hsi.keyitem476) AS t0_4) AS t11 
+			ON t1.itemnum = t11.itemnum 
+		left outer JOIN
+			(SELECT     keytypenum, itemnum, keyvalue
+			FROM          (SELECT     614 AS keytypenum, itemnum, keyvaluedate AS keyvalue
+									FROM          OnBase.hsi.keyitem614) AS t0_4) AS t12 
+			ON t1.itemnum = t12.itemnum 
+	WHERE     
+		(t0.itemtypenum = 252) 
+		AND (t1.status + 0 = 0) 
+		AND (t3.entrytime  between @startdate and  @enddate)
+)
+INSERT INTO @results 
+select 
+	256 as MeasureID
+	,sum([Within Due Date (&lt;= 7 Days)]) as NumeratorValue
+	,count(*) as DenominatorValue
+	,'Service Rep' as [AttributeName1]	--name of field to display (e.g. Member Name)
+	,'72' as [AttributeSourceInfo1]	--use the code reference from MDS
+	,[CM: Service Rep] as [AttributeValue1] 	--actual vaule of attribute (e.g. "John Dough")
+	
+	,'Entry DateTime' as [AttributeName2]	--name of field to display (e.g. Member Name)
+	,'73' as [AttributeSourceInfo2]	--use the code reference from MDS
+	,convert(varchar(255),EntryTime,121) as [AttributeValue2] 	--actual vaule of attribute (e.g. "John Dough")
+
+	,'Closed DateTime' as [AttributeName3]	--name of field to display (e.g. Member Name)
+	,'74' as [AttributeSourceInfo3]	--use the code reference from MDS
+	,convert(varchar(255),ClosedTime,121) as [AttributeValue3] 	--actual vaule of attribute (e.g. "John Dough")
+
+	,'Days to Complete' as [AttributeName4]	--name of field to display (e.g. Member Name)
+	,'0' as [AttributeSourceInfo4]	--use the code reference from MDS
+	,[Days to complete] as [AttributeValue4] 	--actual vaule of attribute (e.g. "John Dough")
+
+
+	
+	,@startdate as [PeriodDateStart]
+	,@enddate as [PeriodDateEnd]
+	,0 as Deleted
+	,null as Comments
+from CM3
+group by [CM: Service Rep],EntryTime,ClosedTime,[Days to complete]
+
+
+select * from @results</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceServer]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceServer]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeratorValue]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NumeratorValue]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumeratorValue]"
+                      name="NumeratorValue"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[DenominatorValue]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DenominatorValue]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[DenominatorValue]"
+                      name="DenominatorValue"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PeriodDateStart]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateStart]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PeriodDateStart]"
+                      name="PeriodDateStart"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateEnd]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]"
+                      name="PeriodDateEnd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Deleted]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Deleted]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Deleted]"
+                      name="Deleted"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Comments]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Comments]"
+                      name="Comments"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName1]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeName1]"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName1]"
+                      name="AttributeName1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo1]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeSourceInfo1]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo1]"
+                      name="AttributeSourceInfo1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue1]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeValue1]"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue1]"
+                      name="AttributeValue1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName2]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeName2]"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName2]"
+                      name="AttributeName2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo2]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeSourceInfo2]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo2]"
+                      name="AttributeSourceInfo2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue2]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeValue2]"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue2]"
+                      name="AttributeValue2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName3]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeName3]"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName3]"
+                      name="AttributeName3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo3]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeSourceInfo3]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo3]"
+                      name="AttributeSourceInfo3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue3]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeValue3]"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue3]"
+                      name="AttributeValue3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName4]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeName4]"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeName4]"
+                      name="AttributeName4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo4]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeSourceInfo4]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeSourceInfo4]"
+                      name="AttributeSourceInfo4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue4]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeValue4]"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[AttributeValue4]"
+                      name="AttributeValue4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Measure_Definition_Code]"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]"
+                      name="Measure_Definition_Code"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NumeratorValue]"
+                      dataType="numeric"
+                      name="NumeratorValue"
+                      precision="18"
+                      scale="5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DenominatorValue]"
+                      dataType="numeric"
+                      name="DenominatorValue"
+                      precision="18"
+                      scale="5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateStart]"
+                      dataType="dbTimeStamp"
+                      name="PeriodDateStart" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateEnd]"
+                      dataType="dbTimeStamp"
+                      name="PeriodDateEnd" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Deleted]"
+                      dataType="ui1"
+                      name="Deleted" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                      codePage="1252"
+                      dataType="text"
+                      name="Comments" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeName1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName1" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeSourceInfo1]"
+                      dataType="i8"
+                      name="AttributeSourceInfo1" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeValue1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue1" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeName2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName2" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeSourceInfo2]"
+                      dataType="i8"
+                      name="AttributeSourceInfo2" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeValue2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue2" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeName3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName3" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeSourceInfo3]"
+                      dataType="i8"
+                      name="AttributeSourceInfo3" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeValue3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue3" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeName4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeName4" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeSourceInfo4]"
+                      dataType="i8"
+                      name="AttributeSourceInfo4" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AttributeValue4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="AttributeValue4" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Measure_Definition_Code]"
+                      dataType="i8"
+                      name="Measure_Definition_Code" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Measure_Definition_Code]"
+                      dataType="i8"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Measure_Definition_Code]"
+                      name="Measure_Definition_Code" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NumeratorValue]"
+                      dataType="numeric"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NumeratorValue]"
+                      name="NumeratorValue"
+                      precision="18"
+                      scale="5" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DenominatorValue]"
+                      dataType="numeric"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DenominatorValue]"
+                      name="DenominatorValue"
+                      precision="18"
+                      scale="5" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeName1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeName1]"
+                      name="AttributeName1" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeSourceInfo1]"
+                      dataType="i8"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeSourceInfo1]"
+                      name="AttributeSourceInfo1" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeValue1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeValue1]"
+                      name="AttributeValue1" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeName2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeName2]"
+                      name="AttributeName2" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeSourceInfo2]"
+                      dataType="i8"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeSourceInfo2]"
+                      name="AttributeSourceInfo2" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeValue2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeValue2]"
+                      name="AttributeValue2" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeName3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeName3]"
+                      name="AttributeName3" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeSourceInfo3]"
+                      dataType="i8"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeSourceInfo3]"
+                      name="AttributeSourceInfo3" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeValue3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeValue3]"
+                      name="AttributeValue3" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeName4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeName4]"
+                      name="AttributeName4" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeSourceInfo4]"
+                      dataType="i8"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeSourceInfo4]"
+                      name="AttributeSourceInfo4" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeValue4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AttributeValue4]"
+                      name="AttributeValue4" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PeriodDateStart]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PeriodDateStart]"
+                      name="PeriodDateStart" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PeriodDateEnd]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PeriodDateEnd]"
+                      name="PeriodDateEnd" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Deleted]"
+                      dataType="ui1"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Deleted]"
+                      name="Deleted" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                      codePage="1252"
+                      dataType="text"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                      name="Comments" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Insert Measure and Measure Detail Data.Paths[Aggregate Output 1]"
+              endId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Inputs[Derived Column Input]"
+              name="Aggregate Output 1"
+              startId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Outputs[Aggregate Output 1]" />
+            <path
+              refId="Package\Insert Measure and Measure Detail Data.Paths[Derived Column Output1]"
+              endId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Insert Measure and Measure Detail Data.Paths[Derived Column Output]"
+              endId="Package\Insert Measure and Measure Detail Data\Derive ResultValue.Inputs[Derived Column Input]"
+              name="Derived Column Output"
+              startId="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Insert Measure and Measure Detail Data.Paths[Multicast Output 1]"
+              endId="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL.Inputs[OLE DB Destination Input]"
+              name="Multicast Output 1"
+              startId="Package\Insert Measure and Measure Detail Data\Multicast.Outputs[Multicast Output 1]" />
+            <path
+              refId="Package\Insert Measure and Measure Detail Data.Paths[Multicast Output 3]"
+              endId="Package\Insert Measure and Measure Detail Data\Agregates (Sum).Inputs[Aggregate Input 1]"
+              name="Multicast Output 3"
+              startId="Package\Insert Measure and Measure Detail Data\Multicast.Outputs[Multicast Output 3]" />
+            <path
+              refId="Package\Insert Measure and Measure Detail Data.Paths[OLE DB Source Output]"
+              endId="Package\Insert Measure and Measure Detail Data\Multicast.Inputs[Multicast Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\Insert Measure and Measure Detail Data\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageVariables>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{63D8DAF2-FB6D-4814-9722-A572320789D9}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{0EDFEC55-D6E5-4449-ACFB-769BB454855D}">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;TaskHost xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:DtsDataFlowDiagram&gt;&lt;dwd:BoundingTop&gt;3003&lt;/dwd:BoundingTop&gt;&lt;dwd:Layout&gt;&lt;dds&gt;&lt;diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="Microsoft.DataWarehouse.Layout.GraphLayout110" defaultlineroute="Microsoft.DataWarehouse.Layout.GraphLayout110" version="7" nextobject="96" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1000" scrolltop="2003" gridx="150" gridy="150" marginx="1000" marginy="1000" zoom="100" x="19711" y="21934" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="1" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="0" backpictureclsid="{00000000-0000-0000-0000-000000000000}"&gt;&lt;font&gt;&lt;ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" /&gt;&lt;/font&gt;&lt;mouseicon&gt;&lt;ddsxmlobjectstreamwrapper binary="6c74000000000000" /&gt;&lt;/mouseicon&gt;&lt;/diagram&gt;&lt;layoutmanager&gt;&lt;ddsxmlobj /&gt;&lt;/layoutmanager&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="OLE DB Source" left="2209" top="3003" logicalid="14" controlid="1" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data\OLE DB Source" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="Creates copies of a dataset." left="8551" top="9808" logicalid="15" controlid="2" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data\Multicast" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="OLE DB Destination" left="14610" top="14413" logicalid="16" controlid="3" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT_DETAIL" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="Aggregates and groups values in a dataset." left="5270" top="13750" logicalid="17" controlid="4" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data\Agregates (Sum)" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="OLE DB Destination" left="5244" top="21530" logicalid="18" controlid="5" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data\EM_MEASURE_RESULT" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="Updates column values using expressions" left="5270" top="16238" logicalid="19" controlid="6" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data\If Denominator is Null then use Value of 1" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="Updates column values using expressions" left="5243" top="18746" logicalid="20" controlid="7" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data\Derive ResultValue" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="9951" top="10573" logicalid="21" controlid="8" masterid="0" hint1="0" hint2="0" width="6858" height="4340" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="32768" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" /&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data.Paths[Multicast Output 1]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector sourceid="2" destid="3" sourceattachpoint="7" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="10350" y="10972" /&gt;&lt;point x="10350" y="12692" /&gt;&lt;point x="16409" y="12692" /&gt;&lt;point x="16409" y="14413" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="6670" top="14515" logicalid="22" controlid="9" masterid="0" hint1="0" hint2="0" width="799" height="2223" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="32768" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" /&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data.Paths[Aggregate Output 1]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector sourceid="4" destid="6" sourceattachpoint="7" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="7069" y="14914" /&gt;&lt;point x="7069" y="16238" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="6643" top="17003" logicalid="23" controlid="10" masterid="0" hint1="0" hint2="0" width="826" height="2243" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="32768" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" /&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data.Paths[Derived Column Output]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector sourceid="6" destid="7" sourceattachpoint="7" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="7069" y="17402" /&gt;&lt;point x="7069" y="18074" /&gt;&lt;point x="7042" y="18074" /&gt;&lt;point x="7042" y="18746" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="6643" top="19511" logicalid="24" controlid="11" masterid="0" hint1="0" hint2="0" width="800" height="2519" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="32768" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" /&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data.Paths[Derived Column Output1]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector sourceid="7" destid="5" sourceattachpoint="7" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="7042" y="19910" /&gt;&lt;point x="7042" y="20720" /&gt;&lt;point x="7043" y="20720" /&gt;&lt;point x="7043" y="21530" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="6670" top="10573" logicalid="25" controlid="12" masterid="0" hint1="0" hint2="0" width="3530" height="3677" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="32768" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" /&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data.Paths[Multicast Output 3]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector sourceid="2" destid="4" sourceattachpoint="5" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="9800" y="10972" /&gt;&lt;point x="9800" y="12361" /&gt;&lt;point x="7069" y="12361" /&gt;&lt;point x="7069" y="13750" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;ddscontrol controlprogid="MSDDS.Polyline" left="3609" top="3768" logicalid="26" controlid="13" masterid="0" hint1="0" hint2="0" width="7141" height="6540" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobj&gt;&lt;polyline endtypedst="3" endtypesrc="1" usercolor="32768" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" /&gt;&lt;/ddsxmlobj&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data.Paths[OLE DB Source Output]" vartype="8" /&gt;&lt;property name="Virtual" value="0" vartype="11" /&gt;&lt;property name="VisibleAP" value="0" vartype="3" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;connector sourceid="1" destid="2" sourceattachpoint="7" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="2" relatedid="0" virtual="0"&gt;&lt;point x="4008" y="4167" /&gt;&lt;point x="4008" y="6987" /&gt;&lt;point x="10350" y="6987" /&gt;&lt;point x="10350" y="9808" /&gt;&lt;/connector&gt;&lt;/ddscontrol&gt;&lt;/dds&gt;&lt;/dwd:Layout&gt;&lt;dwd:PersistedViewPortLeft&gt;-1000&lt;/dwd:PersistedViewPortLeft&gt;&lt;dwd:PersistedViewPortTop&gt;2003&lt;/dwd:PersistedViewPortTop&gt;&lt;/dwd:DtsDataFlowDiagram&gt;&lt;dwd:DtsComponentDesignerPropertiesList&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;396	TableInfoObjectType&lt;/dwd:key&gt;&lt;dwd:value xsi:type="xsd:string"&gt;Table&lt;/dwd:value&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;1	DataSourceViewID&lt;/dwd:key&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;396	DataSourceViewID&lt;/dwd:key&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;510	TableInfoObjectType&lt;/dwd:key&gt;&lt;dwd:value xsi:type="xsd:string"&gt;Table&lt;/dwd:value&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:DtsComponentDesignTimeProperty&gt;&lt;dwd:key xsi:type="xsd:string"&gt;510	DataSourceViewID&lt;/dwd:key&gt;&lt;/dwd:DtsComponentDesignTimeProperty&gt;&lt;/dwd:DtsComponentDesignerPropertiesList&gt;&lt;/TaskHost&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{03A4CBAB-7562-4EFB-9FDC-DAF1242992CC}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{0EDFEC55-D6E5-4449-ACFB-769BB454855D}-1029">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;PipelinePath xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:SourceName&gt;OLE DB Source Output&lt;/dwd:SourceName&gt;&lt;dwd:DestinationName&gt;Multicast Input 1&lt;/dwd:DestinationName&gt;&lt;/PipelinePath&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{8EACC2E6-1C16-4F84-81EB-3011A54A2CD8}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{0EDFEC55-D6E5-4449-ACFB-769BB454855D}-413">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;PipelinePath xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:SourceName&gt;Multicast Output 1&lt;/dwd:SourceName&gt;&lt;dwd:DestinationName&gt;OLE DB Destination Input&lt;/dwd:DestinationName&gt;&lt;/PipelinePath&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{B00D4670-0F96-473A-85CE-58D4A83D7946}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{0EDFEC55-D6E5-4449-ACFB-769BB454855D}-633">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;PipelinePath xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:SourceName&gt;Aggregate Output 1&lt;/dwd:SourceName&gt;&lt;dwd:DestinationName&gt;Derived Column Input&lt;/dwd:DestinationName&gt;&lt;/PipelinePath&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{AAAA4747-6810-45EE-9035-30A7C5E130ED}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{0EDFEC55-D6E5-4449-ACFB-769BB454855D}-976">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;PipelinePath xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:SourceName&gt;Derived Column Output&lt;/dwd:SourceName&gt;&lt;dwd:DestinationName&gt;Derived Column Input&lt;/dwd:DestinationName&gt;&lt;/PipelinePath&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{8DB4FA22-A5A1-496B-A394-8C06D1D900FD}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{0EDFEC55-D6E5-4449-ACFB-769BB454855D}-989">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;PipelinePath xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:SourceName&gt;Derived Column Output&lt;/dwd:SourceName&gt;&lt;dwd:DestinationName&gt;OLE DB Destination Input&lt;/dwd:DestinationName&gt;&lt;/PipelinePath&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{424D34AC-88E7-4BA4-B254-15A9089C2C67}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="{0EDFEC55-D6E5-4449-ACFB-769BB454855D}-991">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;PipelinePath xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:SourceName&gt;Multicast Output 3&lt;/dwd:SourceName&gt;&lt;dwd:DestinationName&gt;Aggregate Input 1&lt;/dwd:DestinationName&gt;&lt;/PipelinePath&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{BE370C42-55D3-4A76-BC60-89F4F3147035}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="package-diagram">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;Package xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:DtsControlFlowDiagram&gt;&lt;dwd:BoundingTop&gt;1000&lt;/dwd:BoundingTop&gt;&lt;dwd:Layout&gt;&lt;dds&gt;&lt;diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="Microsoft.DataWarehouse.Layout.GraphLayout110" defaultlineroute="Microsoft.DataWarehouse.Layout.GraphLayout110" version="7" nextobject="5" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="0" scrolltop="0" gridx="150" gridy="150" marginx="1000" marginy="1000" zoom="100" x="28258" y="22860" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="1" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}"&gt;&lt;font&gt;&lt;ddsxmlobjectstreamwrapper binary="01010000900180380100065461686f6d61" /&gt;&lt;/font&gt;&lt;mouseicon&gt;&lt;ddsxmlobjectstreamwrapper binary="6c74000000000000" /&gt;&lt;/mouseicon&gt;&lt;/diagram&gt;&lt;layoutmanager&gt;&lt;ddsxmlobj /&gt;&lt;/layoutmanager&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="Data Flow Task" left="0" top="1000" logicalid="2" controlid="1" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;/dds&gt;&lt;/dwd:Layout&gt;&lt;/dwd:DtsControlFlowDiagram&gt;&lt;/Package&gt;</DTS:Property>
+    </DTS:PackageVariable>
+    <DTS:PackageVariable
+      DTS:CreationName=""
+      DTS:DTSID="{CF9E4F67-55D0-406C-8E41-C7A73DCCAADF}"
+      DTS:Namespace="dts-designer-1.0"
+      DTS:ObjectName="package-diagram">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="PackageVariableValue">&lt;Package xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0"&gt;&lt;dwd:DtsControlFlowDiagram&gt;&lt;dwd:BoundingTop&gt;1000&lt;/dwd:BoundingTop&gt;&lt;dwd:Layout&gt;&lt;dds&gt;&lt;diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="Microsoft.DataWarehouse.Layout.GraphLayout110" defaultlineroute="Microsoft.DataWarehouse.Layout.GraphLayout110" version="7" nextobject="5" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="0" scrolltop="0" gridx="150" gridy="150" marginx="1000" marginy="1000" zoom="100" x="28258" y="22860" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="1" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}"&gt;&lt;font&gt;&lt;ddsxmlobjectstreamwrapper binary="01010000900180380100065461686f6d61" /&gt;&lt;/font&gt;&lt;mouseicon&gt;&lt;ddsxmlobjectstreamwrapper binary="6c74000000000000" /&gt;&lt;/mouseicon&gt;&lt;/diagram&gt;&lt;layoutmanager&gt;&lt;ddsxmlobj /&gt;&lt;/layoutmanager&gt;&lt;ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="Data Flow Task" left="0" top="1000" logicalid="2" controlid="1" masterid="0" hint1="0" hint2="0" width="3598" height="1164" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0"&gt;&lt;control&gt;&lt;ddsxmlobjectstreaminitwrapper binary="000800000e0e00008c040000" /&gt;&lt;/control&gt;&lt;layoutobject&gt;&lt;ddsxmlobj&gt;&lt;property name="LogicalObject" value="Package\Insert Measure and Measure Detail Data" vartype="8" /&gt;&lt;property name="ShowConnectorSource" value="0" vartype="2" /&gt;&lt;/ddsxmlobj&gt;&lt;/layoutobject&gt;&lt;shape groupshapeid="0" groupnode="0" /&gt;&lt;/ddscontrol&gt;&lt;/dds&gt;&lt;/dwd:Layout&gt;&lt;/dwd:DtsControlFlowDiagram&gt;&lt;/Package&gt;</DTS:Property>
+    </DTS:PackageVariable>
+  </DTS:PackageVariables>
+</DTS:Executable>

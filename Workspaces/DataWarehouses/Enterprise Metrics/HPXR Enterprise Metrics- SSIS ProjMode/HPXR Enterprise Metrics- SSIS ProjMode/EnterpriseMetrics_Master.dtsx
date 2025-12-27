@@ -1,0 +1,424 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/15/2015 3:43:38 PM"
+  DTS:CreationName="SSIS.Package.3"
+  DTS:CreatorComputerName="BND-IT-DSK1004"
+  DTS:CreatorName="PACIFICSOURCE\e1004"
+  DTS:DTSID="{F74646A2-62A4-4546-B06C-F47C80A81CD1}"
+  DTS:ExecutableType="SSIS.Package.3"
+  DTS:LastModifiedProductVersion="14.0.3006.16"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="EnterpriseMetrics_Master"
+  DTS:PackageType="5"
+  DTS:VersionBuild="32"
+  DTS:VersionGUID="{1C1D044E-0459-46A1-8F5F-F8A8905621AD}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">6</DTS:Property>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{C7427536-A3BB-4AD0-9F82-B448409C52FE}"
+      DTS:ObjectName="destServer">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">dwqa</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{B0B7D16B-2BB2-44F9-8AC5-C8642C2BAD8B}"
+      DTS:ObjectName="sourceServerCasetrakker">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">dynamodvdb</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{A16EB3CF-4805-40E1-A8A2-88B24EA64CE9}"
+      DTS:ObjectName="sourceServerEAM">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-sqleam1</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{5411CB37-689A-4045-99C6-E57329A618BE}"
+      DTS:ObjectName="sourceServerEPay">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">dwqa</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{6D0FB9CD-F027-4697-B8C7-BDAEA6BD8A3A}"
+      DTS:ObjectName="sourceServerOnBaseInterface">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-webdbdv</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{013EA95D-EA22-40A5-AB62-0D3B10DDC880}"
+      DTS:ObjectName="sourceServerReportAux">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">dwqa</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{5E9B04F1-BFA3-45CC-81EE-27684833A7E6}"
+      DTS:ObjectName="sourceServerShoreTel">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-sqldw01</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{08A67249-7A9D-41ED-A625-C9F47DD0838C}"
+      DTS:ObjectName="Span_Month">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">Month</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{E1C8FF84-5F08-40BA-BC45-05543BB065E6}"
+      DTS:ObjectName="Span_Week">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">Week</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{13EFC247-4F6E-4904-8635-6AE38ED4E35F}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="DATEPART(&quot;DD&quot;,GETDATE())"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DayOfMonth">
+      <DTS:VariableValue
+        DTS:DataType="3">24</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{66673002-F693-4D0F-87AE-4A9A249DF6F3}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="DATEPART(&quot;DW&quot;, GETDATE())"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DayOfWeek">
+      <DTS:VariableValue
+        DTS:DataType="3">4</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Dummy Sequence"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{E61C6DA5-9F78-4857-A00C-9C21B0D95E78}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dummy Sequence">
+      <DTS:Variables />
+      <DTS:Executables />
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EnterpriseMetrics_Daily"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{0FC17680-DFF5-4A13-B4FB-6D10D4BF3C2F}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EnterpriseMetrics_Daily"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>EnterpriseMetrics_Daily.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerCasetrakker</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerCasetrakker</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerEAM</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerEAM</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerOnBaseInterface</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerOnBaseInterface</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerReportAux</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerEPay</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerEPay</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EnterpriseMetrics_Monthly_1"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{8E49AADD-0B69-4BC7-815D-C70960AD60A8}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EnterpriseMetrics_Monthly_1"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>EnterpriseMetrics_Monthly_1.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerCasetrakker</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerCasetrakker</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerOnBaseInterface</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerOnBaseInterface</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerReportAux</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>Span</ParameterName>
+            <BindedVariableOrParameterName>$Package::Span_Month</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerShoreTel</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerShoreTel</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EnterpriseMetrics_Weekly_Monday"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{2DFB7980-3FE0-41DB-ACFC-DFE484766805}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EnterpriseMetrics_Weekly_Monday"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>EnterpriseMetrics_Weekly_Monday.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerReportAux</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>Span</ParameterName>
+            <BindedVariableOrParameterName>$Package::Span_Week</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServerShoreTel</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerShoreTel</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{CD18CDDE-61CE-4D91-8D72-E7AFFBD69E98}"
+      DTS:EvalOp="1"
+      DTS:Expression="@[User::DayOfMonth]  == 1"
+      DTS:From="Package\Dummy Sequence"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\EnterpriseMetrics_Monthly_1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4FBD26FC-BA9D-4DA8-8887-8FC047FBA63C}"
+      DTS:From="Package\Dummy Sequence"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\EnterpriseMetrics_Daily" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{B6078693-7FB1-433F-B337-D6D9161E3288}"
+      DTS:EvalOp="1"
+      DTS:Expression="@[User::DayOfWeek] == 2"
+      DTS:From="Package\Dummy Sequence"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\EnterpriseMetrics_Weekly_Monday" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql11">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="205,55"
+          Size="205,98"
+          Id="Package\Dummy Sequence"
+          TopLeft="304,72" />
+        <NodeLayout
+          Size="190,42"
+          Id="Package\EnterpriseMetrics_Daily"
+          TopLeft="52,307" />
+        <NodeLayout
+          Size="216,42"
+          Id="Package\EnterpriseMetrics_Monthly_1"
+          TopLeft="533,305" />
+        <NodeLayout
+          Size="243,42"
+          Id="Package\EnterpriseMetrics_Weekly_Monday"
+          TopLeft="273,323" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="455.75,170">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="185.25,135"
+              Start="0,0"
+              End="185.25,127.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.1556982343499" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,42.1556982343499"
+                    Point2="0,46.1556982343499"
+                    Point3="4,46.1556982343499" />
+                  <mssgle:LineSegment
+                    End="181.25,46.1556982343499" />
+                  <mssgle:CubicBezierSegment
+                    Point1="181.25,46.1556982343499"
+                    Point2="185.25,46.1556982343499"
+                    Point3="185.25,50.1556982343499" />
+                  <mssgle:LineSegment
+                    End="185.25,127.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="84.625,51.1556982343499,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="357.25,170">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-210.25,137"
+              Start="0,0"
+              End="-210.25,129.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.8394863563403" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,42.8394863563403"
+                    Point2="0,46.8394863563403"
+                    Point3="-4,46.8394863563403" />
+                  <mssgle:LineSegment
+                    End="-206.25,46.8394863563403" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-206.25,46.8394863563403"
+                    Point2="-210.25,46.8394863563403"
+                    Point3="-210.25,50.8394863563403" />
+                  <mssgle:LineSegment
+                    End="-210.25,129.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="406.5,170">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-12,153"
+              Start="0,0"
+              End="-12,145.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,72.5"
+                    Point2="0,76.5"
+                    Point3="-4,76.5" />
+                  <mssgle:LineSegment
+                    End="-8,76.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-8,76.5"
+                    Point2="-12,76.5"
+                    Point3="-12,80.5" />
+                  <mssgle:LineSegment
+                    End="-12,145.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-14,81.5,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

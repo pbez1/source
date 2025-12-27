@@ -1,0 +1,31 @@
+use HPXR
+
+
+UPDATE HIOS_DIM
+set 
+	EXCHANGE_ID = ''
+	,EXCHANGE_NAME = ''
+	,CHANNEL_ID = ''
+	,CHANNEL_NAME = ''
+	,HIOS_PLAN_ID = ''
+	,HIOS_PLAN_NAME = ''
+	,NETWORK_ID = ''
+	,NETWORK_NAME = ''
+	,METAL_CD = ''
+	,METAL_DESC = ''
+	,PLAN_TYPE_CD = ''
+	,PLAN_TYPE_DESC = ''
+	,IN_OUT_EXCH_CD = ''
+	,IN_OUT_EXCH_DESC = ''
+	,SPONSOR_TYPE_CD = ''
+	,SPONSOR_TYPE_DESC = ''
+	,PROD_ID = ''
+where HIOS_KEY = '0'
+
+UPDATE PRODUCT_DIM
+set 
+	PROD_ID = ''
+	,PROD_DESC = ''
+	,PROD_CAT_CD = ''
+	,PROD_CAT_DESC = ''
+where PROD_KEY = 0

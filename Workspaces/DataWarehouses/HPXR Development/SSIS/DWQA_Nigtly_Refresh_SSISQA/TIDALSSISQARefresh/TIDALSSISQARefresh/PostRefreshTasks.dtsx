@@ -1,0 +1,206 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/27/2020 2:00:49 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SPF-IT-DEV0971"
+  DTS:CreatorName="PACIFICSOURCE\dba05"
+  DTS:DTSID="{0E42C870-7558-4C72-A7FA-3FCD6D8F60C6}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.0900.30"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="PostRefreshTasks"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{28FEAA08-98B4-4FC7-A16F-3560B1B2D86D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DWQA.admin]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5BCA8377-5B33-4A86-A1CE-C8E2BDAE40E2}"
+      DTS:ObjectName="DWQA.admin">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DWQA;Initial Catalog=admin;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DWQA.FACETS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{74D05DB2-37E9-4BD9-9269-FC2C303D1E89}"
+      DTS:ObjectName="DWQA.FACETS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DWQA;Initial Catalog=FACETS;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DWQA.master]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{CE5C50FB-4205-44C6-A004-103E28A46A65}"
+      DTS:ObjectName="DWQA.master">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DWQA;Initial Catalog=master;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Build Custom Facets Indexes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B27B8557-3B85-4ACF-ADB8-A3494AA215B7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Build Custom Facets Indexes"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{74D05DB2-37E9-4BD9-9269-FC2C303D1E89}"
+          SQLTask:SqlStatementSource="USE FACETS&#xA;GO&#xA;&#xA;CREATE INDEX missing_index_12196_12195 ON [FACETS].[dbo].[CMC_CLCL_CLAIM] ([CLCL_MICRO_ID])&#xA;&#xA;CREATE INDEX missing_index_12159_12158 ON [FACETS].[dbo].[CMC_CLCL_CLAIM] ([CLCL_ID_CRTE_FROM])&#xA;&#xA;CREATE INDEX missing_index_12163_12162 ON [FACETS].[dbo].[CMC_CLCL_CLAIM] ([CLCL_ID_ADJ_TO])&#xA;&#xA;CREATE INDEX missing_index_14483_14482 ON [FACETS].[dbo].[CMC_CLCL_CLAIM] ([PRPR_ID]) INCLUDE ([CLCL_ID], [CLCL_TOT_PAYABLE], CLCL_TOT_CHG)&#xA;&#xA;CREATE INDEX missing_index_12161_12160 ON [FACETS].[dbo].[CMC_CLCL_CLAIM] ([CLCL_ID_ADJ_FROM])&#xA;&#xA;CREATE INDEX missing_index_11986_11985 ON [FACETS].[dbo].[CMC_CDML_CL_LINE] ([IPCD_ID])&#xA;&#xA;CREATE INDEX missing_index_14701_14700 ON [FACETS].[dbo].[CDS_COSS_SUMM_STMT] ([COSS_SORT_TYPE]) INCLUDE ([SYIN_INST], [LOBD_ID_COMM], [COCE_ID_PAYEE])&#xA;&#xA;CREATE INDEX missing_index_12141_12140 ON [FACETS].[dbo].[CMC_BPID_INDIC] ([BPID_TYPE], [CKPY_PAYEE_TYPE]) &#xA;INCLUDE ([SYIN_INST], [BPID_STOCK_ID], [BPID_SEQ_NO], [CKPY_REF_ID], [CLCL_ID], [CKPY_PAY_DT])&#xA;&#xA;CREATE INDEX missing_index_12079_12078 ON [FACETS].[dbo].[CDS_CODE_COCE_DET] ([COSC_ID]) &#xA;INCLUDE ([CODE_SOURCE_DTM])&#xA;&#xA;CREATE NONCLUSTERED INDEX [IX_BLBL_DUE_DT] ON [FACETS].[dbo].[CMC_BLSB_SB_DETAIL] ([BLBL_DUE_DT])&#xA;INCLUDE ([BLEI_CK],[CSPI_ID],[PDPD_ID],[BLSB_COV_FROM_DT],[SBSB_CK],[BLSB_COV_THRU_DT],[SGSG_CK],[BLSB_DISP_CD],[BLSB_RESOLVE_IND] ,[BLSB_INVOICE_DTM],[BLSB_LVS_SB],[BLSB_LVS_DEP],[BLSB_PREM_SB],[BLSB_PREM_DEP],[CSCS_ID])&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Create Facets Unifying Views"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{614EAE9F-4272-45DC-8A0A-B96A09ACE68B}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create Facets Unifying Views"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5BCA8377-5B33-4A86-A1CE-C8E2BDAE40E2}"
+          SQLTask:SqlStatementSource="USE [admin]&#xA;GO&#xA;&#xA;EXEC dbo.sp_CreateFacetsUnifyingViews;&#xA;&#xA;EXEC dbo.sp_CopyFacetsArchivedDataToFacetsLive @TestDataIntegrity = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Shrink Logs"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{E83538AD-55A7-4F1F-B602-BA67C32E2A14}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Shrink Logs"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CE5C50FB-4205-44C6-A004-103E28A46A65}"
+          SQLTask:SqlStatementSource="USE master&#xA;GO&#xA;&#xA;ALTER DATABASE ClaimsTracking&#xA;&#x9;SET RECOVERY SIMPLE&#xA;GO&#xA;&#xA;&#xA;Use ClaimsTracking&#xA;GO&#xA;&#xA;DBCC SHRINKFILE ('ClaimsTracking_Log' ,truncateonly)&#xA;GO&#xA;&#xA;ALTER DATABASE EE_STAGING&#xA;&#x9;SET RECOVERY SIMPLE&#xA;GO&#xA;&#xA;Use EE_STAGING&#xA;GO&#xA;DBCC SHRINKFILE ('EE_STAGING_log' ,truncateonly)&#xA;GO&#xA;&#xA;ALTER DATABASE FACETS&#xA;&#x9;SET RECOVERY SIMPLE&#xA;GO&#xA;&#xA;Use FACETS&#xA;GO&#xA;DBCC SHRINKFILE ('FACETSTZG_Log' ,truncateonly)&#xA;GO&#xA;&#xA;&#xA;ALTER DATABASE FACETSar&#xA;&#x9;SET RECOVERY SIMPLE&#xA;GO&#xA;&#xA;Use FACETSar&#xA;GO&#xA;DBCC SHRINKFILE ('FACETSar_log' ,truncateonly)&#xA;GO&#xA;&#xA;ALTER DATABASE FACETSxc&#xA;&#x9;SET RECOVERY SIMPLE&#xA;GO&#xA;&#xA;Use FACETSxc&#xA;GO&#xA;DBCC SHRINKFILE ('FACETSxc_Log' ,truncateonly)&#xA;GO&#xA;&#xA;ALTER DATABASE HUM&#xA;&#x9;SET RECOVERY SIMPLE&#xA;GO&#xA;&#xA;Use HUM&#xA;GO&#xA;DBCC SHRINKFILE ('HUM_Log' ,truncateonly)&#xA;GO&#xA;&#xA;ALTER DATABASE HWTransaction&#xA;&#x9;SET RECOVERY SIMPLE&#xA;GO&#xA;&#xA;Use HWTransaction&#xA;GO&#xA;DBCC SHRINKFILE ('HWTransaction_Log' ,truncateonly)&#xA;GO&#xA;&#xA;ALTER DATABASE PSE&#xA;&#x9;SET RECOVERY SIMPLE&#xA;GO&#xA;&#xA;Use PSE&#xA;GO&#xA;DBCC SHRINKFILE ('PSE_Log' ,truncateonly)&#xA;GO&#xA;&#xA;ALTER DATABASE XMSDB&#xA;&#x9;SET RECOVERY SIMPLE&#xA;GO&#xA;&#xA;Use XMSDB&#xA;GO&#xA;DBCC SHRINKFILE ('XMSDB_log' ,truncateonly)&#xA;GO" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{7558A8AB-34A7-4D97-942E-F5A2028CD87C}"
+      DTS:From="Package\Build Custom Facets Indexes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Shrink Logs" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{7015F765-4C5C-4D54-86A6-72F01F35158F}"
+      DTS:From="Package\Shrink Logs"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Create Facets Unifying Views" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="214.666666666667,42.6666666666667"
+          Id="Package\Build Custom Facets Indexes"
+          TopLeft="36.6666661202908,40.2999992793798" />
+        <NodeLayout
+          Size="134,42.6666666666667"
+          Id="Package\Shrink Logs"
+          TopLeft="76.6666655242443,171.599996931553" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="143.833332488934,82.9666659460465">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,88.6333309855065"
+              Start="0,0"
+              End="0,81.1333309855065">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,81.1333309855065" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="216,42.6666666666667"
+          Id="Package\Create Facets Unifying Views"
+          TopLeft="40.4166660644115,296.83332802554" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="146.041665794328,214.26666359822">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,82.5666644273202"
+              Start="0,0"
+              End="0,75.0666644273202">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,75.0666644273202" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="These Steps replace Steps 6,7, and 8 in the DWQA Tidal Refresh Job"
+          ParentId="Package"
+          Size="362.666666666667,60"
+          Id="58981903-75e6-4128-8d28-2005f4a5e39d"
+          TopLeft="280.416662488133,114.833331279953">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,3642 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CheckpointFileName="\\gruyere\is\DBA\Aspen_Refresh\spf-sv-biqadb1\TIDAL_Refresh_FullRestore_Step1.xml"
+  DTS:CheckpointUsage="1"
+  DTS:CreationDate="3/14/2012 3:52:00 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ASPENQA2"
+  DTS:CreatorName="PACIFICSOURCE\DBA03"
+  DTS:DTSID="{91B81009-E223-4611-82AC-E7B0E0CFA9A5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3002.106"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="TIDAL_Refresh_Encrypted_FullRestore_Step1"
+  DTS:PackageType="5"
+  DTS:SaveCheckpoints="True"
+  DTS:VersionBuild="188"
+  DTS:VersionGUID="{669EF5BD-F674-4417-91F1-4BFEEAD06F20}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[biqadb1.admin]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{00AB4F3A-85E2-47B3-A970-CFB356A875B7}"
+      DTS:ObjectName="biqadb1.admin">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=spf-sv-biqadb1;Initial Catalog=admin;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-TIDAL_Refresh_FullRestore_Step1-{00AB4F3A-85E2-47B3-A970-CFB356A875B7}spf-sv-biqadb1.admin;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[biqadb1.master]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+      DTS:ObjectName="biqadb1.master">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=spf-sv-biqadb1;Initial Catalog=master;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-TIDAL_Refresh_FullRestore_Step1-{AA16724B-E44C-49F1-8F7E-1A470B6F505D}spf-sv-biqadb1.master;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[biqadb1.msdb]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F3969861-F7D0-4289-8112-E7DF730F374F}"
+      DTS:ObjectName="biqadb1.msdb">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=spf-sv-biqadb1;Initial Catalog=msdb;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-TIDAL_Refresh_FullRestore_Step1-{F3969861-F7D0-4289-8112-E7DF730F374F}spf-sv-biqadb1.msdb;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PINEQA2.admin]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{3D2A496D-E2DC-4D94-988D-5A151287895F}"
+      DTS:ObjectName="PINEQA2.admin">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=PINEQA2;Initial Catalog=admin;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PINEQA2.master]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B62C97F8-B398-4B18-AF9E-2CB4C46D3CDF}"
+      DTS:ObjectName="PINEQA2.master">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=PINEQA2;Initial Catalog=master;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PINEQA2.msdb]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{2F065A5B-3E00-4CAF-8CA3-D11B58817B4B}"
+      DTS:ObjectName="PINEQA2.msdb">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=PINEQA2;Initial Catalog=msdb;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[spf-sv-webdbqa.admin]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{38E7C79A-9667-4FF7-8DBD-3F6029B68E6B}"
+      DTS:ObjectName="spf-sv-webdbqa.admin">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=spf-sv-webdbqa;Initial Catalog=admin;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-TIDAL_Refresh_FullRestore_Step1-{38E7C79A-9667-4FF7-8DBD-3F6029B68E6B}spf-sv-webdbqa.admin;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[TIDAL_Refresh_FullRestore_Step1]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{B832CAF8-5419-4A6A-91DB-73206CCD7842}"
+      DTS:ObjectName="TIDAL_Refresh_FullRestore_Step1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="\\gruyere\is\DBA\Aspen_Refresh\spf-sv-biqadb1\TIDAL_Refresh_FullRestore_Step1.log" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:ConfigString="TIDAL_Refresh_FullRestore_Step1"
+      DTS:CreationName="Microsoft.LogProviderTextFile"
+      DTS:Description="Writes log entries for events to a CSV file"
+      DTS:DTSID="{8A848181-B50F-4739-A783-3CC9CE50DF73}"
+      DTS:ObjectName="SSIS log provider for Text files">
+      <DTS:ObjectData>
+        <InnerObject />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4ADCF935-B36F-4A53-BD26-18D76C302B1D}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ASPNet4backuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\ASPNet4_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{657D52BD-A07E-4C98-92FF-C0864A86626F}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::ASPNet4backuplocation] +  @[User::WebDB_Backup_Date] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ASPNet4backuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\ASPNet4_FULL_20180913190001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A15B7A87-6715-4602-BEEE-035C7C31D893}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ASPNet4DB">
+      <DTS:VariableValue
+        DTS:DataType="8">ASPNet4</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FD9212ED-25A5-47CD-BF00-D6CEC6E0DEBD}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ASPNet4fileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'ASPNet4' TO 'D:\DATA\ASPNet4.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8B4687F7-33AA-46C2-BB96-872ACC8594DA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ASPNet4fileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'ASPNet4_log' TO 'G:\LOGS\ASPNet4_log.LDF'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5ACA6CFD-CE79-44A7-A620-6A2A71895C7C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ClaimsTrackingbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\ClaimsTracking_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8EF74C31-ECF2-4B42-B84A-17DC758D9C42}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::ClaimsTrackingbackuplocation] + @[User::FACETSbackupTime] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ClaimsTrackingbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\ClaimsTracking_FULL_20180908150001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3D4114DE-D3AD-439E-8462-C72667E98AC8}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ClaimsTrackingdbname">
+      <DTS:VariableValue
+        DTS:DataType="8">ClaimsTracking</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BEB902EE-EC40-4E87-97EF-6A975458087F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ClaimsTrackingfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'ClaimsTracking_Data' TO 'D:\Data\ClaimsTracking_Data.MDF'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6FB3DE0F-1A33-4158-9A12-B55B35E1482B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ClaimsTrackingfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'ClaimsTracking_Log' TO 'G:\Logs\ClaimsTracking_log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{032E8A17-77BA-4AF1-8F30-FE8A990D0AB5}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DRADbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\DRAD_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BDEE20F3-C7E3-4CF7-B1F7-03DC08FDCA7B}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::DRADbackuplocation] + @[User::WebDB_Backup_Date] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DRADbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\DRAD_FULL_20180913190001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{86E55E45-A19A-426B-9E7E-8701665C5B10}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DRADdb">
+      <DTS:VariableValue
+        DTS:DataType="8">DRAD</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C4103A79-D62A-4FDC-AA49-229A6C42CF29}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DRADfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'DRAD' TO 'D:\Data\DRAD.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{37FE84A5-7EDA-4D3F-8060-4F44177FE8FB}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="DRADfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'DRAD_log' TO 'G:\Logs\DRAD_log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{474D2F84-E1BF-46C6-BD1D-863B23550033}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EE_STAGINGbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\EE_STAGING_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{39B61128-A46C-44F6-BA74-365D8F05E46E}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression=" @[User::EE_STAGINGbackuplocation] + @[User::FACETSbackupTime] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EE_STAGINGbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\EE_STAGING_FULL_20180908150001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F6D0238D-EA2C-43E7-B311-7A311DF4E98F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EE_STAGINGDB">
+      <DTS:VariableValue
+        DTS:DataType="8">EE_STAGING</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A95C66E5-B106-47CA-B14B-569EB8F865A2}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EE_STAGINGfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'EE_STAGING' TO 'D:\DATA\EE_STAGING.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D1A214EC-046A-41AD-845B-6239C6D05D51}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EE_STAGINGfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'EE_STAGING_log' TO 'G:\LOGS\EE_STAGING_log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2C8D7733-1C19-440F-A7F1-344788CAE5B2}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="email_body">
+      <DTS:VariableValue
+        DTS:DataType="8">Full Backups have started\finished.</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9B991B0B-ACA7-4659-872E-659F5B784346}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="email_recipients">
+      <DTS:VariableValue
+        DTS:DataType="8">sqladmins@pacificsource.com;etladmins@pacificsource.com;</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{89AF21F1-7B95-4B1B-A517-72AAB13E77C9}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EMSbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\EMS_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5A095B7F-4262-4EBD-9BD0-E1C3A72B95F0}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::EMSbackuplocation] + @[User::FACETSbackupTime] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EMSbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\EMS_FULL_20180908150001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8837B2E8-898E-48D3-A721-6A2BF83EAD7F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EMSdbname">
+      <DTS:VariableValue
+        DTS:DataType="8">EMS</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BCC17236-C399-49BF-8C84-45615E7492AF}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EMSfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'EMS' TO 'D:\Data\EMS.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F91B06E1-A82D-40E7-9C2D-AD709E625E2E}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EMSfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'EMS_log' TO 'G:\Logs\EMS_log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D4808833-FCE6-4FE9-8479-BE93DE67ADF5}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EncryptionKey">
+      <DTS:VariableValue
+        DTS:DataType="8">m#3rY@SP</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{375D75E5-4D7E-42C0-A525-90019915DDDB}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ePaybackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\ePay_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2A81A326-9E54-459A-815C-78520CE70191}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::ePaybackuplocation] + @[User::WebDB_Backup_Date] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ePaybackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\ePay_FULL_20180913190001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5EAA4F00-FAF1-4DA4-8F4D-80AAEC56046C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ePayDB">
+      <DTS:VariableValue
+        DTS:DataType="8">ePay</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DB1148BA-6375-4D99-92D0-8862074DE7E4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ePayfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'ePay' TO 'D:\Data\ePay.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3DF035F8-01E3-481D-9549-F94C5174E943}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ePayfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'ePay_log' TO 'G:\Logs\ePay_log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3E2CB57A-9C35-408A-9A5E-8E82E845B814}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSarbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\FACETSar_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5B78A980-80D2-428B-8CCA-DA68176BD027}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression=" @[User::FACETSarbackuplocation] + @[User::FACETSbackupTime] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSarbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\FACETSar_FULL_20180908150001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C4BC602E-1FD4-44A1-8C21-C07344545830}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSarDB">
+      <DTS:VariableValue
+        DTS:DataType="8">FACETSar</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CDA31FD6-2619-460E-ADDD-84C959854FF5}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSarfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'FACETSar' TO 'D:\DATA\FACETSar.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{969FDC56-D6B3-476D-8306-4FC305135C39}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSarfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'FACETSar_log' TO 'G:\LOGS\FACETSar_log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C639EFEF-C744-421D-ADA2-CABAC6CFE3FC}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\FACETS_Full_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{342743A3-AF8D-40ED-BFB0-CE974D0314CE}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::FACETSbackuplocation] + @[User::FACETSbackupTime] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\FACETS_Full_20180908150001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9769897E-575B-4DFE-B235-2085FE460BA6}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSbackupTime">
+      <DTS:VariableValue
+        DTS:DataType="8">20180908150001</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D1632E79-629F-48E2-A699-71F63D3FC217}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSdbname">
+      <DTS:VariableValue
+        DTS:DataType="8">FACETS</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F1DD0198-1FC3-4BFE-B0D3-D39F90BE52D0}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'FACETSTZG_Data' TO 'F:\Data\FACETS.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{433139BC-6C8A-48B2-B0B1-EEBABE3A01DA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'FACETSTZG_Log' TO 'G:\Logs\FACETS.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{98775F9A-4BF3-40ED-A3E9-0A852C1FA0F2}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSxcbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\FACETSxc_Full_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{12FD42F5-3F14-40AB-A9A9-BF3FF91106BC}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::FACETSxcbackuplocation] + @[User::FACETSbackupTime] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSxcbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\FACETSxc_Full_20180908150001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{82C63C42-F672-4362-8578-E8BFB7C6592C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSxcdbname">
+      <DTS:VariableValue
+        DTS:DataType="8">FACETSxc</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E6659B64-8A32-40DF-A4FC-FD2718A77AE8}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSxcfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'FACETSxc_Data' TO 'D:\Data\FACETSxc_Data.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FDF3B440-0E3A-4086-B414-7836D6FBAE0C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FACETSxcfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'FACETSxc_Log' TO 'G:\Logs\FACETSxc_Log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5341156A-41C7-455B-BACF-16C3D1C361A6}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="filenumber">
+      <DTS:VariableValue
+        DTS:DataType="3">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{28EBD0D9-3241-43F0-8BD8-3A16E590FA08}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HUMbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\HUM_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9B58E79F-A4B5-468A-991F-8A854D4FFBB8}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::HUMbackuplocation] + @[User::FACETSbackupTime] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HUMbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\HUM_FULL_20180908150001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{623211FA-2C5E-4AA8-8BF1-0391382EAA10}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HUMdbname">
+      <DTS:VariableValue
+        DTS:DataType="8">HUM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2D0C1A28-1854-4C88-A972-3F18D6D47D68}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HUMfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'HUM_Data' TO 'D:\Data\HUM.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{95380080-5051-4A5F-88DA-28737FDE6805}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HUMfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'HUM_Log' TO 'G:\Logs\HUM_log.LDF'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D42E9076-D2B0-49C1-A2B7-A9DA390E80ED}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HWTransactionbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\HWTransaction_Full_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{43E476E7-F5DF-417A-89DF-D9353CCFD79E}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::HWTransactionbackuplocation] + @[User::FACETSbackupTime] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HWTransactionbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\HWTransaction_Full_20180908150001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4807BBD4-8F9C-4EB2-8848-1266D4D4E54D}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HWTransactiondbname">
+      <DTS:VariableValue
+        DTS:DataType="8">HWTransaction</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A2C9F875-FC26-4815-A520-59DF2606FA92}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HWTransactionfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'HWTransaction_Data' TO 'D:\Data\HWTransaction.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{975E70B6-8C12-45AF-BFDE-C0516DB86BB3}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HWTransactionfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'HWTransaction_Log' TO 'G:\Logs\HWTransaction_Log.LDF'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4D026CF5-4E5E-4DDD-87F4-D553B4ADA62B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ITEbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\ITE_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E8BB0B7E-9C18-4C41-95AF-54ED2DB0EF5D}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::ITEbackuplocation] + @[User::WebDB_Backup_Date] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ITEbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\ITE_FULL_20180913190001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F8BB39F2-7F49-4BC0-87D2-469C582039BE}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ITEdbname">
+      <DTS:VariableValue
+        DTS:DataType="8">ITE</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B30E2485-AD04-44F8-8219-C38F34C810B9}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ITEfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'ITE' TO 'D:\DATA\ITE.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{271A21D5-D616-4705-9431-71F969ACF61B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ITEfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'ITE_log' TO 'D:\LOGS\ITE_log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{88D3D7C5-1369-4F77-9322-C27188911818}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="logging">
+      <DTS:VariableValue
+        DTS:DataType="3">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BDB32A82-EFC7-4A11-9745-FCC6299F4EB4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="profile_name">
+      <DTS:VariableValue
+        DTS:DataType="8">Exchange</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6C6D3C13-AFF2-487A-B23D-1B25D5FA1CF8}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PSEbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\PSE_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2FB8392C-8BA1-4750-9120-6BD6008EC975}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression=" @[User::PSEbackuplocation] + @[User::FACETSbackupTime] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PSEbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\PSE_FULL_20180908150001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3DEDAB87-46D5-4D83-842B-1DD774BAA8E8}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PSEdbname">
+      <DTS:VariableValue
+        DTS:DataType="8">PSE</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{82C6FDE9-5835-4286-BD38-30ECFDDBC7D6}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PSEfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'PSE_Data' TO 'D:\Data\PSE_Data.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BC0A4167-E150-4B07-91A2-B733E00835BB}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PSEfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'PSE_Data2' TO 'D:\Data\PSE_Data2_Data.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4FC701C3-9612-4777-ADA5-F01D079A201F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PSEfileLocation3">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'PSE_Log' TO 'G:\Logs\PSE_Log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{255DA62A-2E75-4C0D-ABDA-1FF5169434E6}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="recovery">
+      <DTS:VariableValue
+        DTS:DataType="8">NORECOVERY</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CFAC42EA-3DB8-4532-B7B7-464ACE056C88}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="replace">
+      <DTS:VariableValue
+        DTS:DataType="8">REPLACE</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A249A70E-1A0F-402A-BC61-A976C15D5FF2}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RunRefresh">
+      <DTS:VariableValue
+        DTS:DataType="8">Y</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2A83282F-60EC-4869-B5EC-2F9B3CD3B986}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="status">
+      <DTS:VariableValue
+        DTS:DataType="8">STATS=10</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{884A6CC1-8A7A-429B-8CA0-50E2BDDCF25E}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebAuditBackupFileName">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\WebAudit_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{73F9C04C-CD8A-4415-9F8A-A778E9021968}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::WebAuditBackupFileName] + @[User::WebDB_Backup_Date] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebAuditbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\WebAudit_FULL_20180913190001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BB13EF98-A8B5-45E1-9FA2-45FD4EF002D6}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebAuditDB">
+      <DTS:VariableValue
+        DTS:DataType="8">WebAudit</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{513E0EAF-AF78-4B4A-8243-9E407802DB77}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebAuditfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'WebAudit' TO 'D:\DATA\WebAudit.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E5C69A7C-23A9-41E9-A42C-2EC6530E4857}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebAuditfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'WebAudit_log' TO 'G:\LOGS\WebAudit_log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F2D5C4B7-3754-4194-B3EE-36C4D0907C9E}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebDB_Backup_Date">
+      <DTS:VariableValue
+        DTS:DataType="8">20180913190001</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AEAE9998-6EE8-421D-B181-360C1BBCC9FB}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebQueueBackupFileName">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\WebQueue_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{384D4F8C-3268-421C-AC8D-898476F31725}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::WebQueueBackupFileName] + @[User::WebDB_Backup_Date] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebQueueBackupTarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\spf-sv-webdbqa\WebQueue_FULL_20180913190001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{31BF649A-7699-4C84-AE28-3A89CF2B2C9C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebQueueDbname">
+      <DTS:VariableValue
+        DTS:DataType="8">WebQueue</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A91F1361-892A-44BA-B526-79B39E102FC7}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebQueueFileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'WebQueue' TO 'D:\DATA\WebQueue.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CFA86111-B650-4A95-997F-F6A10197DE22}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WebQueueFileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'WebQueue_log' TO 'G:\DATA\WebQueue_log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{56377C83-3738-4C8C-83BB-54EF5EEEA1BA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="XMSDBbackuplocation">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\XMSDB_FULL_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{825B1C97-D380-4D17-81B5-302E2CA70D7D}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::XMSDBbackuplocation] + @[User::FACETSbackupTime] +&quot;.bak&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="XMSDBbackuptarget">
+      <DTS:VariableValue
+        DTS:DataType="8">\\firqa\sql-bkups$\pineqa2\XMSDB_FULL_20180908150001.bak</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{08C8B3AB-D75E-49A6-8F37-22931D2896DF}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="XMSDBdbname">
+      <DTS:VariableValue
+        DTS:DataType="8">XMSDB</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{90879EED-7682-4099-982B-D1A6A2BBBE01}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="XMSDBfileLocation1">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'XMSDB' TO 'D:\DATA\XMSDB.mdf'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D69BEA64-7722-4235-BD96-7CDB923F72F3}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="XMSDBfileLocation2">
+      <DTS:VariableValue
+        DTS:DataType="8">MOVE 'XMSDB_log' TO 'G:\LOGS\XMSDB_log.ldf'</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="1">
+    <DTS:Property
+      DTS:DataType="8"
+      DTS:Name="EventFilter">1,7,OnError</DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnError"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:SelectedLogProviders>
+      <DTS:SelectedLogProvider
+        DTS:InstanceID="{8A848181-B50F-4739-A783-3CC9CE50DF73}" />
+    </DTS:SelectedLogProviders>
+  </DTS:LoggingOptions>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Restore Container 1"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{188969DA-E47C-4684-AC15-7AB6A057B45D}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Restore Container 1">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 1\SQL_RestoreFACETSDB"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target FACETS db"
+          DTS:DTSID="{C7AA2A30-D1CC-4CA2-8366-4303ED6286CD}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreFACETSDB"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE FACETS&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE FACETS&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA; ,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::FACETSfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::FACETSfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::FACETSbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::FACETSdbname"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Restore Container 2"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{c437f010-64ce-4b29-baeb-b0223ae2fefb}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Restore Container 2">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 2\SQL_RestoreClaimsTrackingDB"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target ClaimsTracking db"
+          DTS:DTSID="{b45461a2-8ac6-4692-b556-9495ec5cf2ff}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreClaimsTrackingDB"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE ClaimsTracking&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE ClaimsTracking&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::ClaimsTrackingdbname"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::ClaimsTrackingbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ClaimsTrackingfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::ClaimsTrackingfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 2\SQL_RestoreEE_STAGING"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target EE_STAGING db"
+          DTS:DTSID="{2dadef4b-fe34-41f2-bd7b-a69030b4099e}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreEE_STAGING"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE EE_STAGING&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE EE_STAGING&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::EE_STAGINGDB"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::EE_STAGINGbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::EE_STAGINGfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::EE_STAGINGfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 2\SQL_RestoreFACETSar"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target FACETSar db"
+          DTS:DTSID="{07759558-f0ca-4b55-80f3-7b653af2a090}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreFACETSar"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE FACETSar&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE FACETSar&#xA;SET ONLINE;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::FACETSarDB"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::FACETSarbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::FACETSarfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::FACETSarfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 2\SQL_RestoreFACETSxcDB"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target FACETSxc db"
+          DTS:DTSID="{7e693370-b085-4908-9a4e-5edf2c91620c}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreFACETSxcDB"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE FACETSxc&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE FACETSxc&#xA;SET ONLINE;&#xA;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA; ,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::FACETSxcfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::FACETSxcfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::FACETSxcbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::FACETSxcdbname"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 2\SQL_RestoreHUMDB"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target HUM db"
+          DTS:DTSID="{9d719979-08b8-4bad-996b-d923b6771821}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreHUMDB"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE HUM&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE HUM&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::HUMdbname"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::HUMbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::HUMfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::HUMfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 2\SQL_RestoreITE"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target ITE db"
+          DTS:DTSID="{e55e9e7c-c0a6-47c3-ac49-75ab5e4df267}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreITE"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:DTSID="{a33c9088-7d18-4474-af40-09fbbf64b099}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="User"
+              DTS:ObjectName="WebAuditbackuplocation">
+              <DTS:VariableValue
+                DTS:DataType="3">0</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE ITE&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE ITE&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::ITEdbname"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ITEfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::ITEfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::ITEbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 2\SQL_RestorePSEDB"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target PSE db"
+          DTS:DTSID="{0550083b-2729-48f4-b862-c75e064118de}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestorePSEDB"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:DTSID="{d146e58d-6111-4ef0-8241-db6d29712db9}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="User"
+              DTS:ObjectName="Variable">
+              <DTS:VariableValue
+                DTS:DataType="3">0</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE PSE&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE PSE&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::PSEdbname"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::PSEbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::PSEfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::PSEfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::PSEfileLocation3"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="10"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 2\SQL_RestoreXMSDBDB"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target XMSDB db"
+          DTS:DTSID="{262bd3ab-c4f6-4bf6-87ca-5ef37e5fa417}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreXMSDBDB"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE XMSDB&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE XMSDB&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::XMSDBdbname"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::XMSDBbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::XMSDBfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::XMSDBfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 2.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{0c264b19-8805-4159-869b-f5ecb6497809}"
+          DTS:From="Package\Restore Container 2\SQL_RestorePSEDB"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Restore Container 2\SQL_RestoreHUMDB" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 2.PrecedenceConstraints[Constraint 17]"
+          DTS:CreationName=""
+          DTS:DTSID="{f9300410-7e64-475c-9957-d46bfe0f4b50}"
+          DTS:From="Package\Restore Container 2\SQL_RestoreFACETSxcDB"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 17"
+          DTS:To="Package\Restore Container 2\SQL_RestorePSEDB" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 2.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{879a6139-12f1-4a2f-aa22-f3fba84e6fd3}"
+          DTS:From="Package\Restore Container 2\SQL_RestoreXMSDBDB"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Restore Container 2\SQL_RestoreFACETSar" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 2.PrecedenceConstraints[Constraint 20]"
+          DTS:CreationName=""
+          DTS:DTSID="{da20094e-a9ae-427a-864f-a3d41310d3d1}"
+          DTS:From="Package\Restore Container 2\SQL_RestoreHUMDB"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 20"
+          DTS:To="Package\Restore Container 2\SQL_RestoreClaimsTrackingDB" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 2.PrecedenceConstraints[Constraint 21]"
+          DTS:CreationName=""
+          DTS:DTSID="{2e2a3890-bd0b-4b94-b2b4-0d2a9ba24f2c}"
+          DTS:From="Package\Restore Container 2\SQL_RestoreClaimsTrackingDB"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 21"
+          DTS:To="Package\Restore Container 2\SQL_RestoreXMSDBDB" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 2.PrecedenceConstraints[Constraint 4]"
+          DTS:CreationName=""
+          DTS:DTSID="{4fbdbef0-1be8-4b96-b092-ab97f131aec4}"
+          DTS:From="Package\Restore Container 2\SQL_RestoreFACETSar"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 4"
+          DTS:To="Package\Restore Container 2\SQL_RestoreEE_STAGING" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 2.PrecedenceConstraints[Constraint 5]"
+          DTS:CreationName=""
+          DTS:DTSID="{2dfb2ace-b94e-4fa3-b7d8-5f6837c8a442}"
+          DTS:From="Package\Restore Container 2\SQL_RestoreEE_STAGING"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 5"
+          DTS:To="Package\Restore Container 2\SQL_RestoreITE" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Restore Container 3"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{5c518132-e3b0-4b34-b477-10a3391a390c}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Restore Container 3">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 3\SQL_RestoreASPNet4"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target ASPNet4 db"
+          DTS:DTSID="{51a310c5-e11f-477f-86c1-37655325dff8}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreASPNet4"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE ASPNet4&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE ASPNet4&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::ASPNet4DB"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ASPNet4fileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::ASPNet4fileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::ASPNet4backuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 3\SQL_RestoreDRAD"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target DRAD db"
+          DTS:DTSID="{ecfb83a8-3a1c-4dfc-8668-004d55d9784b}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreDRAD"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:DTSID="{3e2acb81-a008-4b34-b27f-24d3a4b7da8a}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="User"
+              DTS:ObjectName="WebAuditbackuplocation">
+              <DTS:VariableValue
+                DTS:DataType="3">0</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE DRAD&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE DRAD&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::DRADdb"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::DRADfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::DRADfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::DRADbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 3\SQL_RestoreEMSDB"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target EMS db"
+          DTS:DTSID="{8c42660c-0b4d-419a-aa01-5ffbb3185b9c}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreEMSDB"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:DTSID="{0025f824-0d63-4040-96f4-9f1a423f8692}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="User"
+              DTS:ObjectName="Variable">
+              <DTS:VariableValue
+                DTS:DataType="3">0</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE EMS&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE EMS&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::EMSdbname"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::EMSbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::EMSfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::EMSfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 3\SQL_RestoreePay"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target ePay db"
+          DTS:DTSID="{a78e4952-286e-47fd-a87e-c3129d06747d}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreePay"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:DTSID="{c1f3a55c-620f-4020-abe5-0f95b9bc2f23}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="User"
+              DTS:ObjectName="WebAuditbackuplocation">
+              <DTS:VariableValue
+                DTS:DataType="3">0</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE ePay&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE ePay&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::ePayDB"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ePayfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::ePayfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::ePaybackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 3\SQL_RestoreHWTransactionDB"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target HWTransaction db"
+          DTS:DTSID="{5b3e2d77-8ca1-4a5b-a0d8-5aa40570566e}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreHWTransactionDB"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE HWTransaction&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE HWTransaction&#xA;SET ONLINE;&#xA;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::HWTransactiondbname"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::HWTransactionbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::HWTransactionfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::HWTransactionfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 3\SQL_RestoreWebAudit"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target WebAudit db"
+          DTS:DTSID="{d4710dff-ea51-4a57-9732-5e7b85b32ec9}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreWebAudit"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:DTSID="{5b2b0326-4c06-490d-97f1-788a3305cfc8}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="User"
+              DTS:ObjectName="WebAuditbackuplocation">
+              <DTS:VariableValue
+                DTS:DataType="3">0</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE WebAudit&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE WebAudit&#xA;SET ONLINE;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;,@with=?&#xA; ,@encryptionkey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::WebAuditDB"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::WebAuditfileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::WebAuditfileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::WebAuditbackuptarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Restore Container 3\SQL_RestoreWebQueue"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Restore target ITE db"
+          DTS:DTSID="{2b1e76de-6b20-4f59-8d5b-b39efeb523f7}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_RestoreWebQueue"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:DTSID="{e007c76e-3d31-4dfe-a8ad-8548bfa9cafe}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="User"
+              DTS:ObjectName="WebAuditbackuplocation">
+              <DTS:VariableValue
+                DTS:DataType="3">0</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+              SQLTask:SqlStatementSource="ALTER DATABASE WebQueue&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE;&#xA;&#xA;ALTER DATABASE WebQueue&#xA;SET ONLINE;&#xA;&#xA;&#xA;&#xA;EXEC dbo.xp_restore_database &#xA;  @database=?&#xA;  ,@logging=?&#xA;  ,@filename=?&#xA;  ,@filenumber=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@with=?&#xA;  ,@EncryptionKey=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::logging"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::filenumber"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="User::replace"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="User::status"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="User::recovery"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::WebQueueDbname"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::WebQueueFileLocation1"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="User::WebQueueFileLocation2"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::WebQueueBackupTarget"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="800" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="User::EncryptionKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 3.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{5cac5c59-b960-462b-bc22-e88aabde2656}"
+          DTS:From="Package\Restore Container 3\SQL_RestoreHWTransactionDB"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Restore Container 3\SQL_RestoreASPNet4" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 3.PrecedenceConstraints[Constraint 11]"
+          DTS:CreationName=""
+          DTS:DTSID="{ec9fdf3d-66da-4f6a-b337-61486c5edbbd}"
+          DTS:From="Package\Restore Container 3\SQL_RestoreDRAD"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 11"
+          DTS:To="Package\Restore Container 3\SQL_RestoreePay" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 3.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{0fb043a0-6d7b-4a5a-adf2-2237839dc485}"
+          DTS:From="Package\Restore Container 3\SQL_RestoreEMSDB"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\Restore Container 3\SQL_RestoreWebQueue" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 3.PrecedenceConstraints[Constraint 6]"
+          DTS:CreationName=""
+          DTS:DTSID="{324b94f5-adc2-41c3-bbe4-61bdaac2dd81}"
+          DTS:From="Package\Restore Container 3\SQL_RestoreePay"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 6"
+          DTS:To="Package\Restore Container 3\SQL_RestoreEMSDB" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 3.PrecedenceConstraints[Constraint 7]"
+          DTS:CreationName=""
+          DTS:DTSID="{5e8e940d-6c06-450a-9c2e-58beae070846}"
+          DTS:From="Package\Restore Container 3\SQL_RestoreASPNet4"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 7"
+          DTS:To="Package\Restore Container 3\SQL_RestoreWebAudit" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Restore Container 3.PrecedenceConstraints[Constraint 8]"
+          DTS:CreationName=""
+          DTS:DTSID="{bc243e7f-ef0f-4b08-8c0c-59a6533aa481}"
+          DTS:From="Package\Restore Container 3\SQL_RestoreWebAudit"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 8"
+          DTS:To="Package\Restore Container 3\SQL_RestoreDRAD" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQLKillCurrentConnections"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Alter DB's offline\online to kill any current connections"
+      DTS:DTSID="{32740506-5341-4567-92DD-41CF93904EE1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQLKillCurrentConnections"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+          SQLTask:SqlStatementSource="ALTER DATABASE FACETS&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE FACETS&#xA;SET ONLINE &#xA;GO&#xA; &#xA;ALTER DATABASE FACETSxc &#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE FACETSxc&#xA;SET ONLINE &#xA;GO&#xA;&#xA;ALTER DATABASE PSE &#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE PSE&#xA;SET ONLINE &#xA;GO&#xA;&#xA;ALTER DATABASE HWTransaction &#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE HWTransaction&#xA;SET ONLINE &#xA;GO&#xA;&#xA;ALTER DATABASE HUM &#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE HUM&#xA;SET ONLINE &#xA;GO&#xA;&#xA;ALTER DATABASE ClaimsTracking &#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE ClaimsTracking&#xA;SET ONLINE &#xA;GO&#xA; &#xA;ALTER DATABASE XMSDB&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE XMSDB&#xA;SET ONLINE &#xA;GO&#xA;&#xA;ALTER DATABASE FACETSar&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE FACETSar&#xA;SET ONLINE &#xA;GO&#xA;&#xA;ALTER DATABASE EE_STAGING&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE EE_STAGING&#xA;SET ONLINE &#xA;GO&#xA;&#xA;ALTER DATABASE ASPNet4&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE ASPNet4&#xA;SET ONLINE &#xA;GO&#xA;&#xA;ALTER DATABASE WebAudit&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE WebAudit&#xA;SET ONLINE &#xA;GO&#xA;&#xA;ALTER DATABASE DRAD&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE DRAD&#xA;SET ONLINE &#xA;GO&#xA;&#xA;ALTER DATABASE ePay&#xA;SET OFFLINE WITH ROLLBACK IMMEDIATE&#xA;GO&#xA;ALTER DATABASE ePay&#xA;SET ONLINE &#xA;GO" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_ExtractDBUsers"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Extract current DB users"
+      DTS:DTSID="{F930196A-995D-4FFA-A92D-758D6D138C5D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_ExtractDBUsers"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{AA16724B-E44C-49F1-8F7E-1A470B6F505D}"
+          SQLTask:SqlStatementSource="EXEC sys.xp_cmdshell '\\gruyere\is\DBA\Aspen_Refresh\spf-sv-biqadb1\ScriptAddUsers.bat'&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_GetBackupName_WebDBs"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Get the backup time to append to the file name"
+      DTS:DTSID="{057881B0-F178-4BDD-9E26-45317E506ACF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_GetBackupName_WebDBs"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{38E7C79A-9667-4FF7-8DBD-3F6029B68E6B}"
+          SQLTask:SqlStatementSource="exec [dbo].[spGetBackupDateAndTime] ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::WebDB_Backup_Date"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="14" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_GetBackupTime"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Get the backup time to append to the file name"
+      DTS:DTSID="{801322EC-0C4D-47F4-83C0-45C62ED09669}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_GetBackupTime"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3D2A496D-E2DC-4D94-988D-5A151287895F}"
+          SQLTask:SqlStatementSource="exec dbo.spGetBackupDateAndTime ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::FACETSbackupTime"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="14" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_spf-sv-biqadb1_Full_Restore_Refresh_Start"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Send an email when the job starts"
+      DTS:Disabled="True"
+      DTS:DTSID="{4928593B-8CB0-426A-9146-BE31E231E9BB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_spf-sv-biqadb1_Full_Restore_Refresh_Start"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F3969861-F7D0-4289-8112-E7DF730F374F}"
+          SQLTask:SqlStatementSource="exec dbo.sp_send_dbmail @profile_name=?,@recipients =?,@subject = ?,@body =? " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::profile_name"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="255" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::email_recipients"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="255" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::TaskName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="255" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::email_body"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="255" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_spf-sv-biqadb1_TIDAL_Full_Restore_Complete"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Send an email when the job is done"
+      DTS:Disabled="True"
+      DTS:DTSID="{CF5E92D5-5F1F-42E4-96A4-E85E2256B99F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_spf-sv-biqadb1_TIDAL_Full_Restore_Complete"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F3969861-F7D0-4289-8112-E7DF730F374F}"
+          SQLTask:SqlStatementSource="exec dbo.sp_send_dbmail @profile_name=?,@recipients =?,@subject = ?,@body =? " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::profile_name"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="255" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::email_recipients"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="255" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::TaskName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="255" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::email_body"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="255" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{E620CACF-C91C-4EC0-A7F6-0C4065566C31}"
+      DTS:From="Package\SQL_spf-sv-biqadb1_Full_Restore_Refresh_Start"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL_ExtractDBUsers" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{35115E14-034F-4B92-BDDC-7D73547B731F}"
+      DTS:From="Package\SQL_GetBackupTime"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL_GetBackupName_WebDBs" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 10]"
+      DTS:CreationName=""
+      DTS:DTSID="{F01B4FE4-F3FA-4030-924D-F3712CAEAD63}"
+      DTS:From="Package\SQL_GetBackupName_WebDBs"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 10"
+      DTS:To="Package\SQLKillCurrentConnections" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 15]"
+      DTS:CreationName=""
+      DTS:DTSID="{2D06FD42-28A0-4722-8174-434F50DB1B7C}"
+      DTS:From="Package\SQLKillCurrentConnections"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 15"
+      DTS:To="Package\Restore Container 1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{EF5123A3-7D26-4A8A-89A6-49CB269E3446}"
+      DTS:From="Package\SQLKillCurrentConnections"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Restore Container 2" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{B50EAAA0-D6E2-4FC4-A09E-87350F2E5D56}"
+      DTS:From="Package\SQL_ExtractDBUsers"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\SQL_GetBackupTime" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{16B9F37F-3285-42FD-8CE8-84C352F1C87B}"
+      DTS:From="Package\SQLKillCurrentConnections"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Restore Container 3" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{F6D6E01C-0D27-4EC6-9D19-C32DCE7CE888}"
+      DTS:From="Package\Restore Container 2"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\SQL_spf-sv-biqadb1_TIDAL_Full_Restore_Complete" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{37222317-30F1-4556-8189-2EF2C73AFB3D}"
+      DTS:From="Package\Restore Container 3"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\SQL_spf-sv-biqadb1_TIDAL_Full_Restore_Complete" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 9]"
+      DTS:CreationName=""
+      DTS:DTSID="{D09D5584-0D6A-42A3-AB00-F2781C5052A0}"
+      DTS:From="Package\Restore Container 1"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 9"
+      DTS:To="Package\SQL_spf-sv-biqadb1_TIDAL_Full_Restore_Complete" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{06428676-65C5-4A40-A0A1-731573623EDB}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{FD77023B-8718-46D0-8647-C68EE81D34F1}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL_spf-sv-biqadb1_TIDAL_REFRESH_FULL_RESTORE_FAILURE"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Send an email if the job fails"
+          DTS:DTSID="{28C41591-8275-4295-A306-DCD963A9CAC1}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_spf-sv-biqadb1_TIDAL_REFRESH_FULL_RESTORE_FAILURE"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server v9; © 2004 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F3969861-F7D0-4289-8112-E7DF730F374F}"
+              SQLTask:SqlStatementSource="exec dbo.sp_send_dbmail @profile_name=?,@recipients =?,@subject = ?,@body =? " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::profile_name"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::email_recipients"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::email_body"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="255" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="189,42"
+          Id="Package\Restore Container 1\SQL_RestoreFACETSDB"
+          TopLeft="29.3398155049986,17.801886792453" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="276,140"
+          Size="276,184"
+          Id="Package\Restore Container 1"
+          TopLeft="423,723" />
+        <NodeLayout
+          Size="230,44"
+          Id="Package\SQL_ExtractDBUsers"
+          TopLeft="341.025799332492,271.446091644205" />
+        <NodeLayout
+          Size="241,44"
+          Id="Package\SQL_GetBackupName_WebDBs"
+          TopLeft="336.04466725702,434.766846361186" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\SQL_GetBackupTime"
+          TopLeft="355.516365370228,353.106469002695" />
+        <NodeLayout
+          Size="295,44"
+          Id="Package\SQL_spf-sv-biqadb1_Full_Restore_Refresh_Start"
+          TopLeft="308.610704992869,189.785714285714" />
+        <NodeLayout
+          Size="323,42"
+          Id="Package\SQL_spf-sv-biqadb1_TIDAL_Full_Restore_Complete"
+          TopLeft="658.051020561085,1639.41760872446" />
+        <NodeLayout
+          Size="230,44"
+          Id="Package\SQLKillCurrentConnections"
+          TopLeft="403.025799332492,565.427223719676" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="456.346554049473,233.710242587601">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="444.016365370228,395.106469002695">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="12.5283018867925,39.660377358491"
+              Start="0,0"
+              End="12.5283018867925,32.160377358491">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.8301886792455" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.8301886792455"
+                    Point2="0,19.8301886792455"
+                    Point3="4,19.8301886792455" />
+                  <mssgle:LineSegment
+                    End="8.52830188679249,19.8301886792455" />
+                  <mssgle:CubicBezierSegment
+                    Point1="8.52830188679249,19.8301886792455"
+                    Point2="12.5283018867925,19.8301886792455"
+                    Point3="12.5283018867925,23.8301886792455" />
+                  <mssgle:LineSegment
+                    End="12.5283018867925,32.160377358491" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 10]"
+          TopLeft="456.54466725702,478.766846361186">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="61.4811320754716,86.66037735849"
+              Start="0,0"
+              End="61.4811320754716,79.16037735849">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.330188679245" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.330188679245"
+                    Point2="0,43.330188679245"
+                    Point3="4,43.330188679245" />
+                  <mssgle:LineSegment
+                    End="57.4811320754716,43.330188679245" />
+                  <mssgle:CubicBezierSegment
+                    Point1="57.4811320754716,43.330188679245"
+                    Point2="61.4811320754716,43.330188679245"
+                    Point3="61.4811320754716,47.330188679245" />
+                  <mssgle:LineSegment
+                    End="61.4811320754716,79.16037735849" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 15]"
+          TopLeft="462.525799332492,609.427223719676">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="98.4742006675085,113.572776280324"
+              Start="0,0"
+              End="98.4742006675085,106.072776280324">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.7253879007408" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.7253879007408"
+                    Point2="0,38.7253879007408"
+                    Point3="4,38.7253879007408" />
+                  <mssgle:LineSegment
+                    End="94.4742006675085,38.7253879007408" />
+                  <mssgle:CubicBezierSegment
+                    Point1="94.4742006675085,38.7253879007408"
+                    Point2="98.4742006675085,38.7253879007408"
+                    Point3="98.4742006675085,42.7253879007408" />
+                  <mssgle:LineSegment
+                    End="98.4742006675085,106.072776280324" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="456.025799332492,315.446091644205">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-12.0094339622641,37.6603773584904"
+              Start="0,0"
+              End="-12.0094339622641,30.1603773584904">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.8301886792452" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.8301886792452"
+                    Point2="0,18.8301886792452"
+                    Point3="-4,18.8301886792452" />
+                  <mssgle:LineSegment
+                    End="-8.0094339622641,18.8301886792452" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-8.0094339622641,18.8301886792452"
+                    Point2="-12.0094339622641,18.8301886792452"
+                    Point3="-12.0094339622641,22.8301886792452" />
+                  <mssgle:LineSegment
+                    End="-12.0094339622641,30.1603773584904" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 9]"
+          TopLeft="561,907">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="179.801020561085,732.41760872446"
+              Start="0,0"
+              End="179.801020561085,724.91760872446">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,480.28022030297" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,480.28022030297"
+                    Point2="0,484.28022030297"
+                    Point3="4,484.28022030297" />
+                  <mssgle:LineSegment
+                    End="175.801020561085,484.28022030297" />
+                  <mssgle:CubicBezierSegment
+                    Point1="175.801020561085,484.28022030297"
+                    Point2="179.801020561085,484.28022030297"
+                    Point3="179.801020561085,488.28022030297" />
+                  <mssgle:LineSegment
+                    End="179.801020561085,724.91760872446" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="230,44"
+          Id="Package\Restore Container 2\SQL_RestoreClaimsTrackingDB"
+          TopLeft="49.9826726478559,273.246630727763" />
+        <NodeLayout
+          Size="224,44"
+          Id="Package\Restore Container 2\SQL_RestoreEE_STAGING"
+          TopLeft="45.8209475804699,523.942048517522" />
+        <NodeLayout
+          Size="224,44"
+          Id="Package\Restore Container 2\SQL_RestoreFACETSar"
+          TopLeft="52.3515598392701,440.853099730458" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\Restore Container 2\SQL_RestoreFACETSxcDB"
+          TopLeft="63.787704094397,17.3194070080857" />
+        <NodeLayout
+          Size="234,44"
+          Id="Package\Restore Container 2\SQL_RestoreHUMDB"
+          TopLeft="46.5541012192839,181.586253369272" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Restore Container 2\SQL_RestoreITE"
+          TopLeft="71.767575280968,599.55930001667" />
+        <NodeLayout
+          Size="222,44"
+          Id="Package\Restore Container 2\SQL_RestorePSEDB"
+          TopLeft="51.787704094397,92.3131176999099" />
+        <NodeLayout
+          Size="224,44"
+          Id="Package\Restore Container 2\SQL_RestoreXMSDBDB"
+          TopLeft="52.963804723327,353.478436657681" />
+        <EdgeLayout
+          Id="Package\Restore Container 2.PrecedenceConstraints[Constraint]"
+          TopLeft="163.170902656841,136.31311769991">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.2731356693621"
+              Start="0,0"
+              End="0,37.7731356693621">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.7731356693621" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 2.PrecedenceConstraints[Constraint 17]"
+          TopLeft="163.287704094397,59.3194070080857">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.9937106918242"
+              Start="0,0"
+              End="0,25.4937106918242">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.4937106918242" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 2.PrecedenceConstraints[Constraint 2]"
+          TopLeft="164.657682281299,397.478436657681">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.3746630727767"
+              Start="0,0"
+              End="0,35.8746630727767">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.8746630727767" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 2.PrecedenceConstraints[Constraint 20]"
+          TopLeft="164.26838693357,225.586253369272">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.6603773584908"
+              Start="0,0"
+              End="0,40.1603773584908">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.1603773584908" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 2.PrecedenceConstraints[Constraint 21]"
+          TopLeft="164.973238685592,317.246630727763">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.2318059299187"
+              Start="0,0"
+              End="0,28.7318059299187">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.7318059299187" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 2.PrecedenceConstraints[Constraint 4]"
+          TopLeft="161.08625370987,484.853099730458">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.0889487870645"
+              Start="0,0"
+              End="0,31.5889487870645">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.5889487870645" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 2.PrecedenceConstraints[Constraint 5]"
+          TopLeft="157.82094758047,567.942048517522">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-8.05337229950192,31.6172514991476"
+              Start="0,0"
+              End="-8.05337229950192,24.1172514991476">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.8086257495738" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.8086257495738"
+                    Point2="0,15.8086257495738"
+                    Point3="-4,15.8086257495738" />
+                  <mssgle:LineSegment
+                    End="-4.05337229950192,15.8086257495738" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4.05337229950192,15.8086257495738"
+                    Point2="-8.05337229950192,15.8086257495738"
+                    Point3="-8.05337229950192,19.8086257495738" />
+                  <mssgle:LineSegment
+                    End="-8.05337229950192,24.1172514991476" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="330,686"
+          Size="330,729"
+          Id="Package\Restore Container 2"
+          TopLeft="768.5,721" />
+        <NodeLayout
+          Size="162,44"
+          Id="Package\Restore Container 3\SQL_RestoreASPNet4"
+          TopLeft="58.7737777691491,97.3881401617266" />
+        <NodeLayout
+          Size="168,44"
+          Id="Package\Restore Container 3\SQL_RestoreDRAD"
+          TopLeft="50.0927355409372,279.756513926325" />
+        <NodeLayout
+          Size="173,42"
+          Id="Package\Restore Container 3\SQL_RestoreEMSDB"
+          TopLeft="43.2925184804099,439.091050840839" />
+        <NodeLayout
+          Size="168,44"
+          Id="Package\Restore Container 3\SQL_RestoreePay"
+          TopLeft="50.0927355409372,354.750224618149" />
+        <NodeLayout
+          Size="217,42"
+          Id="Package\Restore Container 3\SQL_RestoreHWTransactionDB"
+          TopLeft="37.5446672570201,22.8544474393532" />
+        <NodeLayout
+          Size="168,44"
+          Id="Package\Restore Container 3\SQL_RestoreWebAudit"
+          TopLeft="50.0927355409381,194.762803234502" />
+        <NodeLayout
+          Size="191,42"
+          Id="Package\Restore Container 3\SQL_RestoreWebQueue"
+          TopLeft="43.2698425349199,520.200287012629" />
+        <EdgeLayout
+          Id="Package\Restore Container 3.PrecedenceConstraints[Constraint 1]"
+          TopLeft="142.909222513084,64.8544474393532">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.5336927223734"
+              Start="0,0"
+              End="0,25.0336927223734">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.0336927223734" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 3.PrecedenceConstraints[Constraint 11]"
+          TopLeft="134.092735540937,323.756513926325">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.9937106918235"
+              Start="0,0"
+              End="0,23.4937106918235">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.4937106918235" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 3.PrecedenceConstraints[Constraint 3]"
+          TopLeft="129.79251848041,481.091050840839">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.97732405450961,39.1092361717901"
+              Start="0,0"
+              End="8.97732405450961,31.6092361717901">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.5546180858951" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.5546180858951"
+                    Point2="0,19.5546180858951"
+                    Point3="4,19.5546180858951" />
+                  <mssgle:LineSegment
+                    End="4.97732405450961,19.5546180858951" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.97732405450961,19.5546180858951"
+                    Point2="8.97732405450961,19.5546180858951"
+                    Point3="8.97732405450961,23.5546180858951" />
+                  <mssgle:LineSegment
+                    End="8.97732405450961,31.6092361717901" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 3.PrecedenceConstraints[Constraint 6]"
+          TopLeft="131.942627010674,398.750224618149">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.3408262226903"
+              Start="0,0"
+              End="0,32.8408262226903">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.8408262226903" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 3.PrecedenceConstraints[Constraint 7]"
+          TopLeft="136.933256655043,141.388140161727">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.3746630727757"
+              Start="0,0"
+              End="0,45.8746630727757">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.8746630727757" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Restore Container 3.PrecedenceConstraints[Constraint 8]"
+          TopLeft="134.092735540937,238.762803234502">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.9937106918231"
+              Start="0,0"
+              End="0,33.4937106918231">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.4937106918231" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="280,598"
+          Size="280,641"
+          Id="Package\Restore Container 3"
+          TopLeft="1233,716.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="518.025799332492,609.427223719676">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="415.474200667508,111.572776280324"
+              Start="0,0"
+              End="415.474200667508,104.072776280324">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.786388140162" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,51.786388140162"
+                    Point2="0,55.786388140162"
+                    Point3="4,55.786388140162" />
+                  <mssgle:LineSegment
+                    End="411.474200667508,55.786388140162" />
+                  <mssgle:CubicBezierSegment
+                    Point1="411.474200667508,55.786388140162"
+                    Point2="415.474200667508,55.786388140162"
+                    Point3="415.474200667508,59.786388140162" />
+                  <mssgle:LineSegment
+                    End="415.474200667508,104.072776280324" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="573.525799332492,609.427223719676">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="799.474200667508,107.072776280324"
+              Start="0,0"
+              End="799.474200667508,99.572776280324">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5090555225174" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5090555225174"
+                    Point2="0,36.5090555225174"
+                    Point3="4,36.5090555225174" />
+                  <mssgle:LineSegment
+                    End="795.474200667508,36.5090555225174" />
+                  <mssgle:CubicBezierSegment
+                    Point1="795.474200667508,36.5090555225174"
+                    Point2="799.474200667508,36.5090555225174"
+                    Point3="799.474200667508,40.5090555225174" />
+                  <mssgle:LineSegment
+                    End="799.474200667508,99.572776280324" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="933.5,1450">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-113.948979438915,189.41760872446"
+              Start="0,0"
+              End="-113.948979438915,181.91760872446">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,90.70880436223" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,90.70880436223"
+                    Point2="0,94.70880436223"
+                    Point3="-4,94.70880436223" />
+                  <mssgle:LineSegment
+                    End="-109.948979438915,94.70880436223" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-109.948979438915,94.70880436223"
+                    Point2="-113.948979438915,94.70880436223"
+                    Point3="-113.948979438915,98.70880436223" />
+                  <mssgle:LineSegment
+                    End="-113.948979438915,181.91760872446" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="1373,1357.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-474.698979438915,281.91760872446"
+              Start="0,0"
+              End="-474.698979438915,274.41760872446">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,182.406115901741" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,182.406115901741"
+                    Point2="0,186.406115901741"
+                    Point3="-4,186.406115901741" />
+                  <mssgle:LineSegment
+                    End="-470.698979438915,186.406115901741" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-470.698979438915,186.406115901741"
+                    Point2="-474.698979438915,186.406115901741"
+                    Point3="-474.698979438915,190.406115901741" />
+                  <mssgle:LineSegment
+                    End="-474.698979438915,274.41760872446" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="349.471698113208,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SQL_spf-sv-biqadb1_TIDAL_REFRESH_FULL_RESTORE_FAILURE"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

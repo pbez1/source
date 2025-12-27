@@ -1,0 +1,37 @@
+USE [HPXR_STAGE]
+GO
+
+/****** Object:  Table [stage].[MEASURE_REFERENCE]    Script Date: 10/25/2016 10:45:14 AM ******/
+DROP TABLE [stage].[MEASURE_REFERENCE]
+GO
+
+/****** Object:  Table [stage].[MEASURE_REFERENCE]    Script Date: 10/25/2016 10:45:14 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [stage].[MEASURE_REFERENCE](
+	[MEASURE_KEY] [int] NULL,
+	[MEASUREYEAR] [int] NULL,
+	[MEASURECATEGORY] [varchar](255) NULL,
+	[MEASURECATEGORYDESC] [nvarchar](255) NULL,
+	[MEASURE] [varchar](100) NULL,
+	[MEASURETYPE] [varchar](20) NULL,
+	[ASCDESCFLAG] [varchar](1) NULL,
+	[INTERNALTARGET] [float] NULL,
+	[MCARE1STAR] [float] NULL,
+	[MCARE2STAR] [float] NULL,
+	[MCARE3STAR] [float] NULL,
+	[MCARE4STAR] [float] NULL,
+	[MCARE5STAR] [float] NULL,
+	[COM4STAR] [float] NULL,
+	[COM5STAR] [float] NULL,
+	[MCAIDTARGET] [float] NULL,
+	[MEASURESOURCE] [varchar](50) NULL
+) ON [PRIMARY]
+
+GO
+
+

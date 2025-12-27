@@ -1,0 +1,30 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.1500
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "PSPureSnap", "PSPureSnap\PSPureSnap.rptproj", "{B7794AD7-DA5C-41EF-9873-043DEB714B00}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Default = Debug|Default
+		DebugLocal|Default = DebugLocal|Default
+		Release|Default = Release|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B7794AD7-DA5C-41EF-9873-043DEB714B00}.Debug|Default.ActiveCfg = Debug
+		{B7794AD7-DA5C-41EF-9873-043DEB714B00}.Debug|Default.Build.0 = Debug
+		{B7794AD7-DA5C-41EF-9873-043DEB714B00}.Debug|Default.Deploy.0 = Debug
+		{B7794AD7-DA5C-41EF-9873-043DEB714B00}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{B7794AD7-DA5C-41EF-9873-043DEB714B00}.DebugLocal|Default.Build.0 = DebugLocal
+		{B7794AD7-DA5C-41EF-9873-043DEB714B00}.Release|Default.ActiveCfg = Release
+		{B7794AD7-DA5C-41EF-9873-043DEB714B00}.Release|Default.Build.0 = Release
+		{B7794AD7-DA5C-41EF-9873-043DEB714B00}.Release|Default.Deploy.0 = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0344D09F-43CC-478A-9261-A55C0A856B85}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,62 @@
+
+-- Claim_Fact Modifications:
+-- =========================
+--CDML.CDML_TOT_PA_LIAB >>  PAT_TOT_LIAB_AMT
+--CDML.CDML_DIS_PA_LIAB >> PAT_LIAB_DSALWD_AMT
+--CDDL.CDDL_TOT_PA_LIAB >> PAT_TOT_LIAB_AMT
+--CDDL.CDDL_DIS_PA_LIAB >> PAT_LIAB_DSALWD_AMT
+--
+--Adjustment Fields:
+--ADJ_PAT_TOT_LIAB_AMT
+--ADJ_PAT_LIAB_DSALWD_AMT
+
+
+-- Claim_Fact Field Additions
+-- ==========================
+Alter Table HPXR.dbo.CLAIM_FACT
+Add PAT_TOT_LIAB_AMT money null, PAT_LIAB_DSALWD_AMT money null, ADJ_PAT_TOT_LIAB_AMT money null, ADJ_PAT_LIAB_DSALWD_AMT money null
+GO
+
+
+-- Updates to Claim_Fact Field Additions
+-- =====================================
+
+-- Set to Zero
+Update HPXR.dbo.CLAIM_FACT
+Set PAT_TOT_LIAB_AMT = 0,
+	PAT_LIAB_DSALWD_AMT = 0,
+	ADJ_PAT_TOT_LIAB_AMT = 0,
+	ADJ_PAT_LIAB_DSALWD_AMT = 0
+GO
+
+-- Set to Facets CDML values where exist
+Update HPXR.dbo.CLAIM_FACT
+Set PAT_TOT_LIAB_AMT = F.CDML_TOT_PA_LIAB,
+	PAT_LIAB_DSALWD_AMT = F.CDML_DIS_PA_LIAB,
+	ADJ_PAT_TOT_LIAB_AMT = F.CDML_TOT_PA_LIAB,
+	ADJ_PAT_LIAB_DSALWD_AMT = F.CDML_DIS_PA_LIAB
+From HPXR.dbo.CLAIM_FACT AS CF
+	Inner Join 
+		(
+			Select CLCL_ID, CDML_SEQ_NO, CDML_TOT_PA_LIAB, CDML_DIS_PA_LIAB
+			From FACETS.dbo.CMC_CDML_CL_LINE
+			Where CDML_TOT_PA_LIAB > 0 or CDML_DIS_PA_LIAB > 0
+		) AS F
+		ON CF.CLAIM_ID = F.CLCL_ID AND CF.CLAIM_NUM = F.CDML_SEQ_NO
+GO
+
+-- Set to Facets CDDL values where exist
+Update HPXR.dbo.CLAIM_FACT
+Set PAT_TOT_LIAB_AMT = F.CDDL_TOT_PA_LIAB,
+	PAT_LIAB_DSALWD_AMT = F.CDDL_DIS_PA_LIAB,
+	ADJ_PAT_TOT_LIAB_AMT = F.CDDL_TOT_PA_LIAB,
+	ADJ_PAT_LIAB_DSALWD_AMT = F.CDDL_DIS_PA_LIAB
+From HPXR.dbo.CLAIM_FACT AS CF
+	Inner Join 
+		(
+			Select CLCL_ID, CDDL_SEQ_NO, CDDL_TOT_PA_LIAB, CDDL_DIS_PA_LIAB
+			From FACETS.dbo.CMC_CDDL_CL_LINE
+			Where CDDL_TOT_PA_LIAB > 0 or CDDL_DIS_PA_LIAB > 0
+		) AS F
+		ON CF.CLAIM_ID = F.CLCL_ID AND CF.CLAIM_NUM = F.CDDL_SEQ_NO
+GO

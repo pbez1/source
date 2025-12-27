@@ -1,0 +1,49 @@
+-- Update Statement for COMMISSION_FACT.PROD_KEY
+Use HPXR
+GO
+Update dbo.COMMISSION_FACT
+Set PROD_KEY = PD2.PROD_KEY
+From 
+	dbo.COMMISSION_FACT AS CF 
+		Inner Join dbo.PRODUCT_DIM AS PD 
+			ON CF.PROD_KEY = PD.PROD_KEY
+		Inner Join
+			(
+			 SELECT Distinct
+				PRODUCT_DIM.PROD_KEY as PROD_KEY
+				, PRODUCT_DIM.PROD_ID as PROD_ID
+				, PRODUCT_DIM.PROD_CAT_CD as PROD_CAT_CD 
+			 FROM
+				(
+						SELECT 
+							PRODUCT_DIM.PROD_KEY as PROD_KEY
+							, PRODUCT_DIM.PROD_ID as PROD_ID
+							, PRODUCT_DIM.PROD_CAT_CD as PROD_CAT_CD 
+						FROM 
+							PRODUCT_DIM
+						WHERE
+							PRODUCT_DIM.PROD_CAT_CD <> ''
+					UNION
+						SELECT 
+							PRODUCT_DIM.PROD_KEY as PROD_KEY
+							, PRODUCT_DIM.PROD_ID as PROD_ID
+							, PRODUCT_DIM.PROD_CAT_CD as PROD_CAT_CD 
+						FROM 
+							PRODUCT_DIM
+						WHERE
+							PRODUCT_DIM.PROD_CAT_CD = ''
+							AND PRODUCT_DIM.PROD_ID NOT IN
+								(
+									SELECT Distinct 
+										PRODUCT_DIM.PROD_ID as PROD_ID
+									FROM 
+										PRODUCT_DIM
+									WHERE
+										PRODUCT_DIM.PROD_CAT_CD <> ''
+								)	
+				) AS PRODUCT_DIM
+			) AS PD2
+			ON PD.PROD_ID = PD2.PROD_ID
+Where
+	PD.PROD_KEY <> PD2.PROD_KEY
+GO

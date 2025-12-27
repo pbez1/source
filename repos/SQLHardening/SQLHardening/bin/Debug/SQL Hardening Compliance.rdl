@@ -1,0 +1,785 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily">
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="ds_DSI">
+      <DataSourceReference>ds_DSI</DataSourceReference>
+      <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>5c3a653a-5ebf-4a45-9464-ca1b6016ecdd</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="dt_compliance">
+      <Query>
+        <DataSourceName>ds_DSI</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@p_batches">
+            <Value>=Parameters!p_batches.Value</Value>
+          </QueryParameter>
+          <QueryParameter Name="@p_env">
+            <Value>=Parameters!p_env.Value</Value>
+          </QueryParameter>
+          <QueryParameter Name="@p_tests">
+            <Value>=Parameters!p_tests.Value</Value>
+          </QueryParameter>
+          <QueryParameter Name="@p_exclude_exempt">
+            <Value>=Parameters!p_exclude_exempt.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <CommandText>-- Include exempt in calculation
+    select
+        -- Out of compliance
+        (select count(*)
+        from 
+            (select
+                vshr.instance
+            from                
+                dbo.v_sec_hardening_results vshr
+                inner join instances i on i.instance_id = vshr.instance_id
+                inner join lu_env le on le.env_id = i.env_id
+                inner join dbo.sec_hardening_tests sht on sht.sec_hardening_tests_id = vshr.sec_hardening_tests_id
+            where
+                i.enabled = 1
+                --and i.is_static = 0
+                and batch_no = (@p_batches)
+                and le.env_cd in (@p_env)
+                and sht.sec_hardening_tests_id in (@p_tests)
+                and (charindex(results, vshr.accepted_values) = case left(vshr.accepted_values, 1) when '&gt;' then '9999' else '0' end
+                    or results &lt;= case left(vshr.accepted_values, 1) when '&gt;' then right(vshr.accepted_values, len(vshr.accepted_values) - 1) else null end)
+            group by vshr.instance) t)  out_of_compliance,
+
+        -- In compliance
+        (select count(*)
+        from 
+            (select
+                vshr.instance
+            from                
+                dbo.v_sec_hardening_results vshr
+                inner join instances i on i.instance_id = vshr.instance_id
+                inner join lu_env le on le.env_id = i.env_id
+                inner join dbo.sec_hardening_tests sht on sht.sec_hardening_tests_id = vshr.sec_hardening_tests_id
+            where
+                i.enabled = 1
+                --and i.is_static = 0
+                and batch_no = (@p_batches)
+                and le.env_cd in (@p_env)
+                and sht.sec_hardening_tests_id in (@p_tests)
+            group by vshr.instance) t1) total_servers,
+
+        -- Percentage out of compliance
+        1 - (cast((select count(*)
+        from 
+            (select
+                vshr.instance
+            from                
+                dbo.v_sec_hardening_results vshr
+                inner join instances i on i.instance_id = vshr.instance_id
+                inner join lu_env le on le.env_id = i.env_id
+                inner join dbo.sec_hardening_tests sht on sht.sec_hardening_tests_id = vshr.sec_hardening_tests_id
+            where
+                i.enabled = 1
+                --and i.is_static = 0
+                and batch_no = (@p_batches)
+                and le.env_cd in (@p_env)
+                and sht.sec_hardening_tests_id in (@p_tests)
+                and (charindex(results, vshr.accepted_values) = case left(vshr.accepted_values, 1) when '&gt;' then '9999' else '0' end
+                    or results &lt;= case left(vshr.accepted_values, 1) when '&gt;' then right(vshr.accepted_values, len(vshr.accepted_values) - 1) else null end)
+           group by vshr.instance) t) as float) /
+
+        cast((select count(*)
+        from 
+            (select
+                vshr.instance
+            from                
+                dbo.v_sec_hardening_results vshr
+                inner join instances i on i.instance_id = vshr.instance_id
+                inner join lu_env le on le.env_id = i.env_id
+                inner join dbo.sec_hardening_tests sht on sht.sec_hardening_tests_id = vshr.sec_hardening_tests_id
+            where
+                i.enabled = 1
+                --and i.is_static = 0
+                and batch_no = (@p_batches)
+                and le.env_cd in (@p_env)
+                and sht.sec_hardening_tests_id in (@p_tests)
+            group by vshr.instance) t1) as float)) percent_in_compliance
+    where
+        (@p_exclude_exempt) = 0
+
+-- Omit exempt from calculation
+union
+    select
+        -- Out of compliance
+        (select count(*)
+        from 
+            (select
+                vshr.instance
+            from                
+                dbo.v_sec_hardening_results vshr
+                inner join instances i on i.instance_id = vshr.instance_id
+                inner join lu_env le on le.env_id = i.env_id
+                inner join dbo.sec_hardening_tests sht on sht.sec_hardening_tests_id = vshr.sec_hardening_tests_id
+            where
+                i.enabled = 1
+                --and i.is_static = 0
+                and batch_no = (@p_batches)
+                and le.env_cd in (@p_env)
+                and sht.sec_hardening_tests_id in (@p_tests)
+                and (charindex(results, vshr.accepted_values) = case left(vshr.accepted_values, 1) when '&gt;' then '9999' else '0' end
+                    or results &lt;= case left(vshr.accepted_values, 1) when '&gt;' then right(vshr.accepted_values, len(vshr.accepted_values) - 1) else null end)
+                and vshr.exempt = 0
+                and vshr.exempt_related = 0
+            group by vshr.instance) t)  out_of_compliance,
+
+        -- In compliance
+        (select count(*)
+        from 
+            (select
+                vshr.instance
+            from                
+                dbo.v_sec_hardening_results vshr
+                inner join instances i on i.instance_id = vshr.instance_id
+                inner join lu_env le on le.env_id = i.env_id
+                inner join dbo.sec_hardening_tests sht on sht.sec_hardening_tests_id = vshr.sec_hardening_tests_id
+            where
+                i.enabled = 1
+                --and i.is_static = 0
+                and batch_no = (@p_batches)
+                and le.env_cd in (@p_env)
+                and sht.sec_hardening_tests_id in (@p_tests)
+                and vshr.exempt = 0
+                and vshr.exempt_related = 0
+            group by vshr.instance) t1) total_servers,
+
+        -- Percentage out of compliance
+        1 - (cast((select count(*)
+        from 
+            (select
+                vshr.instance
+            from                
+                dbo.v_sec_hardening_results vshr
+                inner join instances i on i.instance_id = vshr.instance_id
+                inner join lu_env le on le.env_id = i.env_id
+                inner join dbo.sec_hardening_tests sht on sht.sec_hardening_tests_id = vshr.sec_hardening_tests_id
+            where
+                i.enabled = 1
+                --and i.is_static = 0
+                and batch_no = (@p_batches)
+                and le.env_cd in (@p_env)
+                and sht.sec_hardening_tests_id in (@p_tests)
+                and (charindex(results, vshr.accepted_values) = case left(vshr.accepted_values, 1) when '&gt;' then '9999' else '0' end
+                    or results &lt;= case left(vshr.accepted_values, 1) when '&gt;' then right(vshr.accepted_values, len(vshr.accepted_values) - 1) else null end)
+                and vshr.exempt = 0
+                and vshr.exempt_related = 0
+           group by vshr.instance) t) as float) /
+
+        cast((select count(*)
+        from 
+            (select
+                vshr.instance
+            from                
+                dbo.v_sec_hardening_results vshr
+                inner join instances i on i.instance_id = vshr.instance_id
+                inner join lu_env le on le.env_id = i.env_id
+                inner join dbo.sec_hardening_tests sht on sht.sec_hardening_tests_id = vshr.sec_hardening_tests_id
+            where
+                i.enabled = 1
+                --and i.is_static = 0
+                and batch_no = (@p_batches)
+                and le.env_cd in (@p_env)
+                and sht.sec_hardening_tests_id in (@p_tests)
+                and vshr.exempt = 0
+                and vshr.exempt_related = 0
+            group by vshr.instance) t1) as float)) percent_in_compliance
+    where
+        (@p_exclude_exempt) = 1</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <Fields>
+        <Field Name="out_of_compliance">
+          <DataField>out_of_compliance</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="total_servers">
+          <DataField>total_servers</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="percent_in_compliance">
+          <DataField>percent_in_compliance</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dt_batches">
+      <Query>
+        <DataSourceName>ds_DSI</DataSourceName>
+        <CommandText>select 
+    convert(varchar(30), batch_no) + '    ' + convert(varchar(30), test_dt, 120) batch,
+    batch_no,
+    test_dt
+from
+    sec_hardening_batch
+order by
+    batch_no desc</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="batch">
+          <DataField>batch</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="batch_no">
+          <DataField>batch_no</DataField>
+          <rd:TypeName>System.Int64</rd:TypeName>
+        </Field>
+        <Field Name="test_dt">
+          <DataField>test_dt</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dt_max_batch">
+      <Query>
+        <DataSourceName>ds_DSI</DataSourceName>
+        <CommandText>select 
+    max(batch_no) max_batch_no 
+from 
+    dbo.sec_hardening_batch</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="max_batch_no">
+          <DataField>max_batch_no</DataField>
+          <rd:TypeName>System.Int64</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dt_env">
+      <Query>
+        <DataSourceName>ds_DSI</DataSourceName>
+        <CommandText>select distinct
+    le.env_cd
+from
+    instances i
+    inner join lu_env le on i.env_id = le.env_id
+order by
+    le.env_cd</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="env_cd">
+          <DataField>env_cd</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dt_tests">
+      <Query>
+        <DataSourceName>ds_DSI</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@p_batches">
+            <Value>=Parameters!p_batches.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <CommandText>select distinct
+    sht.sec_hardening_tests_id,
+    sht.test_nm,
+    sht.accepted_values,
+    sht.test_desc
+from
+    dbo.sec_hardening_tests sht
+    inner join dbo.sec_hardening_batch_tests shbt on sht.sec_hardening_tests_id = shbt.sec_hardening_tests_id
+    inner join dbo.sec_hardening_batch shb on shbt.sec_hardening_batch_id = shb.sec_hardening_batch_id
+where
+    shb.Batch_no in (@p_batches)
+order by
+    sht.test_nm</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="sec_hardening_tests_id">
+          <DataField>sec_hardening_tests_id</DataField>
+          <rd:TypeName>System.Int64</rd:TypeName>
+        </Field>
+        <Field Name="test_nm">
+          <DataField>test_nm</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="accepted_values">
+          <DataField>accepted_values</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="test_desc">
+          <DataField>test_desc</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="textbox1">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>SQL Hardening Compliance Report</Value>
+                    <Style>
+                      <FontFamily>Segoe UI Light</FontFamily>
+                      <FontSize>24pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>textbox1</rd:DefaultName>
+            <Left>0.25in</Left>
+            <Height>0.43in</Height>
+            <Width>6.125in</Width>
+            <Style>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Tablix Name="table1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.97917in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.33333in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.80208in</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.22in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Total Servers</Value>
+                                  <Style>
+                                    <FontFamily />
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Color>#666666</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <FontFamily />
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox2</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                            </Border>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <BackgroundColor>LightGreen</BackgroundColor>
+                            <FontFamily />
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox3">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Servers Out of Compliance</Value>
+                                  <Style>
+                                    <FontFamily />
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Color>#666666</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <FontFamily />
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox3</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                            </Border>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <BackgroundColor>LightGreen</BackgroundColor>
+                            <FontFamily />
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox4">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Percent of Servers in Compliance</Value>
+                                  <Style>
+                                    <FontFamily />
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Color>#666666</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <FontFamily />
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox4</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                            </Border>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <BackgroundColor>LightGreen</BackgroundColor>
+                            <FontFamily />
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.21in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="total_servers">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!total_servers.Value</Value>
+                                  <Style>
+                                    <FontFamily />
+                                    <Color>#333333</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>total_servers</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                            </Border>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <FontFamily />
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="out_of_compliance">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!out_of_compliance.Value</Value>
+                                  <Style>
+                                    <FontFamily />
+                                    <TextDecoration>Underline</TextDecoration>
+                                    <Color>Blue</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>out_of_compliance</rd:DefaultName>
+                          <ActionInfo>
+                            <Actions>
+                              <Action>
+                                <Drillthrough>
+                                  <ReportName>SQL Hardening</ReportName>
+                                  <Parameters>
+                                    <Parameter Name="p_batch">
+                                      <Value>=Parameters!p_batches.Value</Value>
+                                    </Parameter>
+                                    <Parameter Name="p_environment">
+                                      <Value>=SPLIT(JOIN(Parameters!p_env.Value,","),",")</Value>
+                                    </Parameter>
+                                    <Parameter Name="p_tests">
+                                      <Value>=SPLIT(JOIN(Parameters!p_tests.Value,","),",")</Value>
+                                    </Parameter>
+                                    <Parameter Name="p_hide_exemptions">
+                                      <Value>=Parameters!p_exclude_exempt.Value</Value>
+                                    </Parameter>
+                                  </Parameters>
+                                </Drillthrough>
+                              </Action>
+                            </Actions>
+                          </ActionInfo>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                            </Border>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <FontFamily />
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="percent_in_compliance">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!percent_in_compliance.Value</Value>
+                                  <Style>
+                                    <FontFamily />
+                                    <Format>00.0%</Format>
+                                    <Color>#333333</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>percent_in_compliance</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                            </Border>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <FontFamily />
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <FixedData>true</FixedData>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+                <TablixMember>
+                  <Group Name="table1_Details_Group">
+                    <DataElementName>Detail</DataElementName>
+                  </Group>
+                  <TablixMembers>
+                    <TablixMember />
+                  </TablixMembers>
+                  <DataElementName>Detail_Collection</DataElementName>
+                  <DataElementOutput>Output</DataElementOutput>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>dt_compliance</DataSetName>
+            <Top>0.43in</Top>
+            <Left>0.25in</Left>
+            <Height>0.43in</Height>
+            <Width>7.11458in</Width>
+            <ZIndex>1</ZIndex>
+            <Style />
+          </Tablix>
+        </ReportItems>
+        <Height>0.86in</Height>
+        <Style />
+      </Body>
+      <Width>7.405in</Width>
+      <Page>
+        <LeftMargin>1in</LeftMargin>
+        <RightMargin>1in</RightMargin>
+        <TopMargin>1in</TopMargin>
+        <BottomMargin>1in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="p_batches">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <DataSetReference>
+          <DataSetName>dt_max_batch</DataSetName>
+          <ValueField>max_batch_no</ValueField>
+        </DataSetReference>
+      </DefaultValue>
+      <Prompt>Batch</Prompt>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>dt_batches</DataSetName>
+          <ValueField>batch_no</ValueField>
+          <LabelField>batch</LabelField>
+        </DataSetReference>
+      </ValidValues>
+    </ReportParameter>
+    <ReportParameter Name="p_env">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <DataSetReference>
+          <DataSetName>dt_env</DataSetName>
+          <ValueField>env_cd</ValueField>
+        </DataSetReference>
+      </DefaultValue>
+      <Prompt>Environment</Prompt>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>dt_env</DataSetName>
+          <ValueField>env_cd</ValueField>
+          <LabelField>env_cd</LabelField>
+        </DataSetReference>
+      </ValidValues>
+      <MultiValue>true</MultiValue>
+    </ReportParameter>
+    <ReportParameter Name="p_tests">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <DataSetReference>
+          <DataSetName>dt_tests</DataSetName>
+          <ValueField>sec_hardening_tests_id</ValueField>
+        </DataSetReference>
+      </DefaultValue>
+      <Prompt>Tests</Prompt>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>dt_tests</DataSetName>
+          <ValueField>sec_hardening_tests_id</ValueField>
+          <LabelField>test_nm</LabelField>
+        </DataSetReference>
+      </ValidValues>
+      <MultiValue>true</MultiValue>
+    </ReportParameter>
+    <ReportParameter Name="p_exclude_exempt">
+      <DataType>Boolean</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>true</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Exclude Exempt</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>p_batches</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>1</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>p_env</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>2</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>p_tests</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>3</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>p_exclude_exempt</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <Language>en-US</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>c211962b-9cf7-4289-859f-6055380fd543</rd:ReportID>
+</Report>

@@ -1,0 +1,318 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="d8ff3460-f5ea-402c-95ca-392c12b5ed09" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Time Dim</ID>
+  <Name>Time Dim</Name>
+  <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2176" scrolltop="-9459" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="7726" y="23918" backcolor="15334399" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge.2" tooltip="TimeDim" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3334" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="00080000060d000088130000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_TimeDim" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-2176</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-9459</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T08:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="9a23f275-1eee-4881-8ff6-b6eaabad0c32">
+    <DataSourceViewID>HPXR_EM</DataSourceViewID>
+  </Source>
+  <UnknownMember>Visible</UnknownMember>
+  <ErrorConfiguration dwd:design-time-name="80496781-d41e-49e2-92c0-e74e3d253aa2">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <DimensionPermissions>
+    <DimensionPermission dwd:design-time-name="8b0f1575-fbbb-4c0e-a1c9-d384bc5e2fb0">
+      <ID>DimensionPermission</ID>
+      <Name>DimensionPermission</Name>
+      <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+      <RoleID>Role</RoleID>
+      <ReadDefinition>Allowed</ReadDefinition>
+      <Read>Allowed</Read>
+    </DimensionPermission>
+    <DimensionPermission dwd:design-time-name="42023aee-ab80-4eae-9375-83f3b70a8b90">
+      <ID>DimensionPermission 1</ID>
+      <Name>DimensionPermission 1</Name>
+      <CreatedTimestamp>0001-01-01T08:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T08:00:00Z</LastSchemaUpdate>
+      <RoleID>Role 1</RoleID>
+      <Read>Allowed</Read>
+      <Write>Allowed</Write>
+    </DimensionPermission>
+  </DimensionPermissions>
+  <Attributes>
+    <Attribute dwd:design-time-name="392a1196-3d8e-4805-82af-c74bd24d41f0">
+      <ID>Time Key</ID>
+      <Name>Time Key</Name>
+      <Usage>Key</Usage>
+      <EstimatedCount>86400</EstimatedCount>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="fefde70e-45d0-477d-8b5d-ed9958f20907">
+          <NullProcessing>UnknownMember</NullProcessing>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="22c74988-a4ac-4db3-a81e-59c4ae78aebb">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>TimeKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="18733cf1-7586-46a9-bd0d-7b5e35a34f46">
+          <AttributeID>Time</AttributeID>
+          <Name>Time</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="06932804-1680-40d2-9d9a-2d83c187a578">
+          <AttributeID>Time24</AttributeID>
+          <Name>Time24</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="59a51284-afb0-440f-866e-fe5d62fe2816">
+          <AttributeID>Hour Name</AttributeID>
+          <Name>Hour Name</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="6838ce13-e08e-416d-9aa3-54fcc5f30bc8">
+          <AttributeID>Minute Name</AttributeID>
+          <Name>Minute Name</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="5721422a-21e6-40b1-bc0d-6ef34b8fecb9">
+          <AttributeID>Hour Number</AttributeID>
+          <Name>Hour Number</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="396f000e-7c25-4d43-89c5-1064cd9bd6a4">
+          <AttributeID>Hour24</AttributeID>
+          <Name>Hour24</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="f848e427-8ec4-46e7-bb1b-89aef8519b29">
+          <AttributeID>Minute Number</AttributeID>
+          <Name>Minute Number</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="9432c67f-d4d3-4bf4-b2ae-fee60d45c3ce">
+          <AttributeID>Second Number</AttributeID>
+          <Name>Second Number</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="463ccc6e-5ab2-4fd0-9597-4c594f429441">
+          <AttributeID>AMPM</AttributeID>
+          <Name>AMPM</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="e0f4d30a-48c2-4874-b9ab-3d26d242ba90">
+          <AttributeID>Elapsed Seconds</AttributeID>
+          <Name>Elapsed Seconds</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="dccd5c15-89a3-4af6-afe6-196458519483">
+      <ID>Time</ID>
+      <Name>Time</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="b04cbece-a548-4bb0-ab16-a85814c3601b">
+          <DataType>WChar</DataType>
+          <DataSize>11</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="2d337f04-8c6a-4716-829d-5b9739188ba2">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>Time</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="d43b758b-5b54-4aad-b775-a14ce3199ecc">
+      <ID>Time24</ID>
+      <Name>Time24</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="117a5e79-6f9f-45b4-b852-f5330b6d9331">
+          <DataType>WChar</DataType>
+          <DataSize>8</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="fe48e4f4-67d0-40e3-961e-37c300cb2931">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>Time24</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="1ab19a7c-fdcb-488e-8637-36f0bd647ee8">
+      <ID>Hour Name</ID>
+      <Name>Hour Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="cc042938-03db-4057-8470-502e4df7887a">
+          <DataType>WChar</DataType>
+          <DataSize>5</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="1af261e2-c4fb-42f2-b8b5-f9cfacd6ef51">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>HourName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="9b5a7642-589a-4b27-9f10-a7c365ce5d4f">
+      <ID>Minute Name</ID>
+      <Name>Minute Name</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="5ce63d9e-6790-4f4e-b8e6-bdad2f80d908">
+          <DataType>WChar</DataType>
+          <DataSize>8</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="b7406b19-abca-4f2f-9343-dc01f38eaad8">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>MinuteName</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="4b2ad1de-0164-4f2d-9c5a-56407248785d">
+      <ID>Hour Number</ID>
+      <Name>Hour Number</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="62edacca-5ef1-447f-bc31-d3e102914cbc">
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="7e6c1040-41f9-465d-8a1d-0a90dda8e789">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>HourNumber</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="09f93cf9-ded0-48f0-90dd-dff620728aae">
+      <ID>Hour24</ID>
+      <Name>Hour24</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="310ecf05-aece-46de-bf49-9c6ffcc012c1">
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="eb9eab56-c156-4057-9072-97817f654717">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>Hour24</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="c8fd521f-0e45-4358-9697-a33c27018686">
+      <ID>Minute Number</ID>
+      <Name>Minute Number</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="2d0ebf7a-097b-4655-b38d-4557971fbc99">
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="691e2309-6914-4e0f-86db-8cd57400bf4c">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>MinuteNumber</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="76dbdf34-2cfe-4b1d-b2a8-74312b879d68">
+      <ID>Second Number</ID>
+      <Name>Second Number</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="54b2013a-200f-4346-a462-f75bca4fee1a">
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="dd0b8247-1a5d-4a5c-9da7-3e3cd544ae20">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>SecondNumber</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="04826e8b-dd9a-4989-b0cc-38e5f4e9f7c3">
+      <ID>AMPM</ID>
+      <Name>AMPM</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="84cbf0bf-872f-4c1e-aa27-24b44ed9fe1e">
+          <DataType>WChar</DataType>
+          <DataSize>2</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="539e16fe-310b-4b34-9594-e6bf06aab430">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>AMPM</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="60b32e66-2ca1-42d8-be8c-0bfa46b11bd1">
+      <ID>Elapsed Seconds</ID>
+      <Name>Elapsed Seconds</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="4a74b2c7-f8d9-45b1-adb1-13416fa8a7c1">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ce76d465-6614-463a-9da7-0782b1c5dee2">
+            <TableID>dbo_TimeDim</TableID>
+            <ColumnID>ElapsedSeconds</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+    </Attribute>
+  </Attributes>
+</Dimension>

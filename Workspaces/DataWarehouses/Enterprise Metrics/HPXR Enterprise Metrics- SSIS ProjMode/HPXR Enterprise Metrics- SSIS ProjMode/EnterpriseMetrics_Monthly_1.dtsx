@@ -1,0 +1,333 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/15/2015 11:26:15 AM"
+  DTS:CreationName="SSIS.Package.3"
+  DTS:CreatorComputerName="BND-IT-DSK1004"
+  DTS:CreatorName="PACIFICSOURCE\e1004"
+  DTS:DTSID="{45AF8AF2-AE9B-45C9-81BA-228E1C651238}"
+  DTS:ExecutableType="SSIS.Package.3"
+  DTS:LastModifiedProductVersion="14.0.3006.16"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="EnterpriseMetrics_Monthly_1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="28"
+  DTS:VersionGUID="{0E0B2821-B39F-4064-BF2E-A7C381A5CFE7}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">6</DTS:Property>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{EF2587F4-B225-4BD3-8DEB-6D3FBFC01FC2}"
+      DTS:ObjectName="destServer">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">dwqa</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{EF5046F9-8F93-40D2-AD80-129ADE58459C}"
+      DTS:ObjectName="sourceServerCasetrakker">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">dwqa</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{0D3456A5-9B4C-4FBE-AB66-0DCBB7AE7DD9}"
+      DTS:ObjectName="sourceServerOnBaseInterface">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-webdbqa</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{1158C2BD-5CC4-4093-83C2-991FAF8978E3}"
+      DTS:ObjectName="sourceServerReportAux">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">dwqa</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{43705B74-0486-41FB-9979-4346B0D912EA}"
+      DTS:ObjectName="sourceServerShoreTel">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-sqldw01</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{1E5A8AF4-C911-4B15-A537-5E7537775F91}"
+      DTS:ObjectName="Span">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">Month</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\AutoAdjudication"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{74C4C06A-74B4-451F-BBC3-0C4A325E1F02}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="AutoAdjudication"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>AutoAdjudication.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>Span</ParameterName>
+            <BindedVariableOrParameterName>$Package::Span</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\AverageTurnaround_Processed30Days"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{F453F7C1-7D8C-4AFB-8F9E-8704176BEF10}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="AverageTurnaround_Processed30Days"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>AverageTurnaround_Processed30Days.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\CallServiceLevels"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{26e4a701-fece-4694-97a2-e889ed4ccb72}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="CallServiceLevels"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>CallServiceLevels.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerShoreTel</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>Span</ParameterName>
+            <BindedVariableOrParameterName>$Package::Span</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\CommercialHospitalDaysPer1000"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{BC494A87-881C-4B30-BAC4-CC192A9F5E56}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="CommercialHospitalDaysPer1000"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>CommercialHospitalDaysPer1000.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerCasetrakker</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\InTouchForEmployers"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{d5776392-90be-4cea-89b7-54cdd810e163}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="InTouchForEmployers"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>InTouchForEmployers.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\InTouchForProviders"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{41082A5B-EDC6-48EB-857F-2271489BA7DC}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="InTouchForProviders"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>InTouchForProviders.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\PercentClaimsElectronic"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{9061E86D-3C20-4C65-9743-E3156237D973}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="PercentClaimsElectronic"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>PercentClaimsElectronic.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerReportAux</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\PharmacyClaimsTAT"
+      DTS:CreationName="SSIS.ExecutePackageTask.3"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{5EC56FC7-35D1-4159-8AE0-801501A6E7A3}"
+      DTS:ExecutableType="SSIS.ExecutePackageTask.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="PharmacyClaimsTAT"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>PharmacyClaimsTAT.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>destServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::destServer</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>sourceServer</ParameterName>
+            <BindedVariableOrParameterName>$Package::sourceServerOnBaseInterface</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql11">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="262,42"
+          Id="Package\AutoAdjudication"
+          TopLeft="53.9285714285713,189.166666666667" />
+        <NodeLayout
+          Size="262,42"
+          Id="Package\AverageTurnaround_Processed30Days"
+          TopLeft="53.9285714285713,395.291666666667" />
+        <NodeLayout
+          Size="262,42"
+          Id="Package\CallServiceLevels"
+          TopLeft="53.9285714285713,326.583333333333" />
+        <NodeLayout
+          Size="262,42"
+          Id="Package\CommercialHospitalDaysPer1000"
+          TopLeft="53.9285714285713,257.875" />
+        <NodeLayout
+          Size="262,42"
+          Id="Package\InTouchForProviders"
+          TopLeft="53.9285714285713,464" />
+        <NodeLayout
+          Size="262,42"
+          Id="Package\PercentClaimsElectronic"
+          TopLeft="53.9285714285713,120.458333333333" />
+        <NodeLayout
+          Size="262,42"
+          Id="Package\PharmacyClaimsTAT"
+          TopLeft="53.9285714285713,51.7499999999998" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\InTouchForEmployers"
+          TopLeft="53.9285714285713,566" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

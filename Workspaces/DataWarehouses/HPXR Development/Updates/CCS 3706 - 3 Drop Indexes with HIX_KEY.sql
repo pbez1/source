@@ -1,0 +1,8 @@
+USE [HPXR]
+GO
+
+/****** Object:  Index [XIF1MEMBER_MONTH_FACT]    Script Date: 8/22/2014 9:06:22 AM ******/
+DROP INDEX [XIF1MEMBER_MONTH_FACT] ON [dbo].[MEMBER_MONTH_FACT]
+GO
+
+

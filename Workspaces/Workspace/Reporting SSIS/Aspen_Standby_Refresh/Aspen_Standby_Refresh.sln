@@ -1,0 +1,17 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{D183A3D8-5FD8-494B-B014-37F57B35E655}") = "Aspen_Standby_Refresh", "Aspen_Standby_Refresh\Aspen_Standby_Refresh.dtproj", "{D5D6A949-3481-49CB-8068-443BF0404859}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D5D6A949-3481-49CB-8068-443BF0404859}.Development|Default.ActiveCfg = Development
+		{D5D6A949-3481-49CB-8068-443BF0404859}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,27 @@
+USE [HPXR]
+GO
+
+/****** Object:  View [dbo].[vwMIPI_BUS_SEG_SHORT_DIM]    Script BUS_SEG_SHORT: 4/13/2018 11:13:51 AM ******/
+DROP VIEW IF EXISTS [dbo].vwMIPI_BUS_SEG_SHORT_DIM
+GO
+
+/****** Object:  View [dbo].[vwMIPI_BUS_SEG_SHORT_DIM]    Script BUS_SEG_SHORT: 4/13/2018 11:13:51 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+CREATE VIEW [dbo].vwMIPI_BUS_SEG_SHORT_DIM AS 
+	select
+		BUS_SEG_SHORT_KEY as BUS_SEG_SHORT_KEY
+		,[BUS_SEG_1] AS [Bus Seg 1]
+		,[BUS_SEG_2] AS [Bus Seg 2]
+		,[BUS_SEG_3] AS [Bus Seg 3]
+		,[BUS_SEG_4] AS [Bus Seg 4]
+		,[BUS_SEG_5] AS [Bus Seg 5]
+	from HPXR.dbo.BUS_SEG_SHORT_DIM
+GO
+
+

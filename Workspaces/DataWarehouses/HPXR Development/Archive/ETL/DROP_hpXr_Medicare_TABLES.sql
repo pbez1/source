@@ -1,0 +1,53 @@
+
+DROP TABLE hpxradmin.RISK_ADJ_FACT
+go
+
+
+
+DROP TABLE hpxradmin.RISK_ADJ_DIM
+go
+
+
+
+DROP TABLE hpxradmin.MMR_FACT
+go
+
+
+
+DROP TABLE hpxradmin.MMR_MEMBER_DIM
+go
+
+
+
+DROP TABLE hpxradmin.MMR_IND_DIM
+go
+
+
+
+DROP TABLE hpxradmin.MMR_DIM
+go
+
+
+
+DROP TABLE hpxradmin.MEDICARE_EVENT_FACT
+go
+
+
+
+DROP TABLE hpxradmin.PLAN_BENEFIT_DIM
+go
+
+
+
+DROP TABLE hpxradmin.BILLING_GRP_DIM
+go
+
+
+
+DROP TABLE hpxradmin.MEDICARE_REGION_DIM
+go
+
+
+
+DROP TABLE hpxradmin.MEDICARE_EVENT_DIM
+go

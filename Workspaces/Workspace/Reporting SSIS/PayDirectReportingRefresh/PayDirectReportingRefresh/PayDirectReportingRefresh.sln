@@ -1,0 +1,17 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual Studio 2005
+Project("{D183A3D8-5FD8-494B-B014-37F57B35E655}") = "PayDirectReportingRefresh", "PayDirectReportingRefresh.dtproj", "{BDBC41DF-21AF-4677-8C44-C8B14A2E6B47}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BDBC41DF-21AF-4677-8C44-C8B14A2E6B47}.Development|Default.ActiveCfg = Development
+		{BDBC41DF-21AF-4677-8C44-C8B14A2E6B47}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

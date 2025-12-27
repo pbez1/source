@@ -1,0 +1,39 @@
+-- Dental: Selecting Records to Update
+--Select
+--	 CF.CLAIM_ID
+--	,CF.CLAIM_NUM
+--	,CF.PAT_TOT_LIAB_AMT
+--	,CF.PAT_LIAB_DSALWD_AMT
+--	,CDDL.CLCL_ID
+--	,CDDL.CDDL_SEQ_NO
+--	,CDDL.CDDL_TOT_PA_LIAB
+--	,CDDL.CDDL_DIS_PA_LIAB
+--From 
+--	HPXR.dbo.CLAIM_FACT AS CF
+--	 Inner Join FACETS.dbo.CMC_CDDL_CL_LINE AS CDDL
+--		ON CF.CLAIM_ID = CDDL.CLCL_ID AND CF.CLAIM_NUM = CDDL.CDDL_SEQ_NO
+--Where
+--	 CDDL.CDDL_TOT_PA_LIAB > 0 OR CDDL.CDDL_DIS_PA_LIAB > 0
+--GO
+
+-- Dental: Update Statement
+Print ''
+Print 'Dental Patient Liability Update Started....'
+Print ''
+GO
+Update HPXR.dbo.CLAIM_FACT
+Set PAT_TOT_LIAB_AMT = CDDL.CDDL_TOT_PA_LIAB,
+	PAT_LIAB_DSALWD_AMT = CDDL.CDDL_DIS_PA_LIAB,
+	ADJ_PAT_TOT_LIAB_AMT = CDDL.CDDL_TOT_PA_LIAB,
+	ADJ_PAT_LIAB_DSALWD_AMT = CDDL.CDDL_DIS_PA_LIAB
+From 
+	HPXR.dbo.CLAIM_FACT AS CF
+	 Inner Join FACETS.dbo.CMC_CDDL_CL_LINE AS CDDL
+		ON CF.CLAIM_ID = CDDL.CLCL_ID AND CF.CLAIM_NUM = CDDL.CDDL_SEQ_NO
+Where
+	 CDDL.CDDL_TOT_PA_LIAB > 0 OR CDDL.CDDL_DIS_PA_LIAB > 0
+GO
+Print ''
+Print 'Dental Patient Liability Update Complete....'
+Print ''
+GO

@@ -1,0 +1,155 @@
+
+IF OBJECT_ID('dbo.PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN') IS NOT NULL
+BEGIN
+    DROP PROCEDURE dbo.PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN
+    IF OBJECT_ID('dbo.PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN') IS NOT NULL
+        PRINT '<<< FAILED DROPPING PROCEDURE dbo.PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN >>>'
+    ELSE
+        PRINT '<<< DROPPED PROCEDURE dbo.PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN >>>'
+END
+go
+
+CREATE PROCEDURE dbo.PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN
+
+AS 
+
+-- ************************************************************************
+-- Procedure Name:  PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN					
+-- Creation Date: 5/23/2012							
+-- Copyright: PacificSource					
+-- Written by: Jody Pilsworth						
+--									
+-- Purpose: Drop and Rebuild working stage table of BLSB Billing Insert and Orphan records
+-- 									
+-- Dependencies: <list any programming dependencies - tables, etc.>	
+--									
+-- Input Parameters: <list any input parameters>			
+--									
+-- Output Parameters: <list any output parameters>			
+--									
+-- Return Status: <list any return codes>				
+--									
+-- Usage: <a sample usage statement>					
+--									
+-- Local Variables/Tables: <list all local variables/tables used>	
+--									
+-- Called By: <what this is called by>					
+--									
+-- Calls: <anything this script calls>					
+--									
+-- Data Modifications: <any modifications to tables>			
+--									
+-- Last Development/Refinement Edit: 5/23/2012					
+--									
+-- Major Updates:							
+-- Date: 		Author: 		Purpose:			
+-- ==========================================================================
+--	05/23/2012	Jody Pilsworth	Created
+--
+-- ************************************************************************
+
+-- Testing: EXEC PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN
+-- Select count(*) From stage.ZZ_BLSB_INSERT_ORPHAN
+
+-- Checking for Existence of stage working Table
+IF OBJECT_ID(N'HPXR.stage.ZZ_BLSB_INSERT_ORPHAN', N'U') IS NOT NULL 
+TRUNCATE TABLE HPXR.stage.ZZ_BLSB_INSERT_ORPHAN
+
+-- Populating New Facets BLSB records as well as identifying Orphans (deleted in Facets but still in target)
+Insert Into HPXR.stage.ZZ_BLSB_INSERT_ORPHAN
+Select 
+	-- Facets BLSB
+	F.BLEI_CK  AS F_BLEI_CK 
+	,F.BLBL_DUE_DT AS F_BLBL_DUE_DT
+	,F.CSPI_ID AS F_CSPI_ID
+	,F.PDPD_ID AS F_PDPD_ID
+	,F.PDBL_ID AS F_PDBL_ID
+	,F.BLSB_COV_DUE_DT AS F_BLSB_COV_DUE_DT
+	,F.BLSB_COV_FROM_DT AS F_BLSB_COV_FROM_DT
+	,F.BLSB_PREM_TYPE AS F_BLSB_PREM_TYPE
+	,F.SBSB_CK AS F_SBSB_CK
+	,F.MEME_CK AS F_MEME_CK
+	,F.BLSB_CREATE_DTM AS F_BLSB_CREATE_DTM
+	,F.BLSB_COV_THRU_DT AS F_BLSB_COV_THRU_DT
+	,F.BLEI_BILL_LEVEL AS F_BLEI_BILL_LEVEL
+	,F.SGSG_CK AS F_SGSG_CK
+	,F.BLSB_DISP_CD AS F_BLSB_DISP_CD
+	,F.BLSB_RESOLVE_IND AS F_BLSB_RESOLVE_IND
+	,F.BLSB_INVOICE_DTM AS F_BLSB_INVOICE_DTM
+	,F.BLSB_PREM_IND AS F_BLSB_PREM_IND
+	,F.BLSB_MODE AS F_BLSB_MODE
+	,F.BLSB_LVS_SB AS F_BLSB_LVS_SB
+	,F.BLSB_LVS_DEP AS F_BLSB_LVS_DEP
+	,F.BLSB_VOL AS F_BLSB_VOL
+	,F.BLSB_PREM_SB AS F_BLSB_PREM_SB
+	,F.BLSB_PREM_DEP AS F_BLSB_PREM_DEP
+	,F.BLSB_LOAD_AMT_SB AS F_BLSB_LOAD_AMT_SB
+	,F.BLSB_LOAD_AMT_DEP AS F_BLSB_LOAD_AMT_DEP
+	,F.BLSB_CONV_PREM_SB AS F_BLSB_CONV_PREM_SB
+	,F.BLSB_CONV_PREM_DEP AS F_BLSB_CONV_PREM_DEP
+	,F.BLSB_ANNL_PREM_SB AS F_BLSB_ANNL_PREM_SB
+	,F.BLSB_ANNL_PREM_DEP AS F_BLSB_ANNL_PREM_DEP
+	,F.BLSB_LIAB_LMT_SB AS F_BLSB_LIAB_LMT_SB
+	,F.BLSB_LIAB_LMT_DEP AS F_BLSB_LIAB_LMT_DEP
+	,F.BLSB_COL_STRUCT AS F_BLSB_COL_STRUCT
+	,F.BLSB_COUNT_1 AS F_BLSB_COUNT_1
+	,F.BLSB_COUNT_2 AS F_BLSB_COUNT_2
+	,F.BLSB_COUNT_3 AS F_BLSB_COUNT_3
+	,F.BLSB_COUNT_4 AS F_BLSB_COUNT_4
+	,F.BLSB_COUNT_5 AS F_BLSB_COUNT_5
+	,F.BLSB_COUNT_6 AS F_BLSB_COUNT_6
+	,F.BLSB_BONW_ROW_IND AS F_BLSB_BONW_ROW_IND
+	,F.MCRE_CRCR_ID AS F_MCRE_CRCR_ID
+	,F.CSCS_ID AS F_CSCS_ID
+	,F.BLSB_FI AS F_BLSB_FI
+	,F.BLSB_RT_ST AS F_BLSB_RT_ST
+	,F.BLSB_RT_CNTY AS F_BLSB_RT_CNTY
+	,F.BLSB_RT_AREA AS F_BLSB_RT_AREA
+	,F.BLSB_RT_SIC AS F_BLSB_RT_SIC
+	,F.PDBL_TYPE AS F_PDBL_TYPE
+	,F.BLSB_MR_ENTL_CD AS F_BLSB_MR_ENTL_CD
+	,F.PDPD_CAP_POP_LVL AS F_PDPD_CAP_POP_LVL
+	,F.PDBC_PFX AS F_PDBC_PFX
+	,F.BLSB_LOCK_TOKEN AS F_BLSB_LOCK_TOKEN
+	-- Stage BLSB
+	,H.BLEI_CK AS H_BLEI_CK
+	,H.BLBL_DUE_DT AS H_BLBL_DUE_DT
+	,H.CSPI_ID AS H_CSPI_ID
+	,H.PDPD_ID AS H_PDPD_ID
+	,H.PDBL_ID AS H_PDBL_ID
+	,H.BLSB_COV_DUE_DT AS H_BLSB_COV_DUE_DT
+	,H.BLSB_COV_FROM_DT AS H_BLSB_COV_FROM_DT
+	,H.BLSB_PREM_TYPE AS H_BLSB_PREM_TYPE
+	,H.SBSB_CK AS H_SBSB_CK
+	,H.MEME_CK AS H_MEME_CK
+	,H.BLSB_CREATE_DTM AS H_BLSB_CREATE_DTM
+	,CASE
+		WHEN H.BLEI_CK IS NULL THEN 'INSERT'
+		WHEN F.BLEI_CK IS NULL THEN 'ORPHAN'
+		ELSE 'UNKNOWN'
+	 END AS INSERT_ORPHAN
+From 
+	HPXR.stage.CMC_BLSB_SB_DETAIL AS H
+		Full Outer Join FACETS.dbo.CMC_BLSB_SB_DETAIL AS F
+			ON H.BLEI_CK = F.BLEI_CK
+				AND H.BLBL_DUE_DT = F.BLBL_DUE_DT 
+				AND H.CSPI_ID = F.CSPI_ID 
+				AND H.PDPD_ID = F.PDPD_ID 
+				AND H.PDBL_ID = F.PDBL_ID 
+				AND H.BLSB_COV_DUE_DT = F.BLSB_COV_DUE_DT 
+				AND H.BLSB_COV_FROM_DT = F.BLSB_COV_FROM_DT 
+				AND H.BLSB_PREM_TYPE = F.BLSB_PREM_TYPE 
+				AND H.SBSB_CK = F.SBSB_CK 
+				AND H.MEME_CK = F.MEME_CK 
+				AND H.BLSB_CREATE_DTM = F.BLSB_CREATE_DTM 
+Where
+	H.BLEI_CK IS NULL		-- Inserts
+	OR (F.BLEI_CK IS NULL AND H.FACETS_DELETE_IND = 'N')	-- Deletes
+
+GO
+
+IF OBJECT_ID('dbo.PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN') IS NOT NULL
+    PRINT '<<< CREATED PROCEDURE dbo.PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN >>>'
+ELSE
+    PRINT '<<< FAILED CREATING PROCEDURE dbo.PR_POPULATE_ZZ_BLSB_INSERT_ORPHAN >>>'
+GO

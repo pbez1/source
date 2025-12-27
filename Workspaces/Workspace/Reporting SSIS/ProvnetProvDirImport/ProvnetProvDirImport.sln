@@ -1,0 +1,17 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{D183A3D8-5FD8-494B-B014-37F57B35E655}") = "ProvnetProvDirImport", "ProvnetProvDirImport\ProvnetProvDirImport.dtproj", "{C2683E1F-A72C-42D0-8EAE-002ECDE8D384}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C2683E1F-A72C-42D0-8EAE-002ECDE8D384}.Development|Default.ActiveCfg = Development
+		{C2683E1F-A72C-42D0-8EAE-002ECDE8D384}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

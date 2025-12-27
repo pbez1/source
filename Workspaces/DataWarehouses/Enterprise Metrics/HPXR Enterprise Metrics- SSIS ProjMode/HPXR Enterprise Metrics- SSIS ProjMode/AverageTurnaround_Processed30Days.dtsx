@@ -1,0 +1,610 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="8/28/2012 2:53:54 PM"
+  DTS:CreationName="SSIS.Package.3"
+  DTS:CreatorComputerName="BND-IT-LAP1004"
+  DTS:CreatorName="PACIFICSOURCE\e1004"
+  DTS:DTSID="{D65A0165-FD36-41A8-9DF8-8837288BAEEA}"
+  DTS:ExecutableType="SSIS.Package.3"
+  DTS:LastModifiedProductVersion="11.0.3436.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="AverageTurnaround_Processed30Days"
+  DTS:PackageType="5"
+  DTS:VersionBuild="48"
+  DTS:VersionGUID="{072901B0-E15D-43DC-857F-EC99CE0E405C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">6</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationServer]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{D3DAF480-06AC-486E-88BA-9C314CBB62A9}"
+      DTS:ObjectName="DestinationServer">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Package::destServer]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=spf-sv-bidevdb1;Initial Catalog=ReportAux;Provider=SQLNCLI11;OLE DB Services=2;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-MOHI - Total COB Work Items Remaining-{0D31C798-69A6-4743-B59C-4A724778BD19}spf-sv-bidevdb1.HPXR1;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceServer]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{9A5004BC-5225-4B0C-87D1-3B5BED5817FA}"
+      DTS:ObjectName="SourceServer">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Package::sourceServer]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=spf-sv-bidevdb1;Initial Catalog=ReportAux;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-MOHI - Total COB Work Items Remaining-{F86BA3F1-AFB5-4481-AF5D-C3940244E114}or1sql01\sql2008prod1.ECRS_COB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{9538B8CA-71F1-4DC7-9578-CA7C26A9816B}"
+      DTS:ObjectName="destServer">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-bidevdb1</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{114A60B5-1FC0-40F4-A3EE-5961F8194630}"
+      DTS:ObjectName="sourceServer">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">spf-sv-bidevdb1</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Insert Metric Result Data"
+      DTS:CreationName="SSIS.Pipeline.3"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{05900365-97D8-4155-B53C-4AB68D5D89DD}"
+      DTS:ExecutableType="SSIS.Pipeline.3"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Insert Metric Result Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          BLOBTempStoragePath=""
+          bufferTempStoragePath=""
+          version="1">
+          <components>
+            <component
+              refId="Package\Insert Metric Result Data\Destination EM_MeasureResult"
+              componentClassID="{4ADA7EAA-136C-4215-8098-D7A7C27FC0D1}"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination EM_MeasureResult"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[EM_MeasureResult]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,FIRE_TRIGGERS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DestinationServer]"
+                  connectionManagerRefId="Package.ConnectionManagers[DestinationServer]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[NumeratorValue]"
+                      cachedDataType="numeric"
+                      cachedName="NumeratorValue"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[NumeratorValue]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[NumeratorValue]" />
+                    <inputColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[DenominatorValue]"
+                      cachedDataType="numeric"
+                      cachedName="DenominatorValue"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[DenominatorValue]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[DenominatorValue]" />
+                    <inputColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[PeriodDateStart]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="PeriodDateStart"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateStart]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateStart]" />
+                    <inputColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[PeriodDateEnd]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="PeriodDateEnd"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateEnd]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]" />
+                    <inputColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[Deleted]"
+                      cachedDataType="ui1"
+                      cachedName="Deleted"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Deleted]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Deleted]" />
+                    <inputColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[Comments]"
+                      cachedCodepage="1252"
+                      cachedDataType="text"
+                      cachedName="Comments"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Comments]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Comments]" />
+                    <inputColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].Columns[Measure_Definition_Code]"
+                      cachedDataType="i8"
+                      cachedName="Measure_Definition_Code"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Definition_Code]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Result_sysid]"
+                      dataType="i8"
+                      name="Measure_Result_sysid" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[NumeratorValue]"
+                      dataType="numeric"
+                      name="NumeratorValue"
+                      precision="18"
+                      scale="5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[DenominatorValue]"
+                      dataType="numeric"
+                      name="DenominatorValue"
+                      precision="18"
+                      scale="5" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateStart]"
+                      dataType="dbTimeStamp"
+                      name="PeriodDateStart" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[PeriodDateEnd]"
+                      dataType="dbTimeStamp"
+                      name="PeriodDateEnd" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[InsertDateTime]"
+                      dataType="dbTimeStamp"
+                      name="InsertDateTime" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[UpdateDateTime]"
+                      dataType="dbTimeStamp"
+                      name="UpdateDateTime" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Deleted]"
+                      dataType="ui1"
+                      name="Deleted" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Comments]"
+                      codePage="1252"
+                      dataType="text"
+                      name="Comments" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input].ExternalColumns[Measure_Definition_Code]"
+                      dataType="i8"
+                      name="Measure_Definition_Code" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Insert Metric Result Data\Source Data"
+              componentClassID="{165A526D-D5DE-47FF-96A6-F8274C19826B}"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Source Data"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SET NOCOUNT ON
+
+declare @results table
+(
+	[Measure_Definition_Code] [bigint] NOT NULL,
+	[NumeratorValue] [decimal](18, 2) NULL,
+	[DenominatorValue] [decimal](18, 2) NULL,
+	[PeriodDateStart] [datetime] NULL,
+	[PeriodDateEnd] [datetime] NULL,
+	[Deleted] [tinyint] NULL,
+	[Comments] [varchar](max) NULL
+)
+
+declare @startDate datetime,@endDate datetime
+set @startDate = DATEADD(month, DATEDIFF(month, 0, GETDATE())-1, 0)
+set @endDate = DATEADD(s,-1,DATEADD(mm, DATEDIFF(m,0,GETDATE()),0))
+
+
+INSERT INTO @results 
+execute [dbo].[spEM_AverageTurnaround] @startDate, @endDate 
+
+select *
+from @results</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Insert Metric Result Data\Source Data.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceServer]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceServer]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[NumeratorValue]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[NumeratorValue]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[NumeratorValue]"
+                      name="NumeratorValue"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[DenominatorValue]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[DenominatorValue]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[DenominatorValue]"
+                      name="DenominatorValue"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateStart]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateStart]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateStart]"
+                      name="PeriodDateStart"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateEnd]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[PeriodDateEnd]"
+                      name="PeriodDateEnd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Deleted]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Deleted]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Deleted]"
+                      name="Deleted"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Comments]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Comments]"
+                      name="Comments"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Measure_Definition_Code]"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].Columns[Measure_Definition_Code]"
+                      name="Measure_Definition_Code"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[NumeratorValue]"
+                      dataType="numeric"
+                      name="NumeratorValue"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[DenominatorValue]"
+                      dataType="numeric"
+                      name="DenominatorValue"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateStart]"
+                      dataType="dbTimeStamp"
+                      name="PeriodDateStart" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[PeriodDateEnd]"
+                      dataType="dbTimeStamp"
+                      name="PeriodDateEnd" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Deleted]"
+                      dataType="ui1"
+                      name="Deleted" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Comments]"
+                      codePage="1252"
+                      dataType="text"
+                      name="Comments" />
+                    <externalMetadataColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output].ExternalColumns[Measure_Definition_Code]"
+                      dataType="i8"
+                      name="Measure_Definition_Code" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Measure_Definition_Code]"
+                      dataType="i8"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Measure_Definition_Code]"
+                      name="Measure_Definition_Code" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[NumeratorValue]"
+                      dataType="numeric"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[NumeratorValue]"
+                      name="NumeratorValue"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[DenominatorValue]"
+                      dataType="numeric"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[DenominatorValue]"
+                      name="DenominatorValue"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateStart]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateStart]"
+                      name="PeriodDateStart" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateEnd]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[PeriodDateEnd]"
+                      name="PeriodDateEnd" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Deleted]"
+                      dataType="ui1"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Deleted]"
+                      name="Deleted" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                      codePage="1252"
+                      dataType="text"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[Comments]"
+                      name="Comments" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Insert Metric Result Data.Paths[OLE DB Source Output]"
+              endId="Package\Insert Metric Result Data\Destination EM_MeasureResult.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Insert Metric Result Data\Source Data.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql11">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Insert Metric Result Data"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Insert Metric Result Data">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="225,42"
+          Id="Package\Insert Metric Result Data\Destination EM_MeasureResult"
+          TopLeft="5.50000000000001,107.5" />
+        <NodeLayout
+          Size="137,42"
+          Id="Package\Insert Metric Result Data\Source Data"
+          TopLeft="49.5,5.5" />
+        <EdgeLayout
+          Id="Package\Insert Metric Result Data.Paths[OLE DB Source Output]"
+          TopLeft="118,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Insert Metric Result Data\Source Data">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

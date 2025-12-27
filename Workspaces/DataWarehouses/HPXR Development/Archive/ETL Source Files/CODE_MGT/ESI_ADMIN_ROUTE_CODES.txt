@@ -1,0 +1,33 @@
+BC 	 Buccal
+DT 	 Dental
+EP 	 Epidural (only)
+IA 	 Intraarterial
+IC 	 Intracavernosal
+ID 	 Intradermal
+IH 	 Inhalation
+IJ 	 Injection (unspecified parenteral routes)
+IL 	 Impantation
+IM 	 Intramuscular (only; repository; etc.)
+IO 	 Intraocular
+IP 	 Intraperitoneal
+IR 	" Irrigation (bladder, wounds, etc.)"
+IS 	 Intravesical
+IT 	 Intrathecal
+IU 	 Intraarticular
+IV 	 Intravenous (only)
+MC 	 Miscellaneous (medical supplies; non-drugs)
+MM 	 Mucous Membrane (topical mouth & throat)
+NS 	 Nasal
+OP 	 Opthalmic (includes eye-ear preps)
+OT 	 Otic.
+PF 	 Perfusion
+PO 	 Oral
+RC 	 Rectal
+SL 	 Sublingual
+SQ 	 Subcutaneous
+TD 	 Transdermal
+TL 	 Translingual
+TP 	" Topical (hair, nails and skin)"
+UN 	 Unknown
+UR 	 Urethral
+VG 	 Vaginal 

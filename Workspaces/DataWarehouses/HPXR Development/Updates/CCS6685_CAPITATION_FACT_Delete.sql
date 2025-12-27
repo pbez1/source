@@ -1,0 +1,44 @@
+/*
+
+Script:  
+Created Date: 04/19/2017
+Created By:  Jody Pilsworth
+
+Modifications:
+Date		Developer	Change
+---------------------------------------------------------------------------
+04/19/2017	JEP			Created
+
+*/
+
+
+USE HPXR
+GO
+
+BEGIN TRAN
+
+-- Delete statement:
+Delete CF
+From HPXR.dbo.CAPITATION_FACT AS CF 
+	Inner Join HPXR.dbo.CAPITATION_DIM AS CD ON CF.CAP_KEY = CD.CAP_KEY
+	Inner Join HPXR.dbo.GROUP_SUBGRP_DIM AS GSD ON CF.GRP_SUBGRP_KEY = GSD.GRP_SUBGRP_KEY
+Where 
+	CRBD_BAT_ID = 'ELIGADMBATCH'
+	AND CD.SCHEDULE_ID = 'MEDIHOME0030'
+	AND GSD.CLIENT_ID <> 'GA';
+
+/*
+ROLLBACK TRAN
+COMMIT TRAN
+*/
+
+/*
+Select GSD.CLIENT_ID,GSD.CLIENT_NAME,CD.*,CF.*
+From HPXR.dbo.CAPITATION_FACT AS CF 
+	Inner Join HPXR.dbo.CAPITATION_DIM AS CD ON CF.CAP_KEY = CD.CAP_KEY
+	Inner Join HPXR.dbo.GROUP_SUBGRP_DIM AS GSD ON CF.GRP_SUBGRP_KEY = GSD.GRP_SUBGRP_KEY
+Where 
+	CRBD_BAT_ID = 'ELIGADMBATCH'
+	AND CD.SCHEDULE_ID = 'MEDIHOME0030'
+	AND GSD.CLIENT_ID <> 'GA'
+*/

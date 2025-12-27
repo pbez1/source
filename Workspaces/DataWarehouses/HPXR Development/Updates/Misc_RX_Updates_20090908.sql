@@ -1,0 +1,225 @@
+
+-- Create RXCLAIMLINE_DIM Table
+IF OBJECT_ID('dbo.RXCLAIMLINE_DIM') IS NOT NULL
+  BEGIN
+    DROP TABLE dbo.RXCLAIMLINE_DIM
+  END
+GO
+CREATE TABLE dbo.RXCLAIMLINE_DIM
+(
+	RXCLAIMLINE_KEY integer NOT NULL,
+	COMPOUND_IND char(1) NULL,
+	DELIVERY_METHOD varchar(20) NULL,
+	COST_BASIS_CD varchar(20) NULL,
+	COST_BASIS_DESC varchar(100) NULL,
+	SPCL_BEN_PLAN_COVG_CD varchar(20) NULL,
+	SPCL_BEN_PLAN_COVG_DESC varchar(100) NULL,
+	RX_CLAIM_TYPE_CD varchar(20) NULL,
+	RX_CLAIM_TYPE_DESC varchar(100) NULL,
+	ADJ_REASON_CD varchar(20) NULL,
+	ADJ_REASON_DESC varchar(100) NULL,
+	FORMULARY_IND varchar(1) NULL,
+	DISPENSE_AS_WRITTEN_CD varchar(20) NULL,
+	DISPENSE_AS_WRITTEN_DESC varchar(100) NULL,
+	PROC_OPTION_CD varchar(20) NULL,
+	PROC_OPTION_DESC varchar(100) NULL,
+	MANAGED_ACCESS_CD varchar(20) NULL,
+	MANAGED_ACCESS_DESC varchar(100) NULL,
+	LOCK_IN_PROC_CD varchar(20) NULL,
+	DRUG_UTIL_REVIEW_CD varchar(20) NULL,
+	DRUG_UTIL_REVIEW_DESC varchar(100) NULL,
+	MEDICAID_WELFARE_CD varchar(20) NULL,
+	MEDICAID_WELFARE_DESC varchar(100) NULL,
+	COPAY_SOURCE_CD varchar(20) NULL,
+	COPAY_SOURCE_DESC varchar(100) NULL,
+	SPECIALTY_RX_CLAIM_CD varchar(20) NULL,
+	SPECIALTY_RX_CLAIM_DESC varchar(100) NULL,
+	PHARM_BENEFIT_IND varchar(1) NULL,
+	FRONT_END_DED_CLAIM_IND char(1) NULL,
+	MAC_REDUCED_IND char(1) NULL,
+	OUTDATED_ACTIVITY_IND char(1) NULL,
+	INS_AUDIT_KEY integer NOT NULL,
+	UPD_AUDIT_KEY integer NOT NULL,
+	CONSTRAINT RXCLAIMLINE_DIM_PK PRIMARY KEY CLUSTERED (RXCLAIMLINE_KEY ASC)
+)
+GO
+
+-- Adding Default record to RXCLAIMLINE_DIM
+IF (SELECT COUNT(*) FROM dbo.RXCLAIMLINE_DIM WHERE RXCLAIMLINE_KEY = 0) =0
+BEGIN
+	INSERT INTO dbo.RXCLAIMLINE_DIM
+           (RXCLAIMLINE_KEY
+           ,COMPOUND_IND
+           ,DELIVERY_METHOD
+           ,COST_BASIS_CD
+           ,COST_BASIS_DESC
+           ,SPCL_BEN_PLAN_COVG_CD
+           ,SPCL_BEN_PLAN_COVG_DESC
+           ,RX_CLAIM_TYPE_CD
+           ,RX_CLAIM_TYPE_DESC
+           ,ADJ_REASON_CD
+           ,ADJ_REASON_DESC
+           ,FORMULARY_IND
+           ,DISPENSE_AS_WRITTEN_CD
+           ,DISPENSE_AS_WRITTEN_DESC
+           ,PROC_OPTION_CD
+           ,PROC_OPTION_DESC
+           ,MANAGED_ACCESS_CD
+           ,MANAGED_ACCESS_DESC
+           ,LOCK_IN_PROC_CD
+           ,DRUG_UTIL_REVIEW_CD
+           ,DRUG_UTIL_REVIEW_DESC
+           ,MEDICAID_WELFARE_CD
+           ,MEDICAID_WELFARE_DESC
+           ,COPAY_SOURCE_CD
+           ,COPAY_SOURCE_DESC
+           ,SPECIALTY_RX_CLAIM_CD
+           ,SPECIALTY_RX_CLAIM_DESC
+           ,PHARM_BENEFIT_IND
+           ,FRONT_END_DED_CLAIM_IND
+           ,MAC_REDUCED_IND
+           ,OUTDATED_ACTIVITY_IND
+           ,INS_AUDIT_KEY
+           ,UPD_AUDIT_KEY)
+     VALUES
+           (0
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,''
+           ,0
+           ,0)
+END
+GO
+
+-- Add New Fields to RXCLAIMLINE_FACT
+ALTER TABLE RXCLAIMLINE_FACT 
+ADD RXCLAIMLINE_KEY integer NOT NULL
+CONSTRAINT DF_RXCLAIMLINE_KEY
+DEFAULT 0 WITH VALUES
+GO
+ALTER TABLE RXCLAIMLINE_FACT 
+ADD AWP_AMT decimal(9,5) 
+GO
+ALTER TABLE RXCLAIMLINE_FACT 
+ADD PROV_NPI_ID varchar(20) NULL
+GO
+ALTER TABLE RXCLAIMLINE_FACT 
+ADD PHARM_NPI_ID varchar(20) NULL
+GO
+
+-- Dropping and Adding Indexes and FK's
+ALTER TABLE dbo.RXCLAIMLINE_FACT DROP CONSTRAINT FK_PHARM_RXPROFILE
+GO
+ALTER TABLE dbo.RXCLAIMLINE_FACT DROP CONSTRAINT RX_CLAIM_IND_FK
+GO
+DROP INDEX dbo.RXCLAIMLINE_FACT.XIF12RXCLAIMLINE_FACT
+GO
+DROP INDEX dbo.RXCLAIMLINE_FACT.XIF11RXCLAIMLINE_FACT
+GO
+CREATE INDEX XIF11RXCLAIMLINE_FACT ON dbo.RXCLAIMLINE_FACT(RXCLAIMLINE_KEY  ASC)
+GO
+ALTER TABLE dbo.RXCLAIMLINE_FACT ADD CONSTRAINT FK_RXCLAIMLINE_DIM FOREIGN KEY (RXCLAIMLINE_KEY) REFERENCES RXCLAIMLINE_DIM(RXCLAIMLINE_KEY)
+GO
+
+-- Dropping unneeded Fields to RXCLAIMLINE_FACT
+ALTER TABLE RXCLAIMLINE_FACT 
+DROP COLUMN RXCLAIMPROFILEKEY
+GO
+ALTER TABLE RXCLAIMLINE_FACT 
+DROP COLUMN RX_CLAIM_IND_KEY
+GO
+
+-- Dropping unneeded Fields to DRUG_DIM
+ALTER TABLE DRUG_DIM 
+DROP COLUMN DELIVERY_METHOD
+GO
+ALTER TABLE DRUG_DIM 
+DROP COLUMN COMPOUND_IND
+GO
+
+-- Dropping unneeded RX Fields to CLAIM_FACT
+ALTER TABLE dbo.CLAIM_FACT DROP CONSTRAINT CLMLNFACT_RXCLAIMPROF_FK
+GO
+ALTER TABLE dbo.CLAIM_FACT DROP CONSTRAINT CLMLNFACT_RXCLAIMIND_FK
+GO
+DROP INDEX dbo.CLAIM_FACT.XIF46CLAIM_FACT
+GO
+DROP INDEX dbo.CLAIM_FACT.XIF47CLAIM_FACT
+GO
+ALTER TABLE CLAIM_FACT 
+DROP COLUMN RXCLAIMPROFILEKEY
+GO
+ALTER TABLE CLAIM_FACT 
+DROP COLUMN RX_CLAIM_IND_KEY
+GO
+
+-- Adding New RXCLAIMLINE_DIM link Field and Index to CLAIM_FACT
+ALTER TABLE CLAIM_FACT ADD RXCLAIMLINE_KEY integer NOT NULL
+CONSTRAINT DF_CLAIM_FACT_RXCLAIMLINE_KEY
+DEFAULT 0 WITH VALUES
+GO
+ALTER TABLE dbo.CLAIM_FACT
+	ADD CONSTRAINT CLMLNFACT_RXCLAIMLINE_DIM_FK FOREIGN KEY (RXCLAIMLINE_KEY) REFERENCES RXCLAIMLINE_DIM(RXCLAIMLINE_KEY)
+		ON DELETE NO ACTION
+		ON UPDATE NO ACTION
+GO
+
+
+
+-- Code to update CLAIM_FACT.RXCLAIMLINE_KEY
+-- Must be run after 
+--UPDATE HPXR.dbo.CLAIM_FACT
+--SET RXCLAIMLINE_KEY = RF.RXCLAIMLINE_KEY
+--FROM HPXR.dbo.CLAIM_FACT AS CF Inner Join HPXR.dbo.RXCLAIMLINE_FACT AS RF ON CF.CLAIM_ID = RF.CLAIM_ID
+--GO
+
+
+--------------------------------------------------------
+--------------------------------------------------------
+
+
+-- Adding new Rx Fields due to HD: CCS-431
+--	pmcy-id-qlfr is the pharmacy id qualifier code - 01 = NPI, 07 = NCPDP.  2-character field.
+--	pmcy-id is the pharmacy id.  15 character field.  This will either contain the 10 number NPI number, or the 6 number NCPDP number.
+--	prscr-submit-qlfr is the qualifier code for the prescriber.  01 = NPI, 12 = DEA.  2-character field.
+--	prscr-submit-nb is the submitted prescriber number.  This will either contain the 10 number NPI number, or the 9 character DEA number. 
+--		AVG-WHLSL-PRICE             PIC S9(04)V9(5).
+--		PMCY-ID-QLFR-CD             PIC  X(02). 
+--		PMCY-ID                     PIC  X(15). 
+--		PRSCR-SUBMIT-QLFR           PIC  X(02). 
+--		PRSCR-SUBMIT-NB             PIC  X(15). 
+ 
+--ALTER TABLE stage.ClaimRx
+--ADD AverageWholesalePrice MONEY,
+--PharmacyIDCode VARCHAR(02),
+--PharmacyID VARCHAR(15),
+--PrescriberQualifier VARCHAR(02),
+--PrescriberNumber VARCHAR(15)
+--GO

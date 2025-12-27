@@ -1,0 +1,10 @@
+C:\Users\dba13\source\repos\OSUpgrade\OSUpgrade\bin\Debug\OSUpgrade.exe.config
+C:\Users\dba13\source\repos\OSUpgrade\OSUpgrade\bin\Debug\OSUpgrade.exe
+C:\Users\dba13\source\repos\OSUpgrade\OSUpgrade\bin\Debug\OSUpgrade.pdb
+C:\Users\dba13\source\repos\OSUpgrade\OSUpgrade\obj\Debug\OSUpgrade.csproj.AssemblyReference.cache
+C:\Users\dba13\source\repos\OSUpgrade\OSUpgrade\obj\Debug\OSUpgrade.Form1.resources
+C:\Users\dba13\source\repos\OSUpgrade\OSUpgrade\obj\Debug\OSUpgrade.Properties.Resources.resources
+C:\Users\dba13\source\repos\OSUpgrade\OSUpgrade\obj\Debug\OSUpgrade.csproj.GenerateResource.cache
+C:\Users\dba13\source\repos\OSUpgrade\OSUpgrade\obj\Debug\OSUpgrade.csproj.CoreCompileInputs.cache
+C:\Users\dba13\source\repos\OSUpgrade\OSUpgrade\obj\Debug\OSUpgrade.exe
+C:\Users\dba13\source\repos\OSUpgrade\OSUpgrade\obj\Debug\OSUpgrade.pdb

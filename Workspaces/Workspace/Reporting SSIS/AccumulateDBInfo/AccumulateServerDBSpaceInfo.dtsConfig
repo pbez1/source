@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<DTSConfiguration>
+  <DTSConfigurationHeading>
+    <DTSConfigurationFileInfo GeneratedBy="PACIFICSOURCE\DBA03" GeneratedFromPackageName="AccumulateServerDBSpaceInfo" GeneratedFromPackageID="{9C6B22F3-B2BB-475E-912C-90F7303F7969}" GeneratedDate="7/12/2012 11:05:28 AM"/></DTSConfigurationHeading>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[local.admin].Properties[ConnectionString]" ValueType="String">
+  <ConfiguredValue>Data Source=ASPEN\REPORTING;Initial Catalog=admin;Provider=SQLNCLI10.1;Integrated Security=SSPI;Application Name=SSIS-AccumulateDBSpaceInfo-{100D4837-D80F-4018-9810-4705194578BB}ASPEN\REPORTING.admin;Auto Translate=False;</ConfiguredValue>
+</Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[local.admin].Properties[ServerName]" ValueType="String">
+    <ConfiguredValue>ASPEN\REPORTING</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Variables[User::EnvLevel].Properties[Value]" ValueType="String">
+    <ConfiguredValue>PROD</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Variables[User::EnvName].Properties[Value]" ValueType="String">
+  <ConfiguredValue>Production</ConfiguredValue>
+</Configuration>
+<Configuration ConfiguredType="Property" Path="\Package.Variables[User::EnvType].Properties[Value]" ValueType="String">
+  <ConfiguredValue>BI\DW</ConfiguredValue>
+</Configuration>
+<Configuration ConfiguredType="Property" Path="\Package.Variables[User::ServerName].Properties[Value]" ValueType="String">
+  <ConfiguredValue>ASPEN\REPORTING</ConfiguredValue>
+</Configuration>
+</DTSConfiguration>

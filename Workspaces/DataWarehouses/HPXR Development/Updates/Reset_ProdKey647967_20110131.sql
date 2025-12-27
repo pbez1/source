@@ -1,0 +1,46 @@
+Use HPXR
+GO
+
+-- Assessing the Impact
+Select * From HPXR.dbo.PRODUCT_DIM Where PROD_ID = 'PVF20001'
+Select 'PRODUCT_DIM',Count(*) From PRODUCT_DIM Where PROD_KEY = 647967
+Select 'ACCOUNTING_FACT',Count(*) From ACCOUNTING_FACT Where PROD_KEY = 647967
+Select 'ALT_FUND_FACT',Count(*) From ALT_FUND_FACT Where PROD_KEY = 647967
+Select 'AUTHORIZATION_FACT',Count(*) From AUTHORIZATION_FACT Where PROD_KEY = 647967
+Select 'BENEFIT_SUMM',Count(*) From BENEFIT_SUMM Where PROD_KEY = 647967
+Select 'BILLING_FACT',Count(*) From BILLING_FACT Where PROD_KEY = 647967
+Select 'CAPITATION_FACT',Count(*) From CAPITATION_FACT Where PROD_KEY = 647967
+Select 'CLAIM_FACT',Count(*) From CLAIM_FACT Where PROD_KEY = 647967
+Select 'COMMISSION_FACT',Count(*) From COMMISSION_FACT Where PROD_KEY = 647967
+Select 'CUSTSERV_FACT',Count(*) From CUSTSERV_FACT Where PROD_KEY = 647967
+Select 'ELIG_MO_FACT',Count(*) From ELIG_MO_FACT Where PROD_KEY = 647967
+Select 'ELIGIBILITY_FACT',Count(*) From ELIGIBILITY_FACT Where PROD_KEY = 647967
+Select 'PaidBasisBILLING_FACT',Count(*) From PaidBasisBILLING_FACT Where PROD_KEY = 647967
+GO
+
+-- Current HPXT Tables and Record Count Using PROD_KEY = 647967
+-- ============================================================
+--ACCOUNTING_FACT 40903
+--BENEFIT_SUMM 746
+--BILLING_FACT 11880
+
+-- Issue: Need to swap PROD_KEY 647967 for 634043 and then Delete PRODUCT_DIM record with PROD_KEY = 647967
+
+Update dbo.ACCOUNTING_FACT
+Set PROD_KEY = 634043
+Where PROD_KEY = 647967
+GO
+Update dbo.BENEFIT_SUMM
+Set PROD_KEY = 634043
+Where PROD_KEY = 647967
+GO
+Update dbo.BILLING_FACT
+Set PROD_KEY = 634043
+Where PROD_KEY = 647967
+GO
+Delete dbo.PRODUCT_DIM
+Where PROD_KEY = 647967
+GO
+
+
+

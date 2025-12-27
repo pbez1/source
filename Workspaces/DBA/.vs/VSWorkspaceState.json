@@ -1,0 +1,12 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Environment",
+    "\\Environment\\Dev",
+    "\\Environment\\Prod",
+    "\\Environment\\Prod\\Server",
+    "\\Environment\\QA",
+    "\\SSIS"
+  ],
+  "PreviewInSolutionExplorer": false
+}

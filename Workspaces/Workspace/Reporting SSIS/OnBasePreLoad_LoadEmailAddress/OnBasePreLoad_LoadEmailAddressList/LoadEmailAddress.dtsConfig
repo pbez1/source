@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<DTSConfiguration>
+	<DTSConfigurationHeading>
+		<DTSConfigurationFileInfo GeneratedBy="PACIFICSOURCE\DBA03" GeneratedFromPackageName="LoadEmailAddressTable" GeneratedFromPackageID="{708794A6-C76D-472C-AFF4-8F466489BA04}" GeneratedDate="9/22/2011 12:33:22 PM"/>
+	</DTSConfigurationHeading>
+	<Configuration ConfiguredType="Property" Path="\Package.LogProviders[SSIS log provider for Text files].Properties[ConfigString]" ValueType="String">
+		<ConfiguredValue>LoadEmailAddress.log</ConfiguredValue>
+	</Configuration>
+	<Configuration ConfiguredType="Property" Path="\Package.Connections[GORGONZOLA.NuView].Properties[ConnectionString]" ValueType="String">
+		<ConfiguredValue>Data Source=GORGONZOLA;Initial Catalog=NuView;Provider=SQLNCLI.1;Integrated Security=SSPI;Auto Translate=False;</ConfiguredValue>
+	</Configuration>
+	<Configuration ConfiguredType="Property" Path="\Package.Connections[GORGONZOLA.NuView].Properties[ServerName]" ValueType="String">
+		<ConfiguredValue>GORGONZOLA</ConfiguredValue>
+	</Configuration>
+	<Configuration ConfiguredType="Property" Path="\Package.Connections[LoadEmailAddress.log].Properties[ConnectionString]" ValueType="String">
+		<ConfiguredValue>C:\Documents and Settings\DBA03\My Documents\Visual Studio 2005\Projects\OnBasePreLoad_LoadEmailAddressList\OnBasePreLoad_LoadEmailAddressList\LoadEmailAddress.log</ConfiguredValue>
+	</Configuration>
+	<Configuration ConfiguredType="Property" Path="\Package.Connections[TEAK.OnBasePreLoad].Properties[ConnectionString]" ValueType="String">
+		<ConfiguredValue>Data Source=TEAK;Initial Catalog=OnBasePreLoad;Provider=SQLNCLI.1;Integrated Security=SSPI;Auto Translate=False;</ConfiguredValue>
+	</Configuration>
+	<Configuration ConfiguredType="Property" Path="\Package.Connections[TEAK.OnBasePreLoad].Properties[ServerName]" ValueType="String">
+		<ConfiguredValue>TEAK</ConfiguredValue>
+	</Configuration>
+</DTSConfiguration>

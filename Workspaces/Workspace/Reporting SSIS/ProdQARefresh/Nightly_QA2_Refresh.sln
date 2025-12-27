@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.421
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "Manual_QA2_Refresh", "Nightly_QA2_Refresh\Manual_QA2_Refresh.dtproj", "{8CDCB43A-BC6D-4C0B-9F12-068E31BD011B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8CDCB43A-BC6D-4C0B-9F12-068E31BD011B}.Development|Default.ActiveCfg = Development
+		{8CDCB43A-BC6D-4C0B-9F12-068E31BD011B}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3635B8BC-4AEB-440A-BF4E-9EDA5E91C802}
+	EndGlobalSection
+EndGlobal

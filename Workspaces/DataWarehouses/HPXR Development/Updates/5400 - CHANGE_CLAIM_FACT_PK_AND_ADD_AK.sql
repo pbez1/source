@@ -1,0 +1,32 @@
+USE HPXR
+GO
+
+-- Run 5400 scripts in this order: 
+-- 1 Run 5400 - ALTER_TABLE_CLAIM_FACT_ADD_CLAIM_FACT_KEY.sql
+-- 2 Run 5400 - UPDATE_CLAIM_FACT_KEY_SEQUENCE.sql
+-- 3 Run 5400 - CHANGE_CLAIM_FACT_PK_AND_ADD_AK.sql
+
+/*
+Run each query one at at time, in the order listed.  The times noted are the DEV run times
+*/
+ALTER TABLE HPXR.dbo.CLAIM_FACT DROP CONSTRAINT [CLAIM_FACT_PK]  -- Time: 2:25:58
+-- QA: 56:13
+-- Report DEV: 3:53 hours
+GO
+
+
+CREATE UNIQUE CLUSTERED INDEX AK_CLAIM_FACT -- Time 3:31:41 QA: 1:43:23 Reporting Dev 3:00 hours
+	ON HPXR.dbo.CLAIM_FACT(
+	[CLAIM_ID] ASC,
+	[CLAIM_NUM] ASC
+	);
+GO
+
+ALTER TABLE HPXR.dbo.CLAIM_FACT  -- Time 2:5 minutes QA: 1:14 Report DEV 4:51 minutes
+ALTER COLUMN CLAIM_FACT_KEY BIGINT NOT NULL
+GO
+
+ALTER TABLE HPXR.dbo.CLAIM_FACT -- Time 2:18 minutes QA: 1:11 Report DEV 5:34
+ADD CONSTRAINT [PK_CLAIM_FACT] PRIMARY KEY NONCLUSTERED (CLAIM_FACT_KEY)
+GO
+

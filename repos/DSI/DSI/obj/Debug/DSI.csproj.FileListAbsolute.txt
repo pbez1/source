@@ -1,0 +1,11 @@
+C:\Users\dba13\source\repos\DSI\DSI\bin\Debug\DSI.exe.config
+C:\Users\dba13\source\repos\DSI\DSI\bin\Debug\DSI.exe
+C:\Users\dba13\source\repos\DSI\DSI\bin\Debug\DSI.pdb
+C:\Users\dba13\source\repos\DSI\DSI\obj\Debug\DSI.csprojAssemblyReference.cache
+C:\Users\dba13\source\repos\DSI\DSI\obj\Debug\DSI.fr_dsi.resources
+C:\Users\dba13\source\repos\DSI\DSI\obj\Debug\DSI.Properties.Resources.resources
+C:\Users\dba13\source\repos\DSI\DSI\obj\Debug\DSI.csproj.GenerateResource.cache
+C:\Users\dba13\source\repos\DSI\DSI\obj\Debug\DSI.csproj.CoreCompileInputs.cache
+C:\Users\dba13\source\repos\DSI\DSI\obj\Debug\DSI.exe
+C:\Users\dba13\source\repos\DSI\DSI\obj\Debug\DSI.pdb
+C:\Users\dba13\source\repos\DSI\DSI\obj\Debug\DSI.csproj.AssemblyReference.cache

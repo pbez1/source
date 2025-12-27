@@ -1,0 +1,71 @@
+HCC_CD	HCC_DESC	COEFF_RISK_FACTOR
+HCC1	HIV/AIDS	0.00
+HCC10	Breast, Prostate, Colorectal and Other Cancers and Tumors	0.00
+HCC100	Hemiplegia/Hemiparesis	0.00
+HCC101	Cerebral Palsy and Other Paralytic Syndromes	0.00
+HCC104	Vascular Disease with Complications	0.00
+HCC105	Vascular Disease	0.00
+HCC107	Cystic Fibrosis	0.00
+HCC108	Chronic Obstructive Pulmonary Disease	0.00
+HCC111	Aspiration and Specified Bacterial Pneumonias	0.00
+HCC112	Pneumococcal Pneumonia, Emphysema, Lung Abscess	0.00
+HCC119	Proliferative Diabetic Retinopathy and Vitreous Hemorrhage	0.00
+HCC130	Dialysis Status	0.00
+HCC131	Renal Failure	0.00
+HCC132	Nephritis	0.00
+HCC148	Decubitus Ulcer of Skin	0.00
+HCC149	Chronic Ulcer of Skin, Except Decubitus	0.00
+HCC15	Diabetes with Renal or Peripheral Circulatory Manifestation	0.00
+HCC150	Extensive Third-Degree Burns	0.00
+HCC154	Severe Head Injury	0.00
+HCC155	Major Head Injury	0.00
+HCC157	Vertebral Fractures without Spinal Cord Injury	0.00
+HCC158	Hip Fracture/Dislocation	0.00
+HCC16	Diabetes with Neurologic or Other Specified Manifestation	0.00
+HCC161	Traumatic Amputation	0.00
+HCC164	Major Complications of Medical Care and Trauma	0.00
+HCC17	Diabetes with Acute Complications	0.00
+HCC174	Major Organ Transplant Status	0.00
+HCC176	Artificial Openings for Feeding or Elimination	0.00
+HCC177	Amputation Status, Lower Limb/Amputation Complications	0.00
+HCC18	Diabetes with Ophthalmologic or Unspecified Manifestation	0.00
+HCC19	Diabetes without Complication	0.00
+HCC2	Septicemia/Shock	0.00
+HCC21	Protein-Calorie Malnutrition	0.00
+HCC25	End-Stage Liver Disease	0.00
+HCC26	Cirrhosis of Liver	0.00
+HCC27	Chronic Hepatitis	0.00
+HCC31	Intestinal Obstruction/Perforation	0.00
+HCC32	Pancreatic Disease	0.00
+HCC33	Inflammatory Bowel Disease	0.00
+HCC37	Bone/Joint/Muscle Infections/Necrosis	0.00
+HCC38	Rheumatoid Arthritis and Inflammatory Connective Tissue Disease	0.00
+HCC44	Severe Hematological Disorders	0.00
+HCC45	Disorders of Immunity	0.00
+HCC5	Opportunistic Infections	0.00
+HCC51	Drug/Alcohol Psychosis	0.00
+HCC52	Drug/Alcohol Dependence	0.00
+HCC54	Schizophrenia	0.00
+HCC55	Major Depressive, Bipolar, and Paranoid Disorders	0.00
+HCC67	Quadriplegia, Other Extensive Paralysis	0.00
+HCC68	Paraplegia	0.00
+HCC69	Spinal Cord Disorders/Injuries	0.00
+HCC7	Metastatic Cancer and Acute Leukemia	0.00
+HCC70	Muscular Dystrophy	0.00
+HCC71	Polyneuropathy	0.00
+HCC72	Multiple Sclerosis	0.00
+HCC73	Parkinson’s and Huntington’s Diseases	0.00
+HCC74	Seizure Disorders and Convulsions	0.00
+HCC75	Coma, Brain Compression/Anoxic Damage	0.00
+HCC77	Respirator Dependence/Tracheostomy Status	0.00
+HCC78	Respiratory Arrest	0.00
+HCC79	Cardio-Respiratory Failure and Shock	0.00
+HCC8	Lung, Upper Digestive Tract, and Other Severe Cancers	0.00
+HCC80	Congestive Heart Failure	0.00
+HCC81	Acute Myocardial Infarction	0.00
+HCC82	Unstable Angina and Other Acute Ischemic Heart Disease	0.00
+HCC83	Angina Pectoris/Old Myocardial Infarction	0.00
+HCC9	Lymphatic, Head and Neck, Brain, and Other Major Cancers	0.00
+HCC92	Specified Heart Arrhythmias	0.00
+HCC95	Cerebral Hemorrhage	0.00
+HCC96	Ischemic or Unspecified Stroke	0.00

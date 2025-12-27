@@ -1,0 +1,22 @@
+
+-- ===================================================
+-- Code to run after Procedure Dim is updated via ETL, 
+-- to then update CLAIM_FACT.PROC_KEY
+-- ===================================================
+
+UPDATE HPXR.dbo.CLAIM_FACT
+SET PROC_KEY = PD1.PROC_KEY
+--SELECT
+--	CF.CLAIM_ID
+--	,CF.CLAIM_NUM
+--	,CF.PROC_KEY
+--	,PD.PROC_CD
+--	,CDML.IPCD_ID
+--	,PD1.PROC_KEY
+FROM 
+	HPXR.dbo.CLAIM_FACT AS CF
+		INNER JOIN FACETS.dbo.CMC_CDML_CL_LINE AS CDML ON CDML.CLCL_ID = CF.CLAIM_ID AND CDML.CDML_SEQ_NO = CF.CLAIM_NUM AND CDML.IPCD_ID <> '' 
+		INNER JOIN HPXR.dbo.PROCEDURE_DIM AS PD ON CF.PROC_KEY = PD.PROC_KEY
+		INNER JOIN HPXR.dbo.PROCEDURE_DIM AS PD1 ON CDML.IPCD_ID = PD1.PROC_CD AND PD1.PROC_CLAIM_TYPE_CD = 'MEDICAL'
+WHERE
+	CF.PROC_KEY <> PD1.PROC_KEY

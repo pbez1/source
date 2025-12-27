@@ -1,0 +1,8 @@
+ERROR : REP_12164 [Fri Jan 12 15:35:24 2007] : (112|2108) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [DOM_ALB-W-SESTUS]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Fri Jan 12 15:35:25 2007] : (112|2108) Failed to connect to repository service [HPXR_DEV_REP].
+ERROR : REP_12164 [Thu Jun 05 14:25:53 2008] : (3136|1040) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DEV]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Thu Jun 05 14:25:58 2008] : (3136|1040) Failed to connect to repository service [HPXR_REP_DEV].
+ERROR : REP_12164 [Sat Aug 30 08:09:11 2008] : (204|3044) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DEV]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Sat Aug 30 08:09:13 2008] : (204|3044) Failed to connect to repository service [HPXR_REP_DEV].
+ERROR : REP_12164 [Wed Feb 04 13:19:16 2009] : (2332|4264) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DEV]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Wed Feb 04 13:19:18 2009] : (2332|4264) Failed to connect to repository service [HPXR_REP_DEV].

@@ -1,0 +1,6 @@
+use HPXR
+GO
+
+ALTER TABLE [dbo].[MEMBER_MONTH_FACT]
+	ALTER COLUMN MEM_CNT decimal(4,3) not null
+GO

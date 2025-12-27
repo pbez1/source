@@ -1,0 +1,128 @@
+******************************************
+******************************************
+INITIAL RUN
+******************************************
+******************************************
+
+***** RUN INFO FOR TGT LOAD ORDER GROUP [1], CONCURRENT SET [1] *****
+MASTER> PETL_24023 Thread [READER_1_1_1] created for the read stage of partition point [SQ_CMC_CLED_EDI_DATA] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24024 Thread [TRANSF_1_1_1] created for the transformation stage of partition point [SQ_CMC_CLED_EDI_DATA] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24023 Thread [READER_1_2_1] created for the read stage of partition point [SQ_CMC_CLMS_EXT_MISC] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24024 Thread [TRANSF_1_2_1] created for the transformation stage of partition point [SQ_CMC_CLMS_EXT_MISC] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24022 Thread [WRITER_1_*_1] created for the write stage of partition point(s) [TRDG_PARTNR_DIM] has completed: Total Run Time = [0.520760] secs, Total Idle Time = [0.000000] secs, Busy Percentage = [100.000000].
+MASTER> PETL_24021 ***** END RUN INFO *****
+
+MASTER> PETL_24005 Starting post-session tasks.
+MASTER> PETL_24029 Post-session task completed successfully.
+MAPPING> TM_6020 Session [s_m_TRADING_PARTNER_DIM] completed at [Thu Sep 07 15:36:27 2006]
+MAPPING> TM_6018 Session [s_m_TRADING_PARTNER_DIM] run completed with [0] row transformation errors.
+MAPPING> TM_6022 
+
+SESSION LOAD SUMMARY
+================================================
+
+MAPPING> TM_6252 Source Load Summary.
+MAPPING> CMN_1740 Table: [SQ_CMC_CLED_EDI_DATA] (Instance Name: [SQ_CMC_CLED_EDI_DATA])
+	 Output Rows [1], Affected Rows [1], Applied Rows [1], Rejected Rows [0]
+MAPPING> CMN_1740 Table: [SQ_CMC_CLMS_EXT_MISC] (Instance Name: [SQ_CMC_CLMS_EXT_MISC])
+	 Output Rows [4], Affected Rows [4], Applied Rows [4], Rejected Rows [0]
+MAPPING> TM_6253 Target Load Summary.
+MAPPING> CMN_1740 Table: [TRDG_PARTNR_DIM] (Instance Name: [TRDG_PARTNR_DIM])
+	 Output Rows [2], Affected Rows [2], Applied Rows [2], Rejected Rows [0]
+MAPPING> TM_6023 
+===================================================
+
+MASTER> PETL_24002 Parallel Pipeline Engine finished.
+MASTER> PETL_24012 Session run completed successfully.
+
+
+
+
+************************************************************
+************************************************************
+RE-RUN NO SOURCE OR TARGET DATA CHANGE - FOR INCREMENTL LOAD
+************************************************************
+************************************************************
+
+
+
+***** RUN INFO FOR TGT LOAD ORDER GROUP [1], CONCURRENT SET [1] *****
+MASTER> PETL_24023 Thread [READER_1_1_1] created for the read stage of partition point [SQ_CMC_CLED_EDI_DATA] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24024 Thread [TRANSF_1_1_1] created for the transformation stage of partition point [SQ_CMC_CLED_EDI_DATA] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24023 Thread [READER_1_2_1] created for the read stage of partition point [SQ_CMC_CLMS_EXT_MISC] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24024 Thread [TRANSF_1_2_1] created for the transformation stage of partition point [SQ_CMC_CLMS_EXT_MISC] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24025 Thread [WRITER_1_*_1] created for the write stage of partition point(s) [TRDG_PARTNR_DIM] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24021 ***** END RUN INFO *****
+
+MASTER> PETL_24005 Starting post-session tasks.
+MASTER> PETL_24029 Post-session task completed successfully.
+MAPPING> TM_6020 Session [s_m_TRADING_PARTNER_DIM] completed at [Thu Sep 07 15:38:36 2006]
+MAPPING> TM_6018 Session [s_m_TRADING_PARTNER_DIM] run completed with [0] row transformation errors.
+MAPPING> TM_6022 
+
+SESSION LOAD SUMMARY
+================================================
+
+MAPPING> TM_6252 Source Load Summary.
+MAPPING> CMN_1740 Table: [SQ_CMC_CLED_EDI_DATA] (Instance Name: [SQ_CMC_CLED_EDI_DATA])
+	 Output Rows [1], Affected Rows [1], Applied Rows [1], Rejected Rows [0]
+MAPPING> CMN_1740 Table: [SQ_CMC_CLMS_EXT_MISC] (Instance Name: [SQ_CMC_CLMS_EXT_MISC])
+	 Output Rows [4], Affected Rows [4], Applied Rows [4], Rejected Rows [0]
+MAPPING> TM_6253 Target Load Summary.
+MAPPING> CMN_1740 Table: [TRDG_PARTNR_DIM] (Instance Name: [TRDG_PARTNR_DIM])
+	 Output Rows [0], Affected Rows [0], Applied Rows [0], Rejected Rows [0]
+MAPPING> TM_6023 
+===================================================
+
+MASTER> PETL_24002 Parallel Pipeline Engine finished.
+MASTER> PETL_24012 Session run completed successfully.
+
+
+
+
+
+************************************************************
+************************************************************
+RE-RUN ADDED ONE NEW SOURCE ROW - FOR INCREMENTL LOAD
+************************************************************
+************************************************************
+
+
+***** RUN INFO FOR TGT LOAD ORDER GROUP [1], CONCURRENT SET [1] *****
+MASTER> PETL_24023 Thread [READER_1_1_1] created for the read stage of partition point [SQ_CMC_CLED_EDI_DATA] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24024 Thread [TRANSF_1_1_1] created for the transformation stage of partition point [SQ_CMC_CLED_EDI_DATA] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24023 Thread [READER_1_2_1] created for the read stage of partition point [SQ_CMC_CLMS_EXT_MISC] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24024 Thread [TRANSF_1_2_1] created for the transformation stage of partition point [SQ_CMC_CLMS_EXT_MISC] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24025 Thread [WRITER_1_*_1] created for the write stage of partition point(s) [TRDG_PARTNR_DIM] has completed. The total run time was insufficient for any meaningful statistics.
+MASTER> PETL_24021 ***** END RUN INFO *****
+
+MASTER> PETL_24005 Starting post-session tasks.
+MASTER> PETL_24029 Post-session task completed successfully.
+MAPPING> TM_6020 Session [s_m_TRADING_PARTNER_DIM] completed at [Thu Sep 07 15:42:44 2006]
+MAPPING> TM_6018 Session [s_m_TRADING_PARTNER_DIM] run completed with [0] row transformation errors.
+MAPPING> TM_6022 
+
+SESSION LOAD SUMMARY
+================================================
+
+MAPPING> TM_6252 Source Load Summary.
+MAPPING> CMN_1740 Table: [SQ_CMC_CLED_EDI_DATA] (Instance Name: [SQ_CMC_CLED_EDI_DATA])
+	 Output Rows [2], Affected Rows [2], Applied Rows [2], Rejected Rows [0]
+MAPPING> CMN_1740 Table: [SQ_CMC_CLMS_EXT_MISC] (Instance Name: [SQ_CMC_CLMS_EXT_MISC])
+	 Output Rows [4], Affected Rows [4], Applied Rows [4], Rejected Rows [0]
+MAPPING> TM_6253 Target Load Summary.
+MAPPING> CMN_1740 Table: [TRDG_PARTNR_DIM] (Instance Name: [TRDG_PARTNR_DIM])
+	 Output Rows [1], Affected Rows [1], Applied Rows [1], Rejected Rows [0]
+MAPPING> TM_6023 
+===================================================
+
+MASTER> PETL_24002 Parallel Pipeline Engine finished.
+MASTER> PETL_24012 Session run completed successfully.
+
+************************************************************
+************************************************************
+************************************************************
+************************************************************
+
+
+

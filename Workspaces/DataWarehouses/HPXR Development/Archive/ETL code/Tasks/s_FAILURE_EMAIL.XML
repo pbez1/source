@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE POWERMART SYSTEM "powrmart.dtd">
+<POWERMART CREATION_DATE="01/08/2008 14:01:51" REPOSITORY_VERSION="177.86">
+<REPOSITORY NAME="HPXR_REP_DEV" VERSION="177" CODEPAGE="MS1252" DATABASETYPE="Microsoft SQL Server">
+<FOLDER NAME="HPXR" GROUP="Administrators" OWNER="infoadmin" SHARED="NOTSHARED" DESCRIPTION="" PERMISSIONS="rwxrw-r--" UUID="1b214bc4-2652-4e8c-aeb8-02f8ffb62750">
+    <TASK DESCRIPTION ="" NAME ="s_FAILURE_EMAIL" REUSABLE ="YES" TYPE ="Email" VERSIONNUMBER ="1">
+        <ATTRIBUTE NAME ="Email User Name" VALUE ="$PMSuccessEmailUser"/>
+        <ATTRIBUTE NAME ="Email Subject" VALUE ="HPXR Load Failed"/>
+        <ATTRIBUTE NAME ="Email Text" VALUE ="HPXR load failed in repository %d while running session %s at %b."/>
+    </TASK>
+</FOLDER>
+</REPOSITORY>
+</POWERMART>

@@ -1,0 +1,264 @@
+use HPXR
+
+--Resize
+ALTER TABLE DRUG_DIM
+	ALTER COLUMN STRENGTH varchar(15)
+
+ALTER TABLE DRUG_DIM
+	ALTER COLUMN DOSAGE_FORM_DESC varchar(250)
+
+		
+ALTER TABLE DRUG_DIM
+	ADD LEGEND_CD varchar(1) NULL
+		,LEGEND_DESC varchar(250) NULL
+		,MULTI_SRC_SUMM_CD varchar(1) NULL
+		,MULTI_SRC_SUMM_DESC varchar(250) NULL
+		,ROUTE_OF_ADMIN_CD varchar(2) NULL
+		,ROUTE_OF_ADMIN_DESC varchar(250) NULL
+		,GPI_REP_CD varchar(1) NULL
+		,GPI_REP_DESC varchar(250) NULL
+		,INT_EXT_CD varchar(1) NULL
+		,INT_EXT_DESC varchar(250) NULL
+		,SINGLE_COMB_CD varchar(1) NULL
+		,SINGLE_COMB_DESC varchar(250) NULL
+		,TEE_CD varchar(2) NULL
+		,TEE_DESC varchar(250) NULL
+		,DESI_CD varchar(1) NULL
+		,DESI_DESC varchar(250) NULL
+		,RX_OTC_CD varchar(1) NULL
+		,RX_OTC_DESC varchar(250) NULL
+		,OLD_NDC varchar(11) NULL
+		,NEW_NDC varchar(11) NULL
+		,REPACKAGE_IND varchar(1) NULL
+		,NDC_FORMAT_CD varchar(1) NULL
+		,NDC_FORMAT_DESC varchar(250) NULL
+		,NDC_NAME_TYPE_CD varchar(1) NULL
+		,NDC_NAME_TYPE_DESC varchar(250) NULL
+		,PPG_IND char(1) NULL
+		,HFPG_IND char(1) NULL
+		,MANUF_LABELER_ID varchar(5) NULL
+		,MANUF_LABELER_NAME varchar(30) NULL
+		,LABELER_TYPE_CD varchar(1) NULL
+		,LABELER_TYPE_DESC varchar(250) NULL
+		,DEA_CLASS_CD varchar(1) NULL
+		,DEA_CLASS_DESC varchar(250) NULL
+		,DISPENSING_UNIT_CD varchar(1) NULL
+		,DISPENSING_UNIT_DESC varchar(250) NULL
+		
+		,LIMITED_DIST_CD varchar(2) NULL
+		,LIMITED_DIST_DESC varchar(2) NULL
+		
+		,WK_TCS_GPI_DRUG_GRP varchar(250) NULL --first 2 of gpi
+		,WK_TCS_GPI_DRUG_CLASS varchar(250) NULL	--first 4
+		,WK_TCS_GPI_DRUG_SUBCLASS varchar(250) NULL	--first 6
+		
+		,WK_TCS_GPI_DRUG_NAME_BASE varchar(250) NULL	--first 8
+		,WK_TCS_GPI_DRUG_NAME_EXT varchar(250) NULL	--first 10
+		,WK_TCS_GPI_DRUG_NAME_DOSAGE varchar(250) NULL	--first 12
+		,WK_TCS_GPI_DRUG_NAME_FULL varchar(250) NULL --first 14
+		
+		,RXCUI  varchar(10) NULL
+		,AHFS2_DESC  varchar(80) NULL
+		,AHFS4_DESC  varchar(80) NULL
+		,AHFS6_DESC  varchar(80) NULL
+		,AHFS8_DESC  varchar(80) NULL
+
+		,STATUS_CD char(1) NULL
+		,STATUS_DESC char(250) NULL
+
+--Clean Up NULL Fields
+
+UPDATE DRUG_DIM
+set NDC_DESC = 'UNKNOWN'
+where NDC_DESC is null
+
+UPDATE DRUG_DIM
+set STRENGTH = ''
+where STRENGTH is null
+
+UPDATE DRUG_DIM
+set UNIT_OF_MEASURE = ''
+where UNIT_OF_MEASURE is null
+
+UPDATE DRUG_DIM
+set DOSAGE_FORM_CODE = ''
+where DOSAGE_FORM_CODE is null
+
+UPDATE DRUG_DIM
+set DOSAGE_FORM_DESC = ''
+where DOSAGE_FORM_DESC is null
+
+UPDATE DRUG_DIM
+set BLOOD_GLUCOSE_REG_IND = 'U'
+where BLOOD_GLUCOSE_REG_IND is null OR BLOOD_GLUCOSE_REG_IND = ''
+
+UPDATE DRUG_DIM
+set FDA_LISTING = ''
+where FDA_LISTING is null
+
+UPDATE DRUG_DIM
+set DISEASE_MGMT_CLASS = ''
+where DISEASE_MGMT_CLASS is null
+
+UPDATE DRUG_DIM
+set GENERIC_CD = ''
+where GENERIC_CD is null
+
+UPDATE DRUG_DIM
+set GENERIC_DESC = ''
+where GENERIC_DESC is null
+
+UPDATE DRUG_DIM
+set GENERIC_CLASS = ''
+where GENERIC_CLASS is null
+
+UPDATE DRUG_DIM
+set MAINT_DRUG_IND = 'U'
+where MAINT_DRUG_IND is null OR MAINT_DRUG_IND = ''
+
+
+UPDATE DRUG_DIM
+set MULTI_PROD_CD = ''
+where MULTI_PROD_CD is null
+
+UPDATE DRUG_DIM
+set MULTI_PROD_DESC = ''
+where MULTI_PROD_DESC is null
+
+UPDATE DRUG_DIM
+set BRAND_GENERIC = 'U'
+where BRAND_GENERIC is null OR BRAND_GENERIC = ''
+
+UPDATE DRUG_DIM
+set AHFS_CD = ''
+where AHFS_CD is null
+
+UPDATE DRUG_DIM
+set AHFS_DESC = ''
+where AHFS_DESC is null
+
+UPDATE DRUG_DIM
+set GENERIC_CLASS_CD = ''
+where GENERIC_CLASS_CD is null
+
+UPDATE DRUG_DIM
+set GENERIC_CLASS_DESC = ''
+where GENERIC_CLASS_DESC is null
+
+UPDATE DRUG_DIM
+set USC_CD = ''
+where USC_CD is null
+
+UPDATE DRUG_DIM
+set USC_DESC = ''
+where USC_DESC is null
+
+UPDATE DRUG_DIM
+set GENERIC_THERAPY_CD = ''
+where GENERIC_THERAPY_CD is null
+
+UPDATE DRUG_DIM
+set GENERIC_THERAPY_DESC = ''
+where GENERIC_THERAPY_DESC is null
+
+UPDATE DRUG_DIM
+set SPECIFIC_THERAPY_CD = ''
+where SPECIFIC_THERAPY_CD is null
+
+UPDATE DRUG_DIM
+set SPECIFIC_THERAPY_DESC = ''
+where SPECIFIC_THERAPY_DESC is null
+
+UPDATE DRUG_DIM
+set DRUG_STD_UNIT_DESC = ''
+where DRUG_STD_UNIT_DESC is null
+
+UPDATE DRUG_DIM
+set DRUG_CLASS_DESC = ''
+where DRUG_CLASS_DESC is null
+
+UPDATE DRUG_DIM
+set NDC9_CODE = ''
+where NDC9_CODE is null
+
+UPDATE DRUG_DIM
+set NDC_CLEAN_DESC = ''
+where NDC_CLEAN_DESC is null
+
+UPDATE DRUG_DIM
+set SPECIALTY_DRUG_IND = 'U'
+where SPECIALTY_DRUG_IND is null OR SPECIALTY_DRUG_IND = ''
+
+UPDATE DRUG_DIM
+set GPI = ''
+where GPI is null
+
+UPDATE DRUG_DIM
+set DRUG_TYPE_CD = ''
+where DRUG_TYPE_CD is null
+
+UPDATE DRUG_DIM
+set DRUG_TYPE_DESC = ''
+where DRUG_TYPE_DESC is null
+
+
+--Set all new fields to blank or unkown value
+UPDATE DRUG_DIM
+set
+	LEGEND_CD = ''
+	,LEGEND_DESC  = ''
+	,MULTI_SRC_SUMM_CD  = ''
+	,MULTI_SRC_SUMM_DESC  = ''
+	,ROUTE_OF_ADMIN_CD  = ''
+	,ROUTE_OF_ADMIN_DESC  = ''
+	,GPI_REP_CD  = ''
+	,GPI_REP_DESC  = ''
+	,INT_EXT_CD  = ''
+	,INT_EXT_DESC = ''
+	,SINGLE_COMB_CD  = ''
+	,SINGLE_COMB_DESC  = ''
+	,TEE_CD  = ''
+	,TEE_DESC = ''
+	,DESI_CD  = ''
+	,DESI_DESC = ''
+	,RX_OTC_CD = ''
+	,RX_OTC_DESC = ''
+	,OLD_NDC  = ''
+	,NEW_NDC  = ''
+	,REPACKAGE_IND = 'U' 
+	,NDC_FORMAT_CD  = ''
+	,NDC_FORMAT_DESC  = ''
+	,NDC_NAME_TYPE_CD  = ''
+	,NDC_NAME_TYPE_DESC  = ''
+	,PPG_IND = 'U'
+	,HFPG_IND = 'U'
+	,MANUF_LABELER_ID  = ''
+	,MANUF_LABELER_NAME  = ''
+	,LABELER_TYPE_CD  = ''
+	,LABELER_TYPE_DESC  = ''
+	,DEA_CLASS_CD  = ''
+	,DEA_CLASS_DESC  = ''
+	,DISPENSING_UNIT_CD  = ''
+	,DISPENSING_UNIT_DESC = ''
+		
+		
+	,LIMITED_DIST_CD = ''
+	,LIMITED_DIST_DESC = ''
+
+	,WK_TCS_GPI_DRUG_GRP = ''
+	,WK_TCS_GPI_DRUG_CLASS  = ''
+	,WK_TCS_GPI_DRUG_SUBCLASS  = ''
+		
+	,WK_TCS_GPI_DRUG_NAME_BASE  = ''
+	,WK_TCS_GPI_DRUG_NAME_EXT  = ''
+	,WK_TCS_GPI_DRUG_NAME_DOSAGE  = ''
+	,WK_TCS_GPI_DRUG_NAME_FULL  = ''
+		
+	,RXCUI   = ''
+	,AHFS2_DESC = ''
+	,AHFS4_DESC = ''
+	,AHFS6_DESC = ''
+	,AHFS8_DESC = ''
+
+	,STATUS_CD = 'U'
+	,STATUS_DESC = 'Unknown'

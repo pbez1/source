@@ -1,0 +1,1 @@
+Invoke-Command -ComputerName "SPF-dxcg" -ScriptBlock { UnRegister-PSSessionConfiguration -Name DxCG -Force }

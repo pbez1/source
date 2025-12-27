@@ -1,0 +1,10 @@
+USE [HPXR]
+GO
+
+
+DELETE HOSPITAL_DIM
+where HOSPITAL_KEY not in
+(
+	select HOSPITAL_KEY
+	from CLAIM_FACT
+)

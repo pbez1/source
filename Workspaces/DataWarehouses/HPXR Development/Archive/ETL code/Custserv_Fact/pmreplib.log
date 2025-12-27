@@ -1,0 +1,2 @@
+ERROR : REP_12164 [Mon Jun 04 08:19:02 2007] : (2204|1320) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [DOMAIN01]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Mon Jun 04 08:19:04 2007] : (2204|1320) Failed to connect to repository service [REPO].

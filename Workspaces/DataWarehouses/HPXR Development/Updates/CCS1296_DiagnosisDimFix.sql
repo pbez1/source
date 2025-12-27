@@ -1,0 +1,52 @@
+
+USE HPXR 
+GO
+
+--Records to be corrected in CLAIM_DIAGNOSIS_BRIDGE
+-- Dev:  8216261
+-- QA:  
+-- Prod:  
+
+Update dbo.CLAIM_DIAGNOSIS_BRIDGE
+Set DIAG_KEY = 0
+From dbo.CLAIM_DIAGNOSIS_BRIDGE AS T1 Inner Join dbo.DIAGNOSIS_DIM AS T2 ON T1.DIAG_KEY = T2.DIAG_KEY
+Where T1.DIAG_KEY > 0 AND T2.DIAG_CD = ''
+GO
+
+Delete dbo.DIAGNOSIS_DIM
+Where DIAG_KEY > 0 AND DIAG_CD = ''
+GO
+
+Update dbo.DIAGNOSIS_DIM
+Set DIAG_CD_TYPE_CD = '',
+	DIAG_CD = '',
+	DIAG_CD_DESC = 'Not Assigned',
+	MDC_CD = '',
+	MDC_DESC = ''
+Where DIAG_KEY = 0
+GO
+
+--====================================================================
+
+-- Testing:
+
+--Select T1.DIAG_KEY, T2.DIAG_CD, T2.DIAG_CD_DESC, Count(T1.DIAG_KEY)
+--From ALT_FUND_FACT AS T1 Inner Join DIAGNOSIS_DIM AS T2 ON T1.DIAG_KEY = T2.DIAG_KEY
+--Where T2.DIAG_CD = ''
+--Group By T1.DIAG_KEY, T2.DIAG_CD, T2.DIAG_CD_DESC
+
+--Select T1.DIAG_KEY, T2.DIAG_CD, T2.DIAG_CD_DESC, Count(T1.DIAG_KEY)
+--From CASE_FACT AS T1 Inner Join DIAGNOSIS_DIM AS T2 ON T1.DIAG_KEY = T2.DIAG_KEY
+--Where T2.DIAG_CD = ''
+--Group By T1.DIAG_KEY, T2.DIAG_CD, T2.DIAG_CD_DESC
+
+--Select T1.DIAG_KEY, T2.DIAG_CD, T2.DIAG_CD_DESC, Count(T1.DIAG_KEY)
+--From CLAIM_DIAGNOSIS_BRIDGE AS T1 Inner Join DIAGNOSIS_DIM AS T2 ON T1.DIAG_KEY = T2.DIAG_KEY
+--Where T2.DIAG_CD = ''
+--Group By T1.DIAG_KEY, T2.DIAG_CD, T2.DIAG_CD_DESC
+
+--Select T1.DIAG_KEY, T2.DIAG_CD, T2.DIAG_CD_DESC, Count(T1.DIAG_KEY)
+--From CLAIM_FACT AS T1 Inner Join DIAGNOSIS_DIM AS T2 ON T1.DIAG_KEY = T2.DIAG_KEY
+--Where T2.DIAG_CD = ''
+--Group By T1.DIAG_KEY, T2.DIAG_CD, T2.DIAG_CD_DESC
+

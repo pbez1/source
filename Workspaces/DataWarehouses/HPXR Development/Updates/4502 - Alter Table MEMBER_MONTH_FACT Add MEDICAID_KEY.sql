@@ -1,0 +1,7 @@
+use HPXR
+GO
+
+
+ALTER TABLE [dbo].[MEMBER_MONTH_FACT]
+	ADD MEDICAID_KEY bigint
+GO

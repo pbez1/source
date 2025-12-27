@@ -1,0 +1,273 @@
+010000	ANESTHETICS                                       
+011000	LOCAL ANESTHETICS                                 
+012000	TOPICAL ANESTHETICS                               
+020000	ANTIINFECTIVES                                    
+021000	ANTIBACTERIAL DRUGS                               
+021100	CEPHALOSPORINS                                    
+021200	CHLORAMPHENICOLS                                  
+021300	CLINDAMYCINS                                      
+021400	ERYTHROMYCINS                                     
+021410	OTHER MACROLIDES                                  
+021420	KETOLIDES                                         
+021500	PENICILLINS                                       
+021600	SULFONAMIDES                                      
+021700	TETRACYCLINES                                     
+021800	URINARY ANTIINFECTIVES                            
+021900	QUINOLONES                                        
+022000	TOPICAL ANTIBACTERIAL DRUGS                       
+023000	ORAL ANTIFUNGAL DRUGS                             
+024000	TOPICAL ANTIFUNGAL DRUGS                          
+024100	VAGINAL ANTIFUNGALS                               
+024200	OTHER TOPICAL ANTIFUNGALS                         
+024300	TOPICAL ANTIFUNGAL-CORTICOSTEROID COMB.           
+025000	ANTIVIRAL DRUGS                                   
+025100	ANTIRETROVIRALS & PROTEASE INH                    
+025200	OTHER ANTIVIRAL DRUGS                             
+026000	TOPICAL ANTIVIRAL DRUGS                           
+027000	ANTIINFECTIVES SPECIALIZED INDICATIONS            
+027100	AMEBICIDES                                        
+027200	ANTITUBERCULOSIS DRUGS                            
+027300	PLASMODICIDES                                     
+027400	SULFONES                                          
+027500	TRICHOMONOCIDES                                   
+027600	ANTHELMINTICS                                     
+028000	OTHER ANTIINFECTIVE DRUGS                         
+028100	PARENTERAL ANTIFUNGALS                            
+028200	AMINOGLYCOSIDES                                   
+030000	ANTINEOPLASTIC/IMMUNOSUPPRESSANT DRUGS            
+031000	THIOPURINES                                       
+040000	CARDIOVASCULAR MEDICATIONS                        
+041000	CARDIAC GLYCOSIDES                                
+042000	CALCIUM ANTAGONISTS                               
+042100	TETRALOLS                                         
+043000	DIURETICS                                         
+043100	LOOP DIURETICS                                    
+043200	THIAZIDE AND RELATED DRUGS                        
+043300	POTASSIUM SPARING DIURETICS                       
+044000	BETA-ADRENERGIC ANTAGONIST DRUGS                  
+045000	ANTIHYPERTENSIVE DRUGS                            
+045100	VASODILATOR ANTIHYPERTENSIVES                     
+045200	CENTRALLY ACTING ANTIHYPERTENSIVES                
+045300	ALPHA-ADRENERGIC ANTAGONISTS                      
+045400	ANGIOTENSIN MODIFYING AGENTS                      
+045410	ANGIOTENSIN CONVERTING ENZYME INHIBITORS          
+045420	ANGIOTENSIN II RECEPTOR ANTAGONISTS               
+045500	DRUGS FOR PHEOCHROMOCYTOMA                        
+045600	OTHER ANTIHYPERTENSIVES                           
+046000	VASODILATING DRUGS                                
+046100	NITRATES                                          
+046200	OTHER VASODILATING DRUGS                          
+046300	ENDOTHELIN RECPTR ANTAGONIST                      
+047000	ANTIDYSRHYTHMIC DRUGS                             
+047100	CLASS 1 - MEMBRANE STABILIZING                    
+047110	CLASS 1A                                          
+047120	CLASS 1B                                          
+047130	CLASS 1C                                          
+047200	NOT USED                                          
+047300	AMIODARONES                                       
+047400	NOT USED                                          
+047500	OTHER ANTIARRHYTHMICS                             
+048000	ANTILIPIDEMIC DRUGS                               
+048100	HYPOLIPOPROTEINEMICS                              
+048200	HMG-COA REDUCTASE INHIBITORS                      
+048210	HMG-COA COMBINATIONS                              
+049000	OTHER CARDIOVASCULAR DRUGS                        
+050000	AUTONOMIC AND CNS MEDICATIONS                     
+051000	ANALGESICS AND MEDICATIONS FOR HEADACHES          
+051100	ANALGESICS                                        
+051110	CLASS II NARCOTICS                                
+051120	CLASS III NARCOTICS                               
+051130	CLASS IV NARCOTICS                                
+051200	DRUGS TO PREVENT AND TREAT HEADACHES              
+052000	ANTIANXIETY AND SEDATIVE-HYPNOTIC DRUGS           
+052100	ANXIOLYTICS                                       
+052200	SEDATIVE/HYPNOTIC DRUGS                           
+053000	ANTIMANIA DRUGS                                   
+054000	ANTICONVULSANT DRUGS                              
+054100	CARBAMAZEPINES                                    
+054200	ANTICONVULSANT BENZODIAZEPINES                    
+054300	HYDANTOINS                                        
+054400	VALPROIC ACID AND DERIVATIVES                     
+054500	SUCCINIMIDES                                      
+054600	ANTICONVULSANT BARBITURATES                       
+054700	OTHER ANTICONVULSANTS                             
+055000	ANTIDEPRESSANT DRUGS                              
+055100	GENERAL ANTIDEPRESSANTS                           
+055110	TERTIARY AMINES                                   
+055120	SECONDARY AMINES                                  
+055130	SELECTIVE SEROTONIN REUPTAKE INHIBITORS           
+055140	OTHER ANTIDEPRESSANTS                             
+055200	MAO INHIBITORS                                    
+056000	ANTIVERTIGO AND ANTIEMETIC DRUGS                  
+057000	ANTIPARKINSON DRUGS                               
+057100	ANTIPARKINSON ANTICHOLINERGIC DRUGS               
+057200	OTHER ANTIPARKINSON DRUGS                         
+058000	ANTIPSYCHOTIC DRUGS                               
+058100	ALIPHATIC PHENOTHIAZINES                          
+058110	PSYCHOTHERAPEUTIC COMBINATIONS                    
+059000	CNS STIMULANT/OTHER CNS-AUTONOMIC DRUGS           
+059100	CNS STIMULANT DRUGS                               
+059200	OTHER CNS/AUTONOMIC DRUGS                         
+059210	ALCOHOL ANTAGONIST                                
+059300	ANTIDEMENTIA DRUGS                                
+059400	DRUGS TO TREAT MULTIPLE SCLEROSIS                 
+059500	SMOKING CESSATION PRODUCTS                        
+059600	OTHER DRUGS FOR ADHD                              
+060000	DERMATOLOGICAL MEDICATIONS                        
+061000	TOPICAL CORTICOSTEROID DRUGS                      
+062000	ANTIPRURITIC DRUGS                                
+063000	ANTIACNE DRUGS                                    
+063100	ACCUTANES                                         
+067000	KERATOLYTIC DRUGS                                 
+068000	ANTIPSORIASIS AND ANTIECZEMA DRUGS                
+069000	DERMATOLOGICAL PREPS/COMPOUNDED DRUGS             
+069100	ORAL DERMATOLOGICAL DRUGS                         
+069200	TOPICAL DERMATOLOGICAL DRUGS                      
+069300	SCABICIDES                                        
+069400	INJECTABLE DERMATOLOGICALS                        
+069500	TOPICAL ANTI-INFLAMMATORY DRUGS                   
+070000	EAR-NOSE-THROAT MEDICATIONS                       
+071000	DRUGS AFFECTING THE EAR                           
+072000	DRUGS AFFECTING THE NOSE                          
+073000	DRUGS AFFECTING THE THROAT AND MOUTH              
+080000	ENDOCRINE MEDICATIONS                             
+081000	HYPOGLYCEMIC DRUGS                                
+081100	INSULIN                                           
+081110	ALL PRODS MOVED TO TC 81400                       
+081111	INSULIN- INHALED                                  
+081200	ORAL HYPOGLYCEMICS & COMBOS                       
+081300	INSULIN SENSITIZERS & COMBOS                      
+081400	AMYLIN ANALOGUES                                  
+081500	INCRETIN ENHANCING DRUGS                          
+081510	INCRETIN MIMETICS                                 
+081520	DIPEPTIDYL PEPTIDASE-IV INHIB & COMBOS            
+082000	GLUCOSE ELEVATING DRUGS                           
+083000	ADRENAL CORTICOSTEROID DRUGS                      
+083100	GLUCOCORTICOID DRUGS                              
+083200	MINERALOCORTICOID DRUGS                           
+084000	THYROID AND ANTITHYROID DRUGS                     
+084100	THYROID SUPPLEMENTS                               
+084200	ANTITHYROID DRUGS                                 
+085000	ANDROGEN AND ESTROGEN DRUGS                       
+086000	OTHER ENDOCRINE DRUGS                             
+090000	GASTROINTESTINAL MEDICATIONS                      
+091000	DRUGS FOR HEARTBURN                               
+091100	ANTACIDS                                          
+091200	OTC H2 ANTAGONISTS                                
+092000	ANTIDIARRHEAL DRUGS                               
+093000	ANTISPASMODICS/DRUGS AFFECT GI MOTILITY           
+094000	ANTIULCER DRUGS                                   
+094100	OTHER ANTIULCER DRUGS                             
+094200	PROTON PUMP INHIBITORS                            
+094210	PROTON PUMP INHIBITORS- OTC                       
+094300	HELICOBACTER PYLORI DRUGS                         
+095000	LAXATIVES AND CATHARTICS                          
+096000	OTHER GI DRUGS                                    
+097000	IRRITABLE BOWEL DRUGS                             
+100000	IMMUNOLOGICALS AND VACCINES                       
+102000	BIOTECHNOLOGY DRUGS                               
+102100	MYELOID STIMULANTS                                
+102110	THROMBOPOIETIC AGENTS                             
+102200	ERYTHROID STIMULANTS                              
+102300	INTERFERONS                                       
+102400	GROWTH HORMONES AND RELATED DRUGS                 
+102410	INSULIN LIKE GROWTH FACTORS-1                     
+102500	INTERLEUKINS                                      
+102600	INTERLEUKIN RECPTR ANTAGONIST                     
+102700	IMMUNOGLOBULIN ANTIBODIES                         
+102800	KERATINOCYTE GROWTH FACTOR                        
+102900	COMPLEMENT SYSTEM AGENTS                          
+102910	DRUGS FOR HEREDITARY ANGIOEDEMA                   
+103000	HEMATOPOIETIC AGENTS                              
+110000	MUSCULOSKELETAL MEDICATIONS                       
+111000	DRUGS FOR INFLAMMATORY DISEASES                   
+111100	SALICYLATES AND RELATED DRUGS                     
+111200	NON-STEROIDAL ANTIINFLAMMATORY AGENTS             
+111300	CORTICOSTEROID DRUGS                              
+111400	OTHER DRUGS FOR ARTHRITIS                         
+112000	DRUGS TO PREVENT AND TREAT GOUT                   
+113000	SKELETAL MUSCLE RELAXANTS                         
+113100	DIRECT MUSCLE RELAXANTS                           
+113200	CNS MUSCLE RELAXANTS                              
+114000	OTHER MUSCULOSKELETAL DRUGS                       
+120000	"NUTRITION,BLOOD MODIFIERS,ELECTROLYTES            "
+121100	INJECTABLE VITAMINS                               
+121200	VITAMINS & MINERALS & RELATED PRODUCTS            
+121300	THERAPEUTIC VITAMINS & MINERALS                   
+121400	FLUORIDE PRODUCTS                                 
+122000	POTASSIUM SUPPLEMENTS                             
+122100	POTASSIUM REMOVING RESINS                         
+123000	DRUGS AND VITAMINS AFFECTING COAGULATION          
+123100	"ORAL ANTICOAGULANTS, VITAMIN K                    "
+123200	INJECTABLE ANTICOAGULANTS                         
+123300	OTHER DRUGS AFFECTING COAGULATION                 
+123400	HEPARIN ANTAGONISTS                               
+123500	THROMBIN INHIBITORS                               
+124000	ANTIPLATELET DRUGS                                
+125000	HEMOSTATICS                                       
+126000	NOT USED                                          
+127000	BLOOD  DETOXICANTS                                
+128000	NUTRITIONAL/SUPPLEMENT PRODUCTS                   
+129000	"ELECTROLYTES, IRRIGATING SOLUTIONS, ETC.          "
+130000	OBSTETRICAL & GYNECOLOGICAL MEDICATIONS           
+131000	"PRENATAL,SPECIALIZED,TOP ANTIINFECTIVES           "
+131100	PRENATAL VITAMINS                                 
+131200	SPECIALIZED OB/GYN DRUGS                          
+131300	OB/GYN TOPICAL ANTIINFECTIVES                     
+132000	OVULATORY STIMULANTS                              
+133000	ANDROGEN DRUGS                                    
+134000	ESTROGEN DRUGS                                    
+134100	ESTROGEN/PROGESTIN COMBINATIONS                   
+134300	SELECTIVE ESTROGEN RECEPTOR MODULATOR             
+135000	PROGESTIN DRUGS                                   
+136000	CHM - MAIL ORDER                                  
+137000	CONTRACEPTIVES                                    
+138000	ABORTIFACIENTS                                    
+139000	OXYTOCICS                                         
+140000	OPHTHALMIC MEDICATIONS                            
+141000	OPHTHALMIC ANTIINFECTIVE DRUGS                    
+141100	OPHTHALMIC TOPICAL ANTIBACTERIAL DRUGS            
+141200	OPHTHALMIC TOPICAL ANTIVIRAL DRUGS                
+142000	OPHTHALMIC CORTICOSTEROID DRUGS                   
+143000	OPHTHALMIC ANTIINFECTIVE/CORTICOSTEROIDS          
+144000	NOT USED                                          
+145000	ANTIGLAUCOMA DRUGS                                
+146000	OTHER OPHTHALMIC DRUGS                            
+150000	RESPIRATORY MEDICATIONS                           
+151000	BRONCHODILATORS AND RELATED DRUGS                 
+151100	BETA-2 ADRENERGIC DRUGS                           
+151200	METHYL XANTHINE DRUGS                             
+151300	OTHER DRUGS FOR ASTHMA                            
+151400	LEUKOTRIENE MODIFIERS                             
+152000	ANTIHISTAMINE AND DECONGESTANT DRUGS              
+152100	ANTIHISTAMINES                                    
+152200	DECONGESTANTS                                     
+152300	ANTIHISTAMINE/DECONGESTANT COMBINATIONS           
+153000	ANTITUSSIVE AND EXPECTORANT DRUGS                 
+154000	OTHER RESPIRATORY DRUGS                           
+160000	UROLOGICAL MEDICATIONS                            
+161000	DRUGS TO TREAT URINARY TRACT DISORDERS            
+161100	ANTICHOLINERGIC ANTISPASMODICS                    
+161200	CHOLINERGIC STIMULANTS                            
+161300	URINARY ANESTHETICS                               
+161400	OTHER GENITOURINARY PRODUCTS                      
+170000	DIAGNOSTIC & MISCELLANEOUS MEDICATIONS            
+171000	DIAGNOSTIC PRODUCTS                               
+172000	MISCELLANEOUS DRUGS                               
+173000	WEIGHT LOSS PRODUCTS                              
+173100	APPETITE SUPPRESSANTS                             
+173200	OTHER WEIGHT LOSS PRODUCTS                        
+180000	MEDICAL (MISCELLANEOUS) SUPPLIES                  
+181000	DIABETIC SUPPLIES                                 
+181200	OSTOMY SUPPLIES                                   
+181300	PHARMACEUTICAL NECESSITIES                        
+190000	MEDICAID OTC SUPPLY CODES                         
+191000	MEDICAID SUPPLIES OTC                             
+191111	TEST THERAPY CLASS                                
+200000	HOMEOPATHIC AND HERBAL PROD                       
+201000	HOMEOPATHIC DRUGS                                 
+202000	HERBAL PRODUCTS                                   
+222222	INTERNAL USE ONLY                                 
+888880	SUPPLIES AND MISCELLANEOUS                        
+888888	CLIENT SPECIFIC PSEUDO NDC                        
+999000	UNKNOWN                                           

@@ -1,0 +1,12 @@
+use HPXR
+
+begin tran foo
+DELETE MEMBER_MONTH_FACT
+FROM MEMBER_MONTH_FACT mmf
+	join GROUP_SUBGRP_DIM g
+		on mmf.GRP_SUBGRP_KEY = g.GRP_SUBGRP_KEY
+where 
+	MONTH_EFF_DT_KEY = MONTH_TERM_DT_KEY
+	and
+	g.GRP_ID <> 'NK000001'
+commit tran foo

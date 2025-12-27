@@ -1,0 +1,8 @@
+use HPXR
+go
+
+ALTER TABLE dbo.MEDICAID_820_PROCESSED
+	ADD ABA_BASE_RATE money
+		,ABA_ADMIN money
+		,MCT money
+GO

@@ -1,0 +1,7 @@
+use HPXR
+GO
+
+-- < 1 minute
+ALTER TABLE CLAIM_FACT
+	ADD [REFERRAL_NUMBER] varchar(10) NULL
+GO

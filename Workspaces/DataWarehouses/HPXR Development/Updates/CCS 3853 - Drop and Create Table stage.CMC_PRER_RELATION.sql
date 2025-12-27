@@ -1,0 +1,25 @@
+USE HPXR_STAGE
+GO
+
+IF OBJECT_ID('[stage].[CMC_PRER_RELATION_MMF_ACTION]', 'U') IS NOT NULL
+	DROP TABLE [stage].[CMC_PRER_RELATION_MMF_ACTION]
+GO
+
+CREATE TABLE [stage].[CMC_PRER_RELATION_MMF_ACTION](
+	[PRPR_ID] [char](12) NOT NULL,
+	[PRER_PRPR_ENTITY] [char](1) NOT NULL,
+	[PRER_EFF_DT] [datetime] NOT NULL,
+	[PRER_TERM_DT] [datetime] NOT NULL,
+	--[PRER_MCTR_TRSN] [char](4) NOT NULL,
+	[PRER_PRPR_ID] [char](12) NOT NULL,
+	--[MCRV_REL_VALUE_CD] [char](2) NOT NULL,
+	--[PRER_REL_VAL_IND] [char](1) NOT NULL,
+	--[PRER_LOCK_TOKEN] [smallint] NOT NULL,
+	--[ATXR_SOURCE_ID] [datetime] NOT NULL,
+	--[SYS_LAST_UPD_DTM] [datetime] NULL,
+	--[SYS_USUS_ID] [varchar](48) NULL,
+	--[SYS_DBUSER_ID] [varchar](48) NULL,
+	[H_ACTION_CD] [varchar](7) NOT NULL,
+	[H_ACTION_DT] [datetime] NOT NULL
+) ON [PRIMARY]
+GO

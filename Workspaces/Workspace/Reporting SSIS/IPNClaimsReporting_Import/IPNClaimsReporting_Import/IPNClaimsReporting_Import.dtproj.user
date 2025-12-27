@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DataTransformationsUserConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Configurations>
+    <Configuration>
+      <Name>Development</Name>
+      <Options>
+        <UserIDs>
+          <ConfigurationSetting>
+            <Id>IPN Universe</Id>
+            <Name>IPN Universe</Name>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAABPCMXTfX9kiBINcHDVB1JAAAAAAaAAAASQBQAE4AIABVAG4AaQB2AGUAcgBzAGUAAAADZgAAqAAAABAAAADTDNclkhvTXcpm1hCG4hHgAAAAAASAAACgAAAAEAAAAKs58i/G41fB7QbHubloc+oQAAAAASB7/3bqX2WJzuQodlfymhQAAACpB0GFZD4ZlHYQf+gasYwTeGA+MA==</Value>
+          </ConfigurationSetting>
+          <ConfigurationSetting>
+            <Id>Dhouse</Id>
+            <Name>Dhouse</Name>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAABPCMXTfX9kiBINcHDVB1JAAAAAAOAAAARABoAG8AdQBzAGUAAAADZgAAqAAAABAAAAArxNaE2XO+cIGI/SScKIiDAAAAAASAAACgAAAAEAAAAPQbzo+5Whd5lruPTQre4VcQAAAArUzn4sWbMfG2xJhXf3AMahQAAADrqIVFVkWR6LZjBqX2YrITTucJ3g==</Value>
+          </ConfigurationSetting>
+        </UserIDs>
+        <UserPasswords>
+          <ConfigurationSetting>
+            <Id>IPN Universe</Id>
+            <Name>IPN Universe</Name>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAABPCMXTfX9kiBINcHDVB1JAAAAAAaAAAASQBQAE4AIABVAG4AaQB2AGUAcgBzAGUAAAADZgAAqAAAABAAAAAAWUdPyhAueGfy/pox9UDdAAAAAASAAACgAAAAEAAAAOj+yAKNmrsv/5xJ7jvlsbgQAAAABGWEYAx+ibuWdfDHzVqTzhQAAADpLd6dB8E932tJjLLW77RY82WZeA==</Value>
+          </ConfigurationSetting>
+          <ConfigurationSetting>
+            <Id>Dhouse</Id>
+            <Name>Dhouse</Name>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAABPCMXTfX9kiBINcHDVB1JAAAAAAOAAAARABoAG8AdQBzAGUAAAADZgAAqAAAABAAAACNU6jChJCZ9eV8YGPQdAc9AAAAAASAAACgAAAAEAAAAGjC+Fe7Vd9iY6sOwUugsC0QAAAAD39TYCNA+s8lrkrx3Q7JaBQAAADEK7hIyJQ3Qv3HrFVoqf8SfuTOdA==</Value>
+          </ConfigurationSetting>
+        </UserPasswords>
+        <OfflineMode>false</OfflineMode>
+      </Options>
+    </Configuration>
+  </Configurations>
+</DataTransformationsUserConfiguration>

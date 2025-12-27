@@ -1,0 +1,18 @@
+ERROR : REP_12164 [Mon Nov 17 15:08:45 2008] : (2544|2816) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DEV]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Mon Nov 17 15:08:48 2008] : (2544|2816) Failed to connect to repository service [HPXR_REP_DEV].
+ERROR : REP_12164 [Tue Nov 25 11:01:01 2008] : (4704|600) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Tue Nov 25 11:01:04 2008] : (4704|600) Failed to connect to repository service [HPXR_REP].
+ERROR : REP_12164 [Tue Nov 25 11:01:04 2008] : (4704|600) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DEV]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Tue Nov 25 11:01:04 2008] : (4704|600) Failed to connect to repository service [HPXR_REP_DEV].
+ERROR : REP_12164 [Tue Nov 25 11:01:04 2008] : (4704|600) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DOM_QA]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Tue Nov 25 11:01:05 2008] : (4704|600) Failed to connect to repository service [HPXR_REP_QA].
+ERROR : REP_12164 [Mon Feb 16 09:57:35 2009] : (4320|1188) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Mon Feb 16 09:57:37 2009] : (4320|1188) Failed to connect to repository service [HPXR_REP].
+ERROR : REP_12164 [Mon Feb 16 09:57:37 2009] : (4320|1188) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DEV]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Mon Feb 16 09:57:38 2009] : (4320|1188) Failed to connect to repository service [HPXR_REP_DEV].
+ERROR : REP_12164 [Mon Feb 16 09:57:38 2009] : (4320|1188) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DOM_QA]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Mon Feb 16 09:57:39 2009] : (4320|1188) Failed to connect to repository service [HPXR_REP_QA].
+ERROR : REP_12164 [Fri Apr 17 15:09:42 2009] : (4452|4536) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DEV]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Fri Apr 17 15:09:58 2009] : (4452|4536) Failed to connect to repository service [HPXR_REP_DEV].
+ERROR : REP_12164 [Fri Apr 17 15:09:58 2009] : (4452|4536) Domain-related error: [[PCSF_46007] No gateway connectivity is provided for domain [HPXR_DOM_QA]. [FAULT_PCSFUSEREXCEPTION]].
+ERROR : REP_55102 [Fri Apr 17 15:10:01 2009] : (4452|4536) Failed to connect to repository service [HPXR_REP_QA].

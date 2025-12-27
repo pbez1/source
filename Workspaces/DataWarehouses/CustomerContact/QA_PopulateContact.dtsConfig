@@ -1,0 +1,268 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DTSConfiguration>
+  <DTSConfigurationHeading>
+    <DTSConfigurationFileInfo GeneratedBy="PACIFICSOURCE\e0698" GeneratedFromPackageName="PopulateContact" GeneratedFromPackageID="{ED0C11C9-94A5-4000-9478-4E23E8EB0E83}" GeneratedDate="5/8/2012 7:35:04 AM" />
+  </DTSConfigurationHeading>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[Contact].Properties[ConnectionString]" ValueType="String">
+    <ConfiguredValue>Data Source=spf-sv-biqadb1;User ID=infoadmin;Initial Catalog=CustomerContact;Provider=SQLNCLI10.1;Auto Translate=False;</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[Contact].Properties[Description]" ValueType="String">
+    <ConfiguredValue></ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[Contact].Properties[InitialCatalog]" ValueType="String">
+    <ConfiguredValue>CustomerContact</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[Contact].Properties[Name]" ValueType="String">
+    <ConfiguredValue>Contact</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[Contact].Properties[Password]" ValueType="String">
+    <ConfiguredValue>str0ngpassw0rd</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[Contact].Properties[ProtectionLevel]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[Contact].Properties[RetainSameConnection]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[Contact].Properties[ServerName]" ValueType="String">
+    <ConfiguredValue>spf-sv-biqadb1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[Contact].Properties[UserName]" ValueType="String">
+    <ConfiguredValue>infoadmin</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[HPXR].Properties[ConnectionString]" ValueType="String">
+    <ConfiguredValue>Data Source=spf-sv-biqadb1;User ID=infoadmin;Initial Catalog=HPXR;Provider=SQLNCLI10.1;Auto Translate=False;</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[HPXR].Properties[Description]" ValueType="String">
+    <ConfiguredValue></ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[HPXR].Properties[InitialCatalog]" ValueType="String">
+    <ConfiguredValue>HPXR</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[HPXR].Properties[Name]" ValueType="String">
+    <ConfiguredValue>HPXR</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[HPXR].Properties[Password]" ValueType="String">
+    <ConfiguredValue>str0ngpassw0rd</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[HPXR].Properties[ProtectionLevel]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[HPXR].Properties[RetainSameConnection]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[HPXR].Properties[ServerName]" ValueType="String">
+    <ConfiguredValue>spf-sv-biqadb1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package.Connections[HPXR].Properties[UserName]" ValueType="String">
+    <ConfiguredValue>infoadmin</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[BypassPrepare]" ValueType="Boolean">
+    <ConfiguredValue>-1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[CodePage]" ValueType="UInt32">
+    <ConfiguredValue>1252</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[Connection]" ValueType="String">
+    <ConfiguredValue>Contact</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[DelayValidation]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[Description]" ValueType="String">
+    <ConfiguredValue>Execute SQL Task</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[Disable]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[DisableEventHandlers]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[FailPackageOnFailure]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[FailParentOnFailure]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[ForcedExecutionValue]" ValueType="Int32">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[ForceExecutionResult]" ValueType="Int32">
+    <ConfiguredValue>-1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[ForceExecutionValue]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[IsolationLevel]" ValueType="Int32">
+    <ConfiguredValue>1048576</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[IsStoredProcedure]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[LocaleID]" ValueType="Int32">
+    <ConfiguredValue>1033</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[LoggingMode]" ValueType="Int32">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[MaximumErrorCount]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[Name]" ValueType="String">
+    <ConfiguredValue>Populate_Data_Tables</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[ResultSetType]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[SqlStatementSource]" ValueType="String">
+    <ConfiguredValue>EXEC dbo.usp_PopulateContactData</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[SqlStatementSourceType]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[TimeOut]" ValueType="UInt32">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Data_Tables.Properties[TransactionOption]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[BLOBTempStoragePath]" ValueType="String">
+    <ConfiguredValue></ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[BufferTempStoragePath]" ValueType="String">
+    <ConfiguredValue></ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[DefaultBufferMaxRows]" ValueType="Int32">
+    <ConfiguredValue>10000</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[DefaultBufferSize]" ValueType="Int32">
+    <ConfiguredValue>10485760</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[DelayValidation]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[Description]" ValueType="String">
+    <ConfiguredValue>Data Flow Task</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[Disable]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[DisableEventHandlers]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[EngineThreads]" ValueType="Int32">
+    <ConfiguredValue>10</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[FailPackageOnFailure]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[FailParentOnFailure]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[ForcedExecutionValue]" ValueType="Int32">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[ForceExecutionResult]" ValueType="Int32">
+    <ConfiguredValue>-1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[ForceExecutionValue]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[IsolationLevel]" ValueType="Int32">
+    <ConfiguredValue>1048576</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[LocaleID]" ValueType="Int32">
+    <ConfiguredValue>1033</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[LoggingMode]" ValueType="Int32">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[MaximumErrorCount]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[Name]" ValueType="String">
+    <ConfiguredValue>Populate_Stage_Tables</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[RunInOptimizedMode]" ValueType="Boolean">
+    <ConfiguredValue>-1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Populate_Stage_Tables.Properties[TransactionOption]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[BypassPrepare]" ValueType="Boolean">
+    <ConfiguredValue>-1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[CodePage]" ValueType="UInt32">
+    <ConfiguredValue>1252</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[Connection]" ValueType="String">
+    <ConfiguredValue>Contact</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[DelayValidation]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[Description]" ValueType="String">
+    <ConfiguredValue>Execute SQL Task</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[Disable]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[DisableEventHandlers]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[FailPackageOnFailure]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[FailParentOnFailure]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[ForcedExecutionValue]" ValueType="Int32">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[ForceExecutionResult]" ValueType="Int32">
+    <ConfiguredValue>-1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[ForceExecutionValue]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[IsolationLevel]" ValueType="Int32">
+    <ConfiguredValue>1048576</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[IsStoredProcedure]" ValueType="Boolean">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[LocaleID]" ValueType="Int32">
+    <ConfiguredValue>1033</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[LoggingMode]" ValueType="Int32">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[MaximumErrorCount]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[Name]" ValueType="String">
+    <ConfiguredValue>Truncate_Stage_Tables</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[ResultSetType]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[SqlStatementSource]" ValueType="String">
+    <ConfiguredValue>TRUNCATE TABLE dbo.STAGE_GROUP_SUBGRP_DIM;
+TRUNCATE TABLE dbo.STAGE_MEMBER_DIM;
+TRUNCATE TABLE dbo.STAGE_PROVIDER_ADDRESS;
+TRUNCATE TABLE dbo.STAGE_PROVIDER_DIM;
+TRUNCATE TABLE dbo.STAGE_CODE_MGT;
+TRUNCATE TABLE dbo.STAGE_MEMBER_ELIGIBILITY;
+TRUNCATE TABLE dbo.STAGE_MEMBER_COB;
+TRUNCATE TABLE dbo.STAGE_MEMBER_CURRENT_PRODUCT</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[SqlStatementSourceType]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[TimeOut]" ValueType="UInt32">
+    <ConfiguredValue>0</ConfiguredValue>
+  </Configuration>
+  <Configuration ConfiguredType="Property" Path="\Package\Truncate_Stage_Tables.Properties[TransactionOption]" ValueType="Int32">
+    <ConfiguredValue>1</ConfiguredValue>
+  </Configuration>
+</DTSConfiguration>

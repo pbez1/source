@@ -1,0 +1,15 @@
+USE HPXR
+
+ALTER TABLE DATE_DIM
+	ADD YEAR_MONTH int null
+GO
+
+
+UPDATE DATE_DIM
+set YEAR_MONTH = convert(varchar(6),DATE_VALUE,112)
+GO
+
+select *
+from DATE_DIM
+where YEAR_MONTH between 201612 and 201701
+GO

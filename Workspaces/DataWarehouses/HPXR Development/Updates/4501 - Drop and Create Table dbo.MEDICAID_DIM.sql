@@ -1,0 +1,64 @@
+USE [HPXR]
+GO
+
+/****** Object:  Table [dbo].[MEDICAID_DIM]    Script Date: 5/27/2015 10:22:09 AM ******/
+IF OBJECT_ID('[dbo].[MEDICAID_DIM]', 'U') IS NOT NULL
+	DROP TABLE [dbo].[MEDICAID_DIM]
+GO
+
+/****** Object:  Table [dbo].[MEDICAID_DIM]    Script Date: 5/27/2015 10:22:09 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+SET ANSI_PADDING ON
+GO
+
+CREATE TABLE [dbo].[MEDICAID_DIM](
+	[MEDICAID_KEY] [bigint] NOT NULL,
+	[PHP_CD] [varchar](10) NOT NULL,
+	[PHP_DESC] [varchar](255) NOT NULL,
+	[RATE_CATEGORY_CD] [varchar](8) NOT NULL,
+	[RATE_CATEGORY_DESC] [varchar](255) NOT NULL,
+	[PERC_CD] [varchar](2) NOT NULL,
+	[PERC_DESC] [varchar](255) NOT NULL,
+	[SNRG_CD] [varchar](4) NOT NULL,
+	[SNRG_DESC] [varchar](255) NOT NULL,
+	[FOSTER_ADOPT_IND] [varchar](1) NOT NULL,
+	[ICSS_ENCC_IND] [varchar](1) NOT NULL,
+	[APD_IND] [varchar](1) NOT NULL,
+	[INS_AUDIT_KEY] [int] NOT NULL,
+	[UPD_AUDIT_KEY] [int] NOT NULL
+ CONSTRAINT [PK_MEDICAID_DIM] PRIMARY KEY CLUSTERED 
+(
+	[MEDICAID_KEY] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+GO
+
+SET ANSI_PADDING OFF
+GO
+
+
+INSERT INTO MEDICAID_DIM
+select
+	0
+	,''
+	,''
+	,''
+	,''
+	,''
+	,''
+	,''
+	,''
+	,''
+	,''
+	,''
+	,0
+	,0
+GO
+
+

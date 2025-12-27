@@ -1,0 +1,9 @@
+use HPXR
+
+select *
+from CLAIM_FACT
+where CLAIM_ID = '04062016E353063'
+
+
+delete CLAIM_FACT
+where CLAIM_ID = '04062016E353063'

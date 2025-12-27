@@ -1,0 +1,17 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{D183A3D8-5FD8-494B-B014-37F57B35E655}") = "Manual_QA2_Refresh", "Nightly_QA2_Refresh\Manual_QA2_Refresh.dtproj", "{8CDCB43A-BC6D-4C0B-9F12-068E31BD011B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8CDCB43A-BC6D-4C0B-9F12-068E31BD011B}.Development|Default.ActiveCfg = Development
+		{8CDCB43A-BC6D-4C0B-9F12-068E31BD011B}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

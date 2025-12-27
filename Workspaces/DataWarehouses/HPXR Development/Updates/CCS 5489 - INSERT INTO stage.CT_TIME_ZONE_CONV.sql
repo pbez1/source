@@ -1,0 +1,86 @@
+USE HPXR_STAGE
+
+truncate table [stage].[CT_TIME_ZONE_CONV]
+GO
+
+INSERT INTO [stage].[CT_TIME_ZONE_CONV]
+SELECT 'Pacific Standard Time','PDT','4/4/2004 2:00:00.000','10/31/2004 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','10/31/2004 2:00:00.000','4/3/2005 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','4/3/2005 2:00:00.000','10/30/2005 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','10/30/2005 2:00:00.000','4/2/2006 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','4/2/2006 2:00:00.000','10/29/2006 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','10/29/2006 2:00:00.000','3/11/2007 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/11/2007 2:00:00.000','11/4/2007 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/4/2007 2:00:00.000','3/9/2008 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/9/2008 2:00:00.000','11/2/2008 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/2/2008 2:00:00.000','3/8/2009 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/8/2009 2:00:00.000','11/1/2009 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/1/2009 2:00:00.000','3/14/2010 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/14/2010 2:00:00.000','11/7/2010 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/7/2010 2:00:00.000','3/13/2011 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/13/2011 2:00:00.000','11/6/2011 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/6/2011 2:00:00.000','3/11/2012 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/11/2012 2:00:00.000','11/4/2012 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/4/2012 2:00:00.000','3/10/2013 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/10/2013 2:00:00.000','11/3/2013 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/3/2013 2:00:00.000','3/9/14 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/9/14 2:00:00.000','11/2/2014 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/2/2014 2:00:00.000','3/8/15 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/8/15 2:00:00.000','11/1/2015 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/01/2015 2:00:00.000','3/13/2016 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/13/2016 2:00:00.000','11/6/2016 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/6/2016 2:00:00.000','3/12/2017 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/12/2017 2:00:00.000','11/5/2017 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/5/2017 2:00:00.000','3/11/2018 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/11/2018 2:00:00.000','11/4/2018 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/4/2018 2:00:00.000','3/10/2019 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/10/2019 2:00:00.000 ','10/3/2019 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','10/3/2019 2:00:00.000 ','3/8/2020 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/8/2020 2:00:00.000 ','11/1/2020 1:59:59.997',-1 UNION
+SELECT 'Pacific Standard Time','PST','11/1/2020 2:00:00.000 ','3/14/2021 1:59:59.997',0 UNION
+SELECT 'Pacific Standard Time','PDT','3/14/2021 2:00:00.000 ','11/7/2021 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','4/4/2004 2:00:00.000','10/31/2004 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','10/31/2004 2:00:00.000','4/3/2005 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','4/3/2005 2:00:00.000','10/30/2005 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','10/30/2005 2:00:00.000','4/2/2006 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','4/2/2006 2:00:00.000','10/29/2006 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','10/29/2006 2:00:00.000','3/11/2007 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/11/2007 2:00:00.000','11/4/2007 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/4/2007 2:00:00.000','3/9/2008 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/9/2008 2:00:00.000','11/2/2008 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/2/2008 2:00:00.000','3/8/2009 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/8/2009 2:00:00.000','11/1/2009 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/1/2009 2:00:00.000','3/14/2010 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/14/2010 2:00:00.000','11/7/2010 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/7/2010 2:00:00.000','3/13/2011 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/13/2011 2:00:00.000','11/6/2011 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/6/2011 2:00:00.000','3/11/2012 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/11/2012 2:00:00.000','11/4/2012 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/4/2012 2:00:00.000','3/10/2013 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/10/2013 2:00:00.000','11/3/2013 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/3/2013 2:00:00.000','3/9/14 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/9/14 2:00:00.000','11/2/2014 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/2/2014 2:00:00.000','3/8/15 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/8/15 2:00:00.000','11/1/2015 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/01/2015 2:00:00.000','3/13/2016 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/13/2016 2:00:00.000','11/6/2016 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/6/2016 2:00:00.000','3/12/2017 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/12/2017 2:00:00.000','11/5/2017 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/5/2017 2:00:00.000','3/11/2018 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/11/2018 2:00:00.000','11/4/2018 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/4/2018 2:00:00.000','3/10/2019 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/10/2019 2:00:00.000 ','10/3/2019 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','10/3/2019 2:00:00.000 ','3/8/2020 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/8/2020 2:00:00.000 ','11/1/2020 1:59:59.997',-2 UNION
+SELECT 'Mountain Standard Time','MST','11/1/2020 2:00:00.000 ','3/14/2021 1:59:59.997',-1 UNION
+SELECT 'Mountain Standard Time','MDT','3/14/2021 2:00:00.000 ','11/7/2021 1:59:59.997',-2
+
+
+
+
+GO
+
+select *
+from [stage].[CT_TIME_ZONE_CONV]
+order by CT_TIME_ZONE,EFF_DTTIME
+GO

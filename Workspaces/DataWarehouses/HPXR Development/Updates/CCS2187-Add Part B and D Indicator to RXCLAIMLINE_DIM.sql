@@ -1,0 +1,27 @@
+use HPXR
+GO
+
+--Add Part B Indicator
+ALTER TABLE dbo.RXCLAIMLINE_DIM
+ADD PART_B_IND VARCHAR(1) NULL 
+GO
+
+--Add Part D Indicator
+ALTER TABLE dbo.RXCLAIMLINE_DIM
+ADD PART_D_IND VARCHAR(1) NULL 
+GO
+
+--set non Medicare records to 'N' for Part B and D
+UPDATE dbo.RXCLAIMLINE_DIM
+set PART_B_IND = 'N'
+	,PART_D_IND = 'N'
+where
+	DATA_SOURCE_CD in ('CAREMARK_1','CAREMARK')
+GO
+
+/*
+ESI
+CAREMARK_1
+CAREMARK
+CRMRK-PAL
+*/

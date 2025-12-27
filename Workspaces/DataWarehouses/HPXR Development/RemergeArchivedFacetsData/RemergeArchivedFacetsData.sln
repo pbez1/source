@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "ReunifyArchivedFacetsData", "RemergeArchivedFacetsData\ReunifyArchivedFacetsData.dtproj", "{E3AE99B7-9D2D-4DA1-A9EF-EF9A6F9013C4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E3AE99B7-9D2D-4DA1-A9EF-EF9A6F9013C4}.Development|Default.ActiveCfg = Development
+		{E3AE99B7-9D2D-4DA1-A9EF-EF9A6F9013C4}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 2
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://tfs/tfs/businessintelligence
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = RemergeArchivedFacetsData\\ReunifyArchivedFacetsData.dtproj
+		SccProjectName1 = RemergeArchivedFacetsData
+		SccLocalPath1 = RemergeArchivedFacetsData
+	EndGlobalSection
+EndGlobal

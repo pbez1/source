@@ -1,0 +1,12 @@
+USE HPXR
+GO
+
+CREATE TABLE [stage].[ASSOCIATION_POLICIES](
+	POLICY_NUM [varchar](30) NULL,
+	POLICY_NAME [varchar](255) NULL,
+	STATE_CD [varchar](2) NULL,
+	BONAFIDE_ASSOC tinyint NULL
+)
+GO
+
+--select * from stage.[ASSOCIATION_POLICIES]

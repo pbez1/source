@@ -1,0 +1,8 @@
+use HPXR
+
+
+ALTER TABLE MEMBER_DIM
+	ADD DUAL_ELIGIBLE_MCARE_MCAID_IND char(1)
+GO
+
+--select top 100 * from MEMBER_DIM

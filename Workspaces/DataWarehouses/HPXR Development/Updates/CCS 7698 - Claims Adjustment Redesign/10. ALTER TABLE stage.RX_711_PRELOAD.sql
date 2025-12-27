@@ -1,0 +1,14 @@
+use HPXR_STAGE
+
+ALTER TABLE stage.RX_711_PRELOAD
+	ADD CLAIM_ID varchar(20)
+	,[CLAIM_ADJUSTED_FROM PAID_DT] varchar(8)
+GO
+
+select *
+INTO stage.RX_711_PRELOAD_bu20180227
+from stage.RX_711_PRELOAD
+GO
+
+truncate table stage.RX_711_PRELOAD
+GO
